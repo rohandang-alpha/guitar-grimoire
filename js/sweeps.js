@@ -1,27 +1,30 @@
-/* Grimoire Volume II, part 2 · sweep arpeggios: shapes on 3 to 7 strings, every string group, any tuning. Uses GR and GR.A (arp.js). */
-{
-  const G = window.GR, A = G.A;
-  const $ = s => document.querySelector(s), esc = G.esc;
+/* Grimoire · the Arpeggios section: sweep shapes on 3 to 7 strings and every string group (Volume II, part 2), plus four
+   arpeggio systems: CAGED positions, inversions up the neck, string skipping and spread triads. Any tuning.
+   Uses GR, GR.A (arp.js) and GR.AS (arpsys.js). */
+GG.section('arpeggios', function (root, app) {
+  const G = window.GR, A = G.A, AS = G.AS;
+  const $ = s => root.querySelector(s), esc = G.esc;
   const mq = window.matchMedia('(max-width: 599px)'), narrow = () => mq.matches;
 
   /* ---------------- state ---------------- */
   const SIX = ['d6', 'e6', 'dd6', 'dc6', 'db6'], SEVEN = ['b7', 'a7'];
   const TRI = ['maj', 'min', 'dim', 'aug'], SEV = ['maj7', 'dom7', 'min7', 'm7b5', 'dim7'];
   const QLAB = { maj: 'Maj', min: 'Min', dim: 'Dim', aug: 'Aug', maj7: 'Maj7', dom7: '7', min7: 'm7', m7b5: 'm7♭5', dim7: '°7' };
-  const DEF = { root: 11, q: 'min', inst: 'seven', six: 'd6', seven: 'b7', lab: 'tone', n: 5, grp: 0, range: '15', speed: 'med', sKey: 11, sMode: 'aeolian' };
+  const DEF = { root: 11, q: 'min', inst: 'seven', six: 'd6', seven: 'b7', lab: 'tone', n: 5, grp: 0, range: '15', speed: 'med', sKey: 11, sMode: 'aeolian', sys: 'sweep', par: 0 };
+  const SYSN = [['sweep', 'Sweeps'], ['pos', 'CAGED positions'], ['inv', 'Inversions'], ['skip', 'String skipping'], ['spread', 'Spread triads']];
   const SKEY = 'grimoire-sweeps-v1';
   const S = Object.assign({}, DEF);
   try { const sv = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (sv) Object.keys(DEF).forEach(k => { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
-  const SHARE = { root: 'sKey', mode: 'sMode', inst: 'inst', six: 'six', seven: 'seven' };   /* settings shared across the site (js/shared.js), when present */
-  if (window.GRS) window.GRS.load(S, SHARE);
-  const VALID = { q: TRI.concat(SEV), inst: ['six', 'seven'], six: SIX, seven: SEVEN, lab: ['tone', 'finger', 'note'], range: ['15', '24'], speed: ['slow', 'med', 'fast'] };
+  const SHARE = { root: 'sKey', mode: 'sMode', inst: 'inst', six: 'six', seven: 'seven' };   /* the app's settings (GG): key, scale, guitar, tunings */
+  app.load(S, SHARE);
+  const VALID = { q: TRI.concat(SEV), inst: ['six', 'seven'], six: SIX, seven: SEVEN, lab: ['tone', 'finger', 'note'], range: ['15', '24'], speed: ['slow', 'med', 'fast'], sys: SYSN.map(x => x[0]), par: [0, 1, 2] };
   Object.keys(VALID).forEach(k => { if (VALID[k].indexOf(S[k]) < 0) S[k] = DEF[k]; });
   if (!(Number.isInteger(S.root) && S.root >= 0 && S.root < 12)) S.root = DEF.root;
   if (!Number.isInteger(S.n)) S.n = DEF.n;
   if (!Number.isInteger(S.grp)) S.grp = 0;
   if (!(Number.isInteger(S.sKey) && S.sKey >= 0 && S.sKey < 12)) S.sKey = DEF.sKey;
   if (!G.MODE[S.sMode]) S.sMode = DEF.sMode;
-  function save() { try { const o = {}; Object.keys(DEF).forEach(k => { o[k] = S[k]; }); localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} if (window.GRS) window.GRS.save(S, SHARE); }
+  function save() { try { const o = {}; Object.keys(DEF).forEach(k => { o[k] = S[k]; }); localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} }
 
   const tun = () => G.TUN[S.inst === 'six' ? S.six : S.seven];
   const DUR = { slow: 0.2, med: 0.12, fast: 0.075 };
@@ -58,10 +61,10 @@
     let ctx = null, out = null, srcs = [];
     const cache = {};
     function init() {
-      if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
-      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-      try { ctx = new AC(); } catch (e) { return null; }
-      out = ctx.createDynamicsCompressor(); out.threshold.value = -16; out.ratio.value = 4; out.connect(ctx.destination);
+      /* one audio context for the whole app (js/backing.js) */
+      const I = window.GRB && window.GRB.io();
+      if (!I) return null;
+      ctx = I.ctx; out = I.out;
       return ctx;
     }
     const hz = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -260,34 +263,124 @@
     const chips = list => list.map(q => `<button type="button" class="chip${S.q === q ? ' on' : ''}" data-q="${q}" aria-pressed="${S.q === q}"><b>${esc(chord(G.ROOTS[S.root].pc, q).name)}</b><small>${esc(QLAB[q])}</small></button>`).join('');
     $('#qTri').innerHTML = chips(TRI);
     $('#qSev').innerHTML = chips(SEV);
-    seg('#inst', 'inst', [['seven', '7-string'], ['six', '6-string']]);
-    const tn = $('#tuning'), list = S.inst === 'six' ? SIX : SEVEN, cur = S.inst === 'six' ? S.six : S.seven;
-    tn.innerHTML = list.map(x => `<option value="${x}"${x === cur ? ' selected' : ''}>${esc(G.TUN[x].name)} · ${esc(G.TUN[x].names.join(' '))}</option>`).join('');
-    tn.onchange = () => { S[S.inst] = tn.value; save(); render(); };
-    seg('#lab', 'lab', [['tone', 'R 3 5'], ['finger', 'Fingers'], ['note', 'Notes']]);
-    seg('#speed', 'speed', [['slow', 'Slow'], ['med', 'Medium'], ['fast', 'Fast']]);
-    const sk = $('#sKey'), sm = $('#sMode');
-    sk.innerHTML = G.ROOTS.map((x, i) => `<option value="${i}"${i === S.sKey ? ' selected' : ''}>${esc(x.n)}</option>`).join('');
-    sm.innerHTML = Object.keys(G.FAM).map(f => `<optgroup label="${esc(G.FAM[f])}">${G.MODES.filter(m => m.fam === f).map(m => `<option value="${m.id}"${m.id === S.sMode ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</optgroup>`).join('');
-    sk.onchange = () => { S.sKey = +sk.value; save(); render(); };
-    sm.onchange = () => { S.sMode = sm.value; save(); render(); };
+    seg('#arLab', 'lab', [['tone', 'R 3 5'], ['finger', 'Fingers'], ['note', 'Notes']]);
+    seg('#arSpeed', 'speed', [['slow', 'Slow'], ['med', 'Medium'], ['fast', 'Fast']]);
+    $('#sys').innerHTML = SYSN.map(o => `<button type="button" data-sys="${o[0]}" aria-pressed="${S.sys === o[0]}">${o[1]}</button>`).join('');
     const sroot = G.ROOTS[S.sKey], smode = G.MODE[S.sMode];
+    $('#sTitle').textContent = `Arpeggios inside ${sroot.n} ${smode.name}`;
     $('#sChips').innerHTML = inScale(smode, sroot).map(r => `<div class="srow"><span class="sdeg">${esc(r.d === '1' ? 'R' : G.pretty(r.d))}</span><div class="chips">${r.list.map(c => `<button type="button" class="chip sm${c.q === S.q && r.pc === G.ROOTS[S.root].pc ? ' on' : ''}" data-q="${c.q}" data-pc="${r.pc}"><b>${esc(c.name)}</b><small>${esc(c.num)}</small></button>`).join('')}</div></div>`).join('');
+  }
+
+  /* ---------------- arpeggio systems ---------------- */
+  const INV = ['Root position', '1st inversion', '2nd inversion', '3rd inversion'];
+  const SYS = {
+    pos: {
+      theory: 'Every chord tone inside one hand position. The CAGED system cuts the neck into five overlapping frames named after the open chords C, A, G, E and D; each frame holds one full grip of the chord, so it also holds the arpeggio.',
+      guitar: 'Fret the grip, then pick its notes one at a time from the lowest string up: that is the position arpeggio. Five of them cover the neck and sit on top of the five pentatonic boxes and scale positions in the other tabs, so you can switch between chord tones and the scale without moving.',
+      drill: ['Up one, down the next', 'Up the first position, down the second, up the third, and so on along the neck: it joins the five shapes into one line.'],
+      src: 'guitar.com CAGED part 5 · JustinGuitar · Applied Guitar Theory'
+    },
+    inv: {
+      theory: 'An inversion starts the chord on a note other than the root: the 3rd (1st inversion), the 5th (2nd) or, for a 7th chord, the 7th (3rd). Same notes; the bottom note and the order change.',
+      guitar: 'Start the arpeggio on each chord tone of the lowest string and run it two octaves in one position. Each start sits further up the neck, so one chord covers the fretboard; when the chord changes, an inversion of the next chord is usually a fret or two away instead of a jump.',
+      drill: ['Climb through the inversions', 'Each inversion up and back, then straight into the next one up the neck.'],
+      src: 'Berklee Online Metal Guitar, lesson 6 · Guitar Player, arpeggios in one hour · Shaun Baxter, Guitar Techniques'
+    },
+    skip: {
+      theory: 'Two neighbouring chord tones on a string, then skip a string and carry on. The line moves in wider intervals than a scale-order arpeggio: 6ths and 7ths instead of 3rds.',
+      guitar: 'Two notes a string with the hand in one position, some with a stretch; keep the skipped string quiet with the fretting hand\'s spare fingers. Where the next chord tone can\'t be reached in position the line jumps past it, which adds to the wide sound. Each card starts from a different chord tone.',
+      drill: null,
+      src: 'Berklee Online Metal Guitar, lesson 10'
+    },
+    spread: {
+      theory: 'Octave displacement: move the middle note of a close triad up an octave. R–3–5 becomes R–5–3, a 5th then a 6th, so three notes cover more than an octave and sound open instead of clustered. The three orders R–5–3, 3–R–5 and 5–3–R are the triad\'s three spread voicings.',
+      guitar: 'About one note a string, skipping a string where the leap is bigger than a 4th; on a 7-string the pattern runs one note further. With a 7th chord selected this uses its triad.',
+      drill: null,
+      src: 'Berklee Online Metal Guitar, lesson 11 · Premier Guitar, Style Guide: all about arpeggios'
+    }
+  };
+  /* the shapes of one chord in the current system */
+  function sysOf(pc, iv, t) {
+    if (S.sys === 'pos') return AS.positions(pc, iv, t.strings);
+    if (S.sys === 'inv') return AS.inversions(pc, iv, t.strings);
+    if (S.sys === 'skip') return AS.skips(pc, iv, t.strings, S.par);
+    return AS.spread(pc, iv, t.strings);
+  }
+  const asShape = x => ({ notes: x.notes.map(n => ({ s: n.s, f: n.f, p: n.p, r: n.r, ext: false })), lo: x.lo, hi: x.hi, max: x.hi });
+  const run = seq => AS.strokes(seq).map(z => ({ s: z.n.s, f: z.n.f, p: z.n.p, mark: z.mark }));
+  function renderSys() {
+    const t = tun(), N = t.strings.length, pc = G.ROOTS[S.root].pc, ch = chord(pc, S.q), iv = A.AQ[S.q].iv, info = SYS[S.sys];
+    const g = { n: N, names: t.names };
+    const sets = AS.skipSets(t.strings).map(x => x.map(si => N - si));
+    if (S.par >= sets.length) S.par = 0;
+    $('#parTabs').hidden = S.sys !== 'skip';
+    $('#parTabs').innerHTML = sets.map((x, i) => `<button type="button" data-par="${i}" aria-pressed="${S.par === i}">Strings ${x.join('–')}</button>`).join('');
+    $('#sysTxt').innerHTML = `<p><b>Theory.</b> ${esc(info.theory)}</p><p><b>On the guitar.</b> ${esc(info.guitar)}</p>`;
+    const shapes = sysOf(pc, iv, t);
+    const title = x => S.sys === 'pos' ? `${x.k} shape` : S.sys === 'spread' ? x.pat.map(i => ch.lab[i]).join('–') : INV[x.k];
+    const meta = x => {
+      const per = {}; x.notes.forEach(n => { per[n.s] = (per[n.s] || 0) + 1; });
+      const bits = [`frets ${x.lo}–${x.hi}`, `starts on ${ROLE[x.notes[0].r]}`];
+      if (S.sys === 'skip') bits.push(x.jumps ? `jumps past ${x.jumps} chord tone${x.jumps > 1 ? 's' : ''}` : 'every chord tone in order');
+      if (S.sys === 'inv' || S.sys === 'pos') bits.push(`${Object.keys(per).length} strings`);
+      if (x.hi - x.lo >= 6) bits.push(`${x.hi - x.lo + 1}-fret stretch`);
+      return bits.join(' · ');
+    };
+    $('#sysCards').innerHTML = shapes.length ? shapes.map((x, k) => {
+      const id = 'y' + k, items = run(x.notes.concat(x.notes.slice(0, -1).reverse()));
+      PLAY[id] = { items: items.map(it => ({ p: it.p, mark: it.mark })), segs: [{ n: items.length, c: bk(pc, S.q) }] };
+      return `<article class="card sc c${k % 6}"><header class="sch"><h3><span class="num c${k % 6}">${k + 1}</span>${esc(title(x))}</h3><button type="button" class="btn sm" data-play="${id}" aria-label="Play ${esc(title(x))} up and back">▶ Play</button></header>
+        <p class="meta">${esc(meta(x))}</p>
+        <div class="dg">${shapeSVG(asShape(x), g, ch, k)}</div>
+        ${tabBox(tabSVG([{ label: '', items }], t.names))}</article>`;
+    }).join('') : '<p class="cap">No shape fits in one position here.</p>';
+    $('#sysCards').className = 'cards' + (S.sys === 'pos' || S.sys === 'inv' ? ' wide' : '');
+    /* drills: one along this chord's shapes, one through the key's chords */
+    const ds = [];
+    if (info.drill && shapes.length > 1) {
+      const segs = shapes.map((x, k) => {
+        const seq = S.sys === 'pos' ? (k % 2 ? x.notes.slice().reverse() : x.notes) : x.notes.concat(x.notes.slice(0, -1).reverse());
+        return { label: title(x), items: run(seq), c: bk(pc, S.q) };
+      });
+      ds.push({ id: 'y1', title: info.drill[0], text: info.drill[1], segs });
+    }
+    const sroot = G.ROOTS[S.sKey], smode = G.MODE[S.sMode], sev = SEV.indexOf(S.q) >= 0, segs = [];
+    let prev = shapes.length ? AS.centre(shapes[0]) : 7;
+    G.chordsOf(smode, sroot).forEach(c => {
+      const tri = G.QIV[c.q3]; if (!tri) return;
+      const civ = sev && G.Q7IV[c.q7] != null ? tri.concat([G.Q7IV[c.q7]]) : tri.slice();
+      const list = sysOf(c.rootPc, civ, t); if (!list.length) return;
+      const x = list.slice().sort((a, b) => Math.abs(AS.centre(a) - prev) - Math.abs(AS.centre(b) - prev))[0];
+      prev = AS.centre(x);
+      segs.push({ label: sev && G.Q7IV[c.q7] != null ? c.sev : c.tri, items: run(x.notes.concat(x.notes.slice(0, -1).reverse())), c: window.GRB ? window.GRB.chord(c.rootPc, civ, c.tri) : null });
+    });
+    if (segs.length > 1) ds.push({ id: 'y2', title: `Through ${sroot.n} ${smode.name}`, text: `Every ${sev ? '7th chord' : 'triad'} of the key in order, each shape the one nearest the last, so the hand moves as little as the system allows.${smode.down ? ' This is the rising form.' : ''}`, segs });
+    $('#sysDrills').innerHTML = ds.map(d => {
+      PLAY[d.id] = { items: d.segs.flatMap(sg => sg.items.map(it => ({ p: it.p, mark: it.mark }))), segs: d.segs.map(sg => ({ n: sg.items.length, c: sg.c })) };
+      return `<article class="drill"><header class="sch"><h3>${esc(d.title)}</h3><button type="button" class="btn sm" data-play="${d.id}">▶ Play</button></header><p class="meta">${esc(d.text)}</p><div class="tabw">${tabSVG(d.segs, t.names).svg}</div></article>`;
+    }).join('');
+    $('#sysSrc').textContent = `Sources: ${info.src} (listed at the foot of this tab).`;
   }
 
   /* ---------------- render ---------------- */
   function renderMain() {
+    const pc = G.ROOTS[S.root].pc, ch = chord(pc, S.q), c = { pc, iv: A.AQ[S.q].iv.slice() };
+    $('#arCName').textContent = ch.name;
+    $('#arCWhat').textContent = `${A.AQ[S.q].name} arpeggio`;
+    $('#arCNotes').innerHTML = ch.notes.map((nm, i) => `<span class="cn r${i}"><b>${esc(nm)}</b><i>${esc(ch.lab[i])}</i></span>`).join('');
+    $('#arpLinks').innerHTML = app.link('auditioner', `Add ${ch.name} to the progression`, { add: c }) + app.link('triads', `${ch.name} as triad grips`, { chord: c });
+    $('#pSweep').hidden = S.sys !== 'sweep'; $('#pSys').hidden = S.sys === 'sweep';
+    if (S.sys === 'sweep') renderSweep(); else renderSys();
+  }
+  function renderSweep() {
     const t = tun(), N = t.strings.length, v = narrow();
     if (S.n < 3 || S.n > N) S.n = Math.min(5, N);
     const gs = groups(t, S.n);
     if (S.grp < 0 || S.grp >= gs.length) S.grp = 0;
     const g = gs[S.grp], pc = G.ROOTS[S.root].pc, ch = chord(pc, S.q), to = S.range === '24' ? 24 : 15;
-    $('#cName').textContent = ch.name;
-    $('#cWhat').textContent = `${A.AQ[S.q].name} arpeggio`;
-    $('#cNotes').innerHTML = ch.notes.map((nm, i) => `<span class="cn r${i}"><b>${esc(nm)}</b><i>${esc(ch.lab[i])}</i></span>`).join('');
     $('#counts').innerHTML = [3, 4, 5, 6, 7].filter(k => k <= N).map(k => `<button type="button" data-n="${k}" aria-pressed="${S.n === k}">${k} strings</button>`).join('');
     $('#groups').innerHTML = gs.map((gg, i) => `<button type="button" data-g="${i}" aria-pressed="${S.grp === i}">${gg.label}<small>${esc(gg.names.join(' '))}</small></button>`).join('');
-    $('#range').innerHTML = [['15', 'Frets 0–15'], ['24', v ? '0–24' : 'Whole neck 0–24']].map(o => `<button type="button" data-range="${o[0]}" aria-pressed="${S.range === o[0]}">${o[1]}</button>`).join('');
+    $('#arRange').innerHTML = [['15', 'Frets 0–15'], ['24', v ? '0–24' : 'Whole neck 0–24']].map(o => `<button type="button" data-range="${o[0]}" aria-pressed="${S.range === o[0]}">${o[1]}</button>`).join('');
     const shapes = A.pick(pc, S.q, g.S);
     $('#where').textContent = `${shapes.length} shape${shapes.length === 1 ? '' : 's'} on strings ${g.label} (${g.names.join(' ')}), ${t.name}`;
     $('#neck').innerHTML = shapes.length ? neckSVG(shapes, g, ch, to, v) : '<p class="cap">No sweepable shape fits a five-fret box here.</p>';
@@ -319,16 +412,42 @@
       }
       return `<article class="drill"><header class="sch"><h3>${esc(d.title)}</h3><button type="button" class="btn sm" data-play="${d.id}">▶ Play</button></header><p class="meta">${esc(d.text)}</p>${tab}</article>`;
     }).join('');
-    $('#note').textContent = t.drop && g.lo === 0 ? `${t.name}: this group includes the dropped string, a 5th below its neighbour instead of a 4th, so these shapes differ from the standard-tuning ones.` : '';
+    $('#arNote').textContent = t.drop && g.lo === 0 ? `${t.name}: this group includes the dropped string, a 5th below its neighbour instead of a 4th, so these shapes differ from the standard-tuning ones.` : '';
   }
-  function render() { renderControls(); renderMain(); if (window.GRB) window.GRB.refresh(); }
+  /* follow the key: a new key or scale in the settings bar loads its home chord */
+  let lastKey = null;
+  function render() {
+    app.load(S, SHARE);
+    const k = S.sKey + '|' + S.sMode;
+    if (lastKey !== null && lastKey !== k) {
+      const c = G.chordsOf(G.MODE[S.sMode], G.ROOTS[S.sKey])[0];
+      if (c && A.AQ[c.q3]) { S.root = c.rootPc; S.q = c.q3; save(); }
+    }
+    lastKey = k;
+    renderControls(); renderMain();
+  }
+  /* a chord passed from another tab, or a request to show the scale's arpeggios */
+  function open(p) {
+    if (!p) return;
+    const c = p.chord;
+    if (c && Array.isArray(c.iv)) {
+      const key = c.iv.map(x => G.mod(x, 12)).join(','), q = A.QORD.find(x => A.AQ[x].iv.join(',') === key) || A.QORD.find(x => A.AQ[x].iv.join(',') === c.iv.slice(0, 3).join(','));
+      if (q) { S.root = G.mod(c.pc, 12); S.q = q; }
+      if (p.sys && VALID.sys.indexOf(p.sys) >= 0) S.sys = p.sys;
+      save(); renderControls(); renderMain();
+    }
+    if (p.scale) { const b = $('#scaleBox'); if (b) { b.open = true; b.scrollIntoView(); } }
+  }
 
-  document.addEventListener('click', e => {
+  root.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (b) {
+      if (b.dataset.go) return;
+      if (b.dataset.sys) { if (S.sys !== b.dataset.sys) { S.sys = b.dataset.sys; save(); renderControls(); renderMain(); } return; }
+      if (b.dataset.par) { const k = +b.dataset.par; if (S.par !== k) { S.par = k; save(); renderMain(); } return; }
       if (b.dataset.q) { const pc = b.dataset.pc != null ? +b.dataset.pc : null; if (S.q !== b.dataset.q || (pc != null && S.root !== pc)) { S.q = b.dataset.q; if (pc != null) S.root = pc; save(); render(); } return; }
-      if (b.dataset.n) { const k = +b.dataset.n; if (S.n !== k) { S.n = k; S.grp = 0; save(); renderMain(); } return; }
-      if (b.dataset.g) { const k = +b.dataset.g; if (S.grp !== k) { S.grp = k; save(); renderMain(); } return; }
+      if (b.dataset.n) { const k = +b.dataset.n; if (S.n !== k) { S.n = k; S.grp = 0; save(); renderSweep(); } return; }
+      if (b.dataset.g) { const k = +b.dataset.g; if (S.grp !== k) { S.grp = k; save(); renderSweep(); } return; }
       if (b.dataset.range) { if (S.range !== b.dataset.range) { S.range = b.dataset.range; save(); renderMain(); } return; }
       if (b.dataset.play) {
         const x = PLAY[b.dataset.play]; if (!x) return;
@@ -336,7 +455,6 @@
         if (t0 && window.GRB) window.GRB.under(t0, 0, plan(x.segs, DUR[S.speed]), AU.io());
         return;
       }
-      if (b.id === 'stop') AU.stop();
       return;
     }
     const d = e.target.closest('[data-m]');
@@ -344,7 +462,7 @@
   });
   const onMq = () => renderMain();
   if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
-    const sbx = $('#scaleBox'); if (sbx && !narrow()) sbx.open = true;
-  if (window.GRB) window.GRB.mount($('#backing'), () => bk(G.ROOTS[S.root].pc, S.q));
-  render();
-}
+  const sbx = $('#scaleBox'); if (sbx && !narrow()) sbx.open = true;
+  lastKey = S.sKey + '|' + S.sMode;
+  return { render, open, stop: () => AU.stop(), auto: () => bk(G.ROOTS[S.root].pc, S.q) };
+});

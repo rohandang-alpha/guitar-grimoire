@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitar Grimoire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c7 0 12 3 12 8 0 7-7 15-12 20C11 25 4 17 4 10c0-5 5-8 12-8z' fill='%23b3262a'/%3E%3C/svg%3E">
+<style>
+/* VOICE   one practice tool for one player: everything about the fretboard he wants to work on, in one place
+   IDEA    a bound grimoire with tabbed sections: the tab bar is the spine, the settings bar is the bookmark that every section reads
+   PICTURE each section keeps its teacher-style diagrams; the chrome around them is quiet
+   COLOUR  ink spine, paper sections; root red, the tell teal, links in the accent red
+   TYPE    Cinzel for titles, Inter for text, JetBrains Mono for tab
+   LAYOUT  sticky tab bar; settings under it (collapsible on phones); each section below with its own controls */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe8,#0f0b09);--paper:light-dark(#fffdf9,#17110e);--card:light-dark(#ffffff,#1e1713);--ink:light-dark(#1b1411,#efe7db);--mute:light-dark(#675d55,#aa9e92);--line:light-dark(#e1d8cd,#352a22);--acc:light-dark(#b3262a,#ff7d6d);--tell:light-dark(#0a776c,#58d6c7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.app-bar{position:sticky;top:0;z-index:40;background:#1b1411;color:#f4efe8;border-bottom:1px solid #352a22}
+.app-bar .in{max-width:1400px;margin:0 auto;padding:0 max(8px,2.4vw);display:flex;align-items:stretch;gap:4px}
+.app-brand{flex:none;display:flex;align-items:center;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:16px;color:inherit;text-decoration:none;padding-right:6px;letter-spacing:.02em}
+.app-tabs{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;flex:1}
+.app-tabs::-webkit-scrollbar{display:none}
+.app-tabs a{flex:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:46px;padding:0 10px;font:600 14px/1 Inter,system-ui,sans-serif;border-bottom:3px solid transparent;white-space:nowrap}
+.app-tabs a:hover{color:#ffb4a8}
+.app-tabs a[aria-current=page]{border-bottom-color:#ff7d6d}
+.app-tabs a:focus-visible,.app-brand:focus-visible,.app-stop:focus-visible{outline:3px solid #58d6c7;outline-offset:-3px}
+.app-stop{flex:none;align-self:center;min-height:34px;border-radius:999px;border:1px solid #5a4636;background:none;color:inherit;padding:0 12px;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.app-now{display:none;flex:none;align-self:center;min-height:34px;margin-right:6px;border-radius:999px;border:1px solid #5a4636;background:#2a1f19;color:inherit;padding:0 12px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.app-now:hover{border-color:#ff7d6d}
+.app-now:focus-visible{outline:3px solid #58d6c7;outline-offset:-3px}
+@media(min-width:1180px){.app-now.on{display:inline-flex;align-items:center}}
+.app-set{background:var(--paper);border-bottom:1px solid var(--line)}
+.app-set>summary{list-style:none;cursor:pointer;max-width:1400px;margin:0 auto;padding:6px max(12px,3vw);min-height:40px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.app-set>summary::-webkit-details-marker{display:none}
+.app-set>summary::before{content:"▸";transition:transform .15s}.app-set[open]>summary::before{transform:rotate(90deg)}
+.app-set>summary b{color:var(--ink)}
+.app-set .in{max-width:1400px;margin:0 auto;padding:0 max(12px,3vw) 10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
+.app-set .ctl{display:grid;gap:3px}
+.app-set .ctl>span{font-size:12px;font-weight:600;color:var(--mute)}
+.app-set select{font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;font-size:15px;max-width:100%}
+.app-set .segs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.app-set .segs button{font:inherit;border:0;background:none;color:var(--ink);min-height:40px;padding:0 11px;cursor:pointer;font-size:14px;white-space:nowrap}
+.app-set .segs button+button{border-left:1px solid var(--line)}
+.app-set .segs button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.app-set .grb{display:contents}
+.app-set .grb-now{flex-basis:100%;margin:0;font-size:12.5px;color:var(--mute)}
+.app-set :focus-visible{outline:3px solid var(--tell);outline-offset:2px}
+.sec[hidden]{display:none!important}
+#app .go{font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--acc);cursor:pointer;text-align:left}
+#app .go::after{content:" →"}
+#app .go:hover{border-color:var(--acc)}
+#app .golinks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#app .sec .side{top:58px!important;max-height:calc(100vh - 70px)!important}
+@media(max-width:599px){.app-set>summary .long{display:none}.app-brand{font-size:14px}.app-tabs a{padding:0 8px;font-size:13px}.app-stop{padding:0 9px}.app-set .in{gap:8px}.app-set .ctl{flex:1 1 140px}.app-set select{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/*SECTION_CSS*/
+</style>
+</head>
+<body>
+<header class="app-bar"><div class="in">
+ <a class="app-brand" href="#start">Grimoire</a>
+ <nav class="app-tabs" aria-label="Sections"><!--TABS--></nav>
+ <button type="button" class="app-now" id="gJump" aria-label="Change the key, scale, guitar or tuning"></button>
+ <button type="button" class="app-stop" id="gStop" aria-label="Stop all sound">■ Stop</button>
+</div></header>
+<details class="app-set" id="gSet">
+ <summary><span>Settings<span class="long"> for every section</span>:</span><b id="gSum"></b></summary>
+ <div class="in">
+  <label class="ctl"><span>Key</span><select id="gKey"></select></label>
+  <label class="ctl"><span>Scale</span><select id="gMode"></select></label>
+  <div class="ctl"><span>Guitar</span><div class="segs" id="gInst" role="group" aria-label="Guitar"></div></div>
+  <label class="ctl"><span>Tuning</span><select id="gTun"></select></label>
+  <div id="gBack"></div>
+ </div>
+</details>
+<main id="app">
+<!--SECTIONS-->
+</main>
+<!--SCRIPTS-->
+</body>
+</html>

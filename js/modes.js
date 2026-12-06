@@ -1,27 +1,21 @@
-{
+/* Guitar Grimoire · Volume I, Modal harmony (a section of the app): the brightness ladder, the mode atlas, chord lab,
+   triad pairs, the solo toolkit, "Passer", Govan and the genre map. Key, scale, guitar and tunings come from the app's
+   settings bar (GG); labels, sound and whether to draw both guitars are this section's own. */
+GG.section('modes', function (root, app) {
   const G = window.GR;
-  const $ = (s, r) => (r || document).querySelector(s);
-  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
-  const DEF = { root: 11, six: 'd6', seven: 'b7', show: 'both', lab: 'deg', tone: 'clean', rung: 4, prev: 4, fam: 'maj', mode: 'dorian', view: 'pos', pos: 1, pair: 'm-b3-4', pRoot: 5, pChord: 0 };
+  const $ = (s, r) => (r || root).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || root).querySelectorAll(s));
+  const DEF = { root: 11, inst: 'seven', six: 'd6', seven: 'b7', show: 'one', lab: 'deg', tone: 'clean', rung: 4, prev: 4, fam: 'maj', mode: 'dorian', view: 'pos', pos: 1, pair: 'm-b3-4', pRoot: 5, pChord: 0 };
   const S = Object.assign({}, DEF);
-  try { const sv = JSON.parse(localStorage.getItem('mhg-v1') || 'null'); if (sv) ['root', 'six', 'seven', 'show', 'lab', 'tone', 'mode', 'fam', 'view'].forEach(k => { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
-  /* settings shared across the site (js/shared.js), when present: key and scale always; a tuning only if this page offers it,
-     and this page writes its tunings back only when they are changed here */
-  const SHARE = { root: 'root', mode: 'mode' }, SHARE_TUN = { six: 'six', seven: 'seven' };
-  if (window.GRS) {
-    window.GRS.load(S, SHARE);
-    const T = {}; window.GRS.load(T, SHARE_TUN);
-    if (['d6', 'e6'].indexOf(T.six) >= 0) S.six = T.six;
-    if (['b7', 'a7'].indexOf(T.seven) >= 0) S.seven = T.seven;
-  }
-  if (!G.MODE[S.mode]) S.mode = 'dorian';
-  if (!(Number.isInteger(S.root) && S.root >= 0 && S.root < 12)) S.root = DEF.root;
-  if (['d6', 'e6'].indexOf(S.six) < 0) S.six = DEF.six;
-  if (['b7', 'a7'].indexOf(S.seven) < 0) S.seven = DEF.seven;
+  try { const sv = JSON.parse(localStorage.getItem('mhg-v1') || 'null'); if (sv) ['show', 'lab', 'tone', 'view'].forEach(k => { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
+  if (['one', 'both'].indexOf(S.show) < 0) S.show = S.show === 'both' ? 'both' : 'one';
+  const SHARE = { root: 'root', mode: 'mode', inst: 'inst', six: 'six', seven: 'seven' };
+  app.load(S, SHARE);
   S.fam = G.MODE[S.mode].fam;
-  function save(tun) { try { localStorage.setItem('mhg-v1', JSON.stringify({ root: S.root, six: S.six, seven: S.seven, show: S.show, lab: S.lab, tone: S.tone, mode: S.mode, fam: S.fam, view: S.view })); } catch (e) {} if (window.GRS) window.GRS.save(S, tun ? Object.assign({}, SHARE, SHARE_TUN) : SHARE); }
+  function save() { try { localStorage.setItem('mhg-v1', JSON.stringify({ show: S.show, lab: S.lab, tone: S.tone, view: S.view })); } catch (e) {} }
   const ROOT = () => G.ROOTS[S.root];
-  const insts = () => { const a = []; if (S.show !== '7') a.push({ k: S.six, t: G.TUN[S.six] }); if (S.show !== '6') a.push({ k: S.seven, t: G.TUN[S.seven] }); return a; };
+  /* the guitar in the settings bar, or both guitars (6-string first) when this section's "Both guitars" is on */
+  const insts = () => S.show === 'both' ? [{ k: S.six, t: G.TUN[S.six] }, { k: S.seven, t: G.TUN[S.seven] }] : [S.inst === 'six' ? { k: S.six, t: G.TUN[S.six] } : { k: S.seven, t: G.TUN[S.seven] }];
   const instLabel = I => I.t.inst + ' · ' + I.t.name;
   const degLab = d => d === '1' ? 'R' : G.pretty(d);
   const lab = (root, d) => S.lab === 'deg' ? degLab(d) : G.spell(root, d);
@@ -63,9 +57,9 @@
     const cache = {};
     function init() {
       if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
-      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-      try { ctx = new AC(); } catch (e) { return null; }
-      out = ctx.createDynamicsCompressor(); out.threshold.value = -16; out.ratio.value = 4; out.connect(ctx.destination);
+      /* one audio context for the whole app (js/backing.js) */
+      const I = window.GRB && window.GRB.io(); if (!I) return null;
+      ctx = I.ctx; out = I.out;
       bus = ctx.createGain(); cleanG = ctx.createGain(); driveG = ctx.createGain();
       const pre = ctx.createGain(); pre.gain.value = 3;
       const sh = ctx.createWaveShaper(), c = new Float32Array(2048);
@@ -109,7 +103,7 @@
       droneN = { g: g, os: os };
     }
     function stopDrone() { if (!droneN || !ctx) return; const d = droneN; droneN = null; d.g.gain.setTargetAtTime(0, ctx.currentTime, 0.12); setTimeout(() => d.os.forEach(o => { try { o.stop(); } catch (e) {} }), 900); }
-    function stop() { timers.forEach(clearTimeout); timers = []; srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; stopDrone(); if (window.GRB) window.GRB.stop(); document.dispatchEvent(new Event('au-stop')); }
+    function stop() { timers.forEach(clearTimeout); timers = []; srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; stopDrone(); if (window.GRB) window.GRB.stop(); }
     const at = (ms, fn) => timers.push(setTimeout(fn, Math.max(0, ms)));
     function strum(ms, t, vel, gap) { ms.forEach((m, i) => pluck(m, t + i * (gap || 0.024), 1.9, vel || 0.2)); }
     const io = () => (ctx ? { ctx, out } : null);
@@ -147,21 +141,16 @@
   function seg(id, key, opts) {
     const el = $(id); if (!el) return;
     el.innerHTML = opts.map(o => `<button type="button" data-v="${o[0]}" aria-pressed="${S[key] === o[0]}">${o[1]}</button>`).join('');
-    el.onclick = e => { const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset.v; save(key === 'six' || key === 'seven'); if (key === 'tone') AU.tone(S.tone); seg(id, key, opts); renderAll(); };
+    el.onclick = e => { const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset.v; save(); if (key === 'tone') AU.tone(S.tone); seg(id, key, opts); renderAll(); };
   }
   function renderSettings() {
-    const k = $('#setKey');
-    k.innerHTML = G.ROOTS.map((r, i) => `<option value="${i}"${i === S.root ? ' selected' : ''}>${r.n}</option>`).join('');
-    k.onchange = () => { S.root = +k.value; save(); renderAll(); };
-    seg('#setSix', 'six', [['d6', 'D std'], ['e6', 'E std']]);
-    seg('#setSeven', 'seven', [['b7', 'B std'], ['a7', 'Drop A']]);
-    seg('#setShow', 'show', [['6', '6'], ['7', '7'], ['both', 'Both']]);
+    seg('#setShow', 'show', [['one', 'This guitar'], ['both', 'Both guitars']]);
     seg('#setLab', 'lab', [['deg', 'Degrees'], ['note', 'Notes']]);
     seg('#setTone', 'tone', [['clean', 'Clean'], ['drive', 'Driven']]);
   }
 
   /* ---------------- hero: the ladder ---------------- */
-  const heroInst = () => S.show === '6' ? { k: S.six, t: G.TUN[S.six] } : { k: S.seven, t: G.TUN[S.seven] };
+  const heroInst = () => S.inst === 'six' ? { k: S.six, t: G.TUN[S.six] } : { k: S.seven, t: G.TUN[S.seven] };
   function renderHero() {
     const I = heroInst(), tun = I.t.strings, root = ROOT();
     const m = G.MODE[G.LADDER[S.rung]], p = G.MODE[G.LADDER[S.prev]];
@@ -312,6 +301,8 @@
     $('#mParent').textContent = m.fam === 'ex' ? `${par.charAt(0).toUpperCase() + par.slice(1)} · ${m.nudge}` : `Same notes as ${par} · ${m.nudge}`;
     $('#mSound').textContent = m.sound;
     $('#mTheory').textContent = m.theory; $('#mGuitar').textContent = m.guitar; $('#mUse').textContent = m.use;
+    $('#mLinks').innerHTML = app.link('pentatonics', `${m.name} grown from its pentatonic`) + app.link('triads', 'Its triads up the neck') +
+      app.link('arpeggios', 'Its arpeggios', { scale: true }) + app.link('sequences', 'Run sequences through it') + app.link('auditioner', 'Loop its chords', { preset: 'home' });
     $('#mTell').innerHTML = `<b>Tell:</b> ${m.tell.map(d => `${G.pretty(d)} (${esc(G.spell(root, d))})`).join(' + ')} · <b>Rub:</b> ${m.rub.length ? m.rub.map(d => `${G.pretty(d)} (${esc(G.spell(root, d))})`).join(', ') : 'none over the tonic chord'}`;
     atlasFigs();
     const ch = G.chordsOf(m, root);
@@ -430,7 +421,8 @@
       h += '</div>';
     });
     $('#chordLab').innerHTML = h;
-    const six = G.TUN[S.six], e = six.strings[0], en = G.pcName(e);
+    /* the grips assume the low string a 4th under the 5th string; a dropped low string is fretted two higher to keep them */
+    const six = G.TUN[S.six], e = six.strings[1] - 5, off = e - six.strings[0], en = G.pcName(e);
     const OPEN = [
       ['m11', 'all open', [0, 0, 0, 0, 0, 0], ['R', '11', '♭7', '♭3', '5', 'R']],
       ['m11', '"So What" voicing, strings 6–2', [0, 0, 0, 0, 0, null], ['R', '11', '♭7', '♭3', '5', null]],
@@ -438,9 +430,10 @@
       ['m9', '= ' + G.pcName(e + 3) + 'maj7/' + en, [0, null, 5, 4, 3, 2], ['R', null, '♭3', '5', '♭7', '9']],
       ['m(add9)', 'open-string grip', [0, 2, 4, 0, 0, 0], ['R', '5', '9', '♭3', '5', 'R']]
     ];
-    let o = `<p class="cap"><b>6-string · ${six.name}</b> · names follow your tuning</p><div class="chordgrid">`;
+    let o = `<p class="cap"><b>6-string · ${six.name}</b> · names follow your tuning${off ? ` · the dropped low string is fretted at ${off} to keep each grip` : ''}</p><div class="chordgrid">`;
     const oRoot = G.ROOTS[G.mod(e, 12)];
-    OPEN.forEach(([q, sub, fr, lb]) => {
+    OPEN.forEach(([q, sub, fr0, lb]) => {
+      const fr = fr0.map((f, si) => f == null ? null : si === 0 ? f + off : f);
       const labels = lb.map(l => l == null ? null : S.lab === 'note' ? spellLab(oRoot, l) : l);
       const cls = lb.map(l => l == null ? null : l === 'R' ? 'root' : COLOUR.indexOf(l) >= 0 ? 'tell' : 'ct');
       o += chordFig({ frets: fr, labels, cls, midi: fr.map((f, si) => f == null ? null : six.strings[si] + f) }, { t: six }, en + q, sub);
@@ -523,19 +516,24 @@
 
   /* ---------------- events ---------------- */
   function renderAll() { renderHero(); renderLadderTable(); renderAtlas(); renderQuick(); renderUpDown(); renderChordLab(); renderPairs(); renderPasser(); }
-  document.addEventListener('click', e => {
+  /* the atlas's scale is the app's scale: picking one here changes it for every section */
+  function pickMode(id, scroll) {
+    if (id !== S.mode) app.set({ mode: id }); else renderAtlas();
+    if (scroll) $('#atlas').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  root.addEventListener('click', e => {
     const t = e.target;
     const b = t.closest('button');
     if (b) {
-      if (b.dataset.fam) { S.fam = b.dataset.fam; const first = G.MODES.find(m => m.fam === S.fam); if (G.MODE[S.mode].fam !== S.fam) S.mode = first.id; save(); renderAtlas(); return; }
-      if (b.dataset.mode) { S.mode = b.dataset.mode; S.fam = G.MODE[S.mode].fam; save(); renderAtlas(); if (b.classList.contains('nlink')) $('#atlas').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+      if (b.dataset.go) return;
+      if (b.dataset.fam) { S.fam = b.dataset.fam; const first = G.MODES.find(m => m.fam === S.fam); if (G.MODE[S.mode].fam !== S.fam) pickMode(first.id); else renderAtlas(); return; }
+      if (b.dataset.mode) { pickMode(b.dataset.mode, b.classList.contains('nlink')); return; }
       if (b.dataset.view) { S.view = b.dataset.view; S.pos = 1; save(); renderAtlas(); return; }
       if (b.dataset.pos) { S.pos = +b.dataset.pos; renderAtlas(); return; }
       if (b.dataset.pair) { S.pair = b.dataset.pair; renderPairs(); return; }
       if (b.dataset.pc != null && b.closest('#pChords')) { S.pChord = +b.dataset.pc; renderPasser(); const c = passerChords()[S.pChord]; AU.stop(); strumChord(c.pcs, c.pcs[0], AU.now(), 2, 0.22); return; }
       if (b.dataset.rung != null) { setRung(+b.dataset.rung); return; }
       const act = b.dataset.act;
-      if (act === 'stop') { AU.stop(); return; }
       if (act === 'heroScale') { playScale(G.MODE[G.LADDER[S.rung]], ROOT()); return; }
       if (act === 'walk') { walkLadder(); return; }
       if (act === 'brighter') { setRung(S.rung - 1); return; }
@@ -543,11 +541,6 @@
       if (act === 'modeScale') { playScale(G.MODE[S.mode], ROOT()); return; }
       if (act === 'pairPlay') { playPair(); return; }
       if (act === 'passerLoop') { loopPasser(); return; }
-      if (act === 'copy') {
-        const txt = $('#handoff').textContent, done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy handoff'; }, 1600); };
-        try { navigator.clipboard.writeText(txt).then(done, () => { selectPre(); }); } catch (err) { selectPre(); }
-        return;
-      }
       if (b.dataset.prog) { playProg(b.dataset.prog, +(b.dataset.bpm || 100), +(b.dataset.beats || 4), +(b.dataset.reps || 2)); return; }
       if (b.dataset.line) { playLine(b.dataset.line, b.dataset.chords || ''); return; }
       return;
@@ -557,10 +550,10 @@
     const cf = t.closest('[data-midis]');
     if (cf && cf.dataset.midis) { AU.init(); AU.strum(cf.dataset.midis.split(',').map(Number), AU.now(), 0.24, 0.03); }
   });
-  function selectPre() { const r = document.createRange(); r.selectNodeContents($('#handoff')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
   $('#rung').addEventListener('input', e => setRung(+e.target.value));
   $('#pRoot').addEventListener('change', e => { S.pRoot = +e.target.value; renderPasser(); });
   document.addEventListener('keydown', e => {
+    if (app.current() !== 'modes') return;
     if (e.target && e.target.closest && e.target.closest('input,select,textarea,button')) return;
     const hero = $('#top');
     if (!hero) return;
@@ -571,9 +564,7 @@
   });
 
   function labelStacks() { $$('table.stack').forEach(tb => { const hs = tb.rows[0] ? Array.prototype.map.call(tb.rows[0].cells, c => c.textContent) : []; $$('tbody td', tb).forEach(td => { if (!td.dataset.l) td.dataset.l = hs[td.cellIndex] || ''; }); }); }
-  new MutationObserver(labelStacks).observe(document.body, { childList: true, subtree: true });
-  renderSettings();
-  renderAll();
-  labelStacks();
-  if (window.GRB) window.GRB.mount($('#backing'), () => ({ follow: true, short: 'home chord', unit: 'scale', text: 'Under every ▶: the home chord of the scale it plays.' }));
-}
+  new MutationObserver(labelStacks).observe(root, { childList: true, subtree: true });
+  function render() { app.load(S, SHARE); S.fam = G.MODE[S.mode].fam; renderSettings(); renderAll(); labelStacks(); }
+  return { render, stop: () => AU.stop(), auto: () => ({ follow: true, short: 'home chord', unit: 'scale', text: 'In Modes, every ▶ plays over the home chord of the scale it plays.' }) };
+});

@@ -158,30 +158,23 @@ svg .bt text{fill:#fff;font-size:10px;font-weight:700}
 .notes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 @media(max-width:599px){.psec,.intro{padding:12px}.card{padding:12px}.slot{width:calc(50% - 5px)}.tools .segs{flex:1 1 100%}.tools .segs button{flex:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Guitar grimoire · the auditioner</p>
+ <p class="eyebrow">The auditioner</p>
  <h1>Progression Auditioner</h1>
- <p class="sub">Build a progression from your key's chords, then add moves, borrowed chords or any chord you like. Loop it with a strum, a pad, palm-muted power chords or an arpeggio, alone or with a line on top: the key's scale, each chord's own scale, arpeggios, voice-led triads or pentatonics. Each chord shows the scale that fits it and where its notes sit in one position. <a href="https://claude.ai/artifact/XnmfrcthK6PbYi2nhUiXT7">0 · Pentatonics &amp; CAGED</a> · <a href="https://claude.ai/artifact/KSzRSNjyQAvThLVq5A1k5U">I · Modal harmony</a> · <a href="https://claude.ai/artifact/SV2s3axwZsrR8SiRsSHLcQ">II · Triad Map</a></p>
+ <p class="sub">Build a progression from the key's chords, then add moves, borrowed chords, colour chords or any chord you like. Loop it with a strum, a pad, a tremolo, an arpeggio or palm-muted power chords, alone or with a line on top: the key's scale, each chord's own scale, its pentatonic, arpeggios or voice-led triads. Each chord shows the scale that fits it and where its notes sit in one position.</p>
 </div></header>
 
 <main class="wrap layout">
- <aside class="side" aria-label="Key, transport and sound">
-  <section class="card">
-   <div class="row2">
-    <label class="ctl"><span>Key</span><select id="key"></select></label>
-    <label class="ctl"><span>Scale</span><select id="mode"></select></label>
-   </div>
-   <label class="ctl"><span>Tuning</span><select id="tuning"></select></label>
-   <div class="ctl"><span>Guitar</span><div class="segs" id="inst" role="group" aria-label="Guitar"></div></div>
-  </section>
+ <aside class="side" aria-label="Transport and sound">
   <section class="card" aria-label="Transport">
    <div class="playrow"><button type="button" class="btn pri" id="play">▶ Play</button><button type="button" class="btn" id="stop">■ Stop</button></div>
    <div class="ctl"><span>Tempo</span><div class="tempo"><input type="range" id="bpm" min="50" max="220" step="2" aria-label="Tempo in beats per minute"><b id="bpmVal"></b></div></div>
    <div class="ctl"><span>Repeat</span><div class="segs" id="loop" role="group" aria-label="Repeat"></div></div>
-   <div class="ctl"><span>Backing</span><div class="segs" id="style" role="group" aria-label="Backing style"></div></div>
+   <label class="ctl"><span>Backing</span><select id="style"></select></label>
    <label class="ctl"><span>Over the chords</span><select id="over"></select></label>
    <div class="ctl"><span>New chords last</span><div class="segs" id="beats" role="group" aria-label="Beats for each new chord"></div></div>
   </section>
@@ -198,14 +191,18 @@ svg .bt text{fill:#fff;font-size:10px;font-weight:700}
   <section class="psec" id="addSec">
    <h2><span class="num">2</span>Add a chord</h2>
    <p class="cap">Tap a chord to hear it and add it to the end. The teal-edged chips are the scale's signature chords.</p>
-   <h3 class="ph" id="inKeyH"></h3>
-   <div class="chips" id="inKey"></div>
+   <h3 class="ph" id="auInKeyH"></h3>
+   <div class="chips" id="auInKey"></div>
    <div class="chips" id="inKey7"></div>
+   <details class="grp" id="colourBox"><summary>Colour chords in the key <span class="n" id="colourN"></span></summary>
+    <p class="cap">9ths, 11ths, 6/9, ♯11, sus and stacks of 4ths whose every note is in the scale: the modal, open sound in one grip.</p>
+    <div class="chips" id="colour"></div>
+   </details>
    <h3 class="ph">Moves from the Triad Map</h3>
    <div class="chips" id="moves"></div>
-   <details class="grp" id="borrowBox"><summary>Borrowed: one note outside the key</summary><div id="borrow"></div></details>
+   <details class="grp" id="auBorrowBox"><summary>Borrowed: one note outside the key</summary><div id="auBorrow"></div></details>
    <h3 class="ph">Any chord</h3>
-   <div class="anyrow"><select id="anyRoot" aria-label="Root"></select><select id="anyQ" aria-label="Chord type"></select><button type="button" class="btn sm" id="anyAdd">+ Add</button></div>
+   <div class="anyrow"><select id="auAnyRoot" aria-label="Root"></select><select id="auAnyQ" aria-label="Chord type"></select><button type="button" class="btn sm" id="anyAdd">+ Add</button></div>
   </section>
 
   <section class="psec" id="overSec">
@@ -215,9 +212,10 @@ svg .bt text{fill:#fff;font-size:10px;font-weight:700}
     <div><h3>On the guitar</h3><p id="overGuitar"></p></div>
    </div>
    <div class="notes" id="overNotes"></div>
-   <div class="tools"><div class="segs" id="pos" role="group" aria-label="Position on the neck"></div><div class="segs" id="lab" role="group" aria-label="What the dots show"></div></div>
+   <div class="tools"><div class="segs" id="auPos" role="group" aria-label="Position on the neck"></div><div class="segs" id="auLab" role="group" aria-label="What the dots show"></div></div>
    <div class="legend"><span><i class="lg r">R</i>Chord root</span><span><i class="lg p">3</i>Chord tone</span><span><i class="lg a">9</i>Scale note</span><span><i class="lg t">♯11</i>The scale's tell</span></div>
    <div class="neckwrap" id="overNeck"></div>
+   <div class="golinks" id="overLinks"></div>
   </section>
  </div>
 </main>

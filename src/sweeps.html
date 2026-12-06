@@ -59,8 +59,8 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .sdeg{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:var(--mute);padding-top:10px}
 .main{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px clamp(8px,2vw,22px) 18px}
 .chead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
-#cName{font-size:clamp(34px,5vw,48px)}
-#cWhat{margin:0;color:var(--mute);font-size:15px}
+#arCName{font-size:clamp(34px,5vw,48px)}
+#arCWhat{margin:0;color:var(--mute);font-size:15px}
 .cnotes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
 .cn{display:inline-grid;justify-items:center;min-width:48px;padding:3px 8px;border-radius:10px;border:1.5px solid var(--ink);line-height:1.2}
 .cn b{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:16px}
@@ -135,16 +135,20 @@ svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
 .foot ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
 @media(max-width:599px){.main{padding:12px 8px}.tabs button{padding:0 11px;font-size:13.5px}.card{padding:12px}.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.systabs{margin:12px 0 4px}.systabs button{font-weight:600}
+.lead{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 10px}
+.lead p{margin:0 0 6px;max-width:84ch}.lead p:last-child{margin:0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Guitar grimoire · Volume II, part 2</p>
- <h1>Sweep Arpeggios</h1>
- <p class="sub">Sweep shapes on 3, 4, 5, 6 and 7 strings, on every string group, low and middle ones included. Pick a chord and a group: each card is one shape with its tab and pick strokes, ready to loop. The <a href="https://claude.ai/artifact/SV2s3axwZsrR8SiRsSHLcQ">Triad Map</a> has the three-string chord grips; <a href="https://claude.ai/artifact/KSzRSNjyQAvThLVq5A1k5U">Volume I</a> has the modes; <a href="https://claude.ai/artifact/1g7nxSiv4jqtFNRiNCGJMW">Volume III</a> adds taps to these shapes; the <a href="https://claude.ai/artifact/1j4YZtPKEViJAbNhfqvUxA">Progression Auditioner</a> plays arpeggios over your own chord loop.</p>
+ <p class="eyebrow">Volume II, part 2</p>
+ <h1>Arpeggios</h1>
+ <p class="sub">One chord, five ways to play it as a line: sweep shapes on 3 to 7 strings and every string group, the five CAGED positions, inversions up the neck, string-skipping patterns and spread triads. Each card has its tab with pick strokes and plays over the chord. Pick any chord, or one that sits inside the key and scale in the settings bar.</p>
 </div></header>
 
-<main class="wrap layout">
+<div class="wrap layout">
  <aside class="side" aria-label="Chord and guitar">
   <section class="card" aria-label="Chord">
    <label class="ctl"><span>Root</span><select id="root"></select></label>
@@ -154,36 +158,43 @@ svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
    <div class="chips" id="qSev"></div>
   </section>
   <details class="card sbox" id="scaleBox" aria-label="Arpeggios inside a scale">
-   <summary>Arpeggios inside a scale</summary>
-   <div class="row2"><label class="ctl"><span>Key</span><select id="sKey"></select></label><label class="ctl"><span>Scale</span><select id="sMode"></select></label></div>
+   <summary id="sTitle">Arpeggios inside the scale</summary>
    <div id="sChips"></div>
-   <p class="cap">Every arpeggio on this page whose notes all sit in the scale, by the scale note it starts on; tap one to load its shapes. Includes the exotic and symmetric scales from Volume I.</p>
+   <p class="cap">Every arpeggio here whose notes all sit in the key and scale from the settings bar, by the scale note it starts on; tap one to load it. Works for all 34 scales, exotic and symmetric ones included.</p>
   </details>
-  <section class="card" aria-label="Guitar and display">
-   <label class="ctl"><span>Tuning</span><select id="tuning"></select></label>
-   <div class="ctl"><span>Guitar</span><div class="segs" id="inst" role="group" aria-label="Guitar"></div></div>
-   <div class="ctl"><span>Dots show</span><div class="segs" id="lab" role="group" aria-label="What the dots show"></div></div>
-   <div id="backing"></div>
-   <div class="ctl"><span>Playback speed</span><div class="segs" id="speed" role="group" aria-label="Playback speed"></div></div>
-   <button type="button" class="btn" id="stop">■ Stop sound</button>
+  <section class="card" aria-label="Display">
+   <div class="ctl"><span>Dots show</span><div class="segs" id="arLab" role="group" aria-label="What the dots show"></div></div>
+   <div class="ctl"><span>Playback speed</span><div class="segs" id="arSpeed" role="group" aria-label="Playback speed"></div></div>
   </section>
  </aside>
 
  <section class="main" aria-label="Sweep shapes">
-  <div class="chead"><h2 id="cName"></h2><p id="cWhat"></p></div>
-  <div class="cnotes" id="cNotes"></div>
+  <div class="chead"><h2 id="arCName"></h2><p id="arCWhat"></p></div>
+  <div class="cnotes" id="arCNotes"></div>
+  <div class="golinks" id="arpLinks"></div>
+  <div class="tabs systabs" id="sys" role="group" aria-label="Arpeggio system"></div>
+  <div id="pSys" hidden>
+   <div class="lead" id="sysTxt"></div>
+   <div class="tabs" id="parTabs" role="group" aria-label="Which strings" hidden></div>
+   <div class="legend"><span><i class="lg r0">R</i>Root</span><span><i class="lg r1">3</i>3rd</span><span><i class="lg r2">5</i>5th</span><span><i class="lg r3">7</i>7th</span><span>⊓ down-pick · V up-pick: economy picking, down crossing up a string, up crossing down, alternate on one string</span></div>
+   <div class="cards" id="sysCards"></div>
+   <h2 class="sect">Drills</h2>
+   <div id="sysDrills"></div>
+   <p class="cap" id="sysSrc"></p>
+  </div>
+  <div id="pSweep">
   <div class="tabs" id="counts" role="group" aria-label="How many strings"></div>
   <div class="tabs" id="groups" role="group" aria-label="Which strings"></div>
 
   <h2 class="sect">Where the shapes sit</h2>
   <p class="cap" id="where"></p>
-  <div class="tabs" id="range" role="group" aria-label="How much of the neck"></div>
+  <div class="tabs" id="arRange" role="group" aria-label="How much of the neck"></div>
   <div class="neckwrap" id="neck"></div>
 
   <h2 class="sect">The shapes</h2>
   <div class="legend"><span><i class="lg r0">R</i>Root</span><span><i class="lg r1">3</i>3rd</span><span><i class="lg r2">5</i>5th</span><span><i class="lg r3">7</i>7th</span><span><i class="lg ext"></i>Stretch or tap</span><span>⊓ down-pick · V up-pick · <i style="color:var(--acc)">h</i> hammer-on · <i style="color:var(--acc)">p</i> pull-off</span></div>
   <div class="cards" id="cards"></div>
-  <p class="cap" id="note"></p>
+  <p class="cap" id="arNote"></p>
 
   <h2 class="sect">Drills</h2>
   <div id="drills"></div>
@@ -196,8 +207,9 @@ svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
    <li><b>Turnarounds.</b> The hammer-on and pull-off at each end of a shape change direction without an extra pick stroke; make the pull-off at the top as clear as the picked notes.</li>
    <li><b>Speed last.</b> Loop one shape at the tempo where it is clean, then link shapes, then move it through the changes.</li>
   </ul>
+  </div>
  </section>
-</main>
+</div>
 
 <footer class="wrap foot">
  <b>Lessons behind the shapes and the technique notes</b>
@@ -208,6 +220,16 @@ svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
   <li>Premier Guitar, Nita Strauss: <a href="https://www.premierguitar.com/articles/Drop_Dead_Shred_Sweep_City">Drop Dead Shred: Sweep City</a></li>
   <li>MusicRadar: <a href="https://musicradar.com/tuition/guitars/30-day-guitar-challenge-day-26-sweep-picking-masterclass-626700">Sweep picking masterclass</a></li>
   <li>TrueFire / JamPlay, Straten Marshall: <a href="https://truefire.com/c2299">Sweep Picking 101</a> (diminished shapes moving in three-fret steps)</li>
+ </ul>
+ <b>Lessons behind the arpeggio systems</b>
+ <ul>
+  <li>Berklee Online, Shaun Michaud: <a href="https://online.berklee.edu/courses/metal-guitar">Metal Guitar</a> course syllabus: 7th-chord arpeggios in every inversion (lesson 6), triad arpeggios and string-skipping triads (8), string-skipping 7th arpeggios in every inversion (10), octave displacement and open triad arpeggios (11)</li>
+  <li>guitar.com: <a href="https://guitar.com/lessons/beginner/%E2%80%8Bhow-to-get-better-at-guitar-using-the-caged-system-part-5/">How to get better at guitar using the CAGED system, part 5</a> (arpeggios in the CAGED shapes)</li>
+  <li>JustinGuitar: <a href="https://justinguitar.com/guitar-lessons/arpeggios-why-how-which-when-ar-101">Arpeggios: why, how, which, when</a> (five arpeggio shapes for each chord)</li>
+  <li>Applied Guitar Theory: <a href="https://appliedguitartheory.com/lessons/major-minor-dominant-7th-arpeggios/">Major 7, minor 7 and dominant 7 arpeggios</a> (the 7th arpeggios in CAGED forms)</li>
+  <li>Guitar Player: <a href="https://www.guitarplayer.com/technique/guitar-essentials-learn-arpeggios-in-one-hour-tab-audio">Learn arpeggios in one hour</a> (inversions shorten the move to the next chord)</li>
+  <li>Premier Guitar: <a href="https://www.premierguitar.com/lessons/style-guide-all-about-arpeggios?page=3">Style Guide: all about arpeggios</a> (spread arpeggio shapes)</li>
+  <li>Shaun Baxter, Guitar Techniques: 7th arpeggios from each CAGED shape, and their inversions 1-3-5-7, 3-5-7-1, 5-7-1-3 and 7-1-3-5 for moving along the neck</li>
  </ul>
  <p class="cap">How the shapes are chosen: notes climb through the chord tones in order; each string gets one note, or two joined by a hammer-on and pull-off; the hand stays inside a five-fret box, and the top string may reach one fret further. Shapes with a two-note turnaround at the ends, fewer rolls and no extra notes in the middle rank first.</p>
 </footer>

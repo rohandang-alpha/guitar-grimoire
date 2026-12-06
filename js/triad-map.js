@@ -1,8 +1,8 @@
-/* Triad Map v2 · the teacher's sheet: three strings at a time, up the whole neck. Uses GR (engine.js) and GR.T (triad.js). */
-{
+/* Triad Map v2 (a section of the app) · the teacher's sheet: three strings at a time, up the whole neck. Uses GR (engine.js) and GR.T (triad.js). */
+GG.section('triads', function (root, app) {
   const G = window.GR, T = G.T;
   if (!T.TQ.sus4) T.TQ.sus4 = { iv: [0, 5, 7], lab: ['R', '4', '5'], sym: 'sus4', name: 'sus4', steps: [0, 3, 4] };
-  const $ = s => document.querySelector(s);
+  const $ = s => root.querySelector(s);
   const esc = G.esc;
   const mq = window.matchMedia('(max-width: 599px)');
   const narrow = () => mq.matches;
@@ -13,14 +13,14 @@
   const SKEY = 'grimoire-triad-sheet-v2';
   const S = Object.assign({}, DEF, { d: 0, q: 'min' });
   try { const sv = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (sv) Object.keys(DEF).forEach(k => { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
-  const SHARE = { root: 'root', mode: 'mode', inst: 'inst', six: 'six', seven: 'seven' };   /* settings shared across the site (js/shared.js), when present */
-  if (window.GRS) window.GRS.load(S, SHARE);
+  const SHARE = { root: 'root', mode: 'mode', inst: 'inst', six: 'six', seven: 'seven' };   /* the app's settings (GG): key, scale, guitar, tunings */
+  app.load(S, SHARE);
   const VALID = { inst: ['six', 'seven'], six: SIX, seven: SEVEN, lab: ['tone', 'note'], view: ['one', 'key'], range: ['15', '24'] };
   Object.keys(VALID).forEach(k => { if (VALID[k].indexOf(S[k]) < 0) S[k] = DEF[k]; });
   if (!(Number.isInteger(S.root) && S.root >= 0 && S.root < 12)) S.root = DEF.root;
   if (!G.MODE[S.mode]) S.mode = DEF.mode;
   if (!/^S[1-5]$/.test(String(S.set))) S.set = DEF.set;
-  function save() { try { const o = {}; Object.keys(DEF).forEach(k => { o[k] = S[k]; }); localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} if (window.GRS) window.GRS.save(S, SHARE); }
+  function save() { try { const o = {}; Object.keys(DEF).forEach(k => { o[k] = S[k]; }); localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} }
 
   const QN = [['maj', 'Maj'], ['min', 'Min'], ['dim', 'Dim'], ['aug', 'Aug'], ['sus', 'Sus2'], ['sus4', 'Sus4']];
   const QWORD = { maj: 'Major', min: 'Minor', dim: 'Diminished', aug: 'Augmented', sus: 'Sus2', sus4: 'Sus4', 'maj♭5': 'Major ♭5', 'sus2♭5': 'Sus2 ♭5' };
@@ -80,10 +80,10 @@
     let ctx = null, out = null, srcs = [];
     const cache = {};
     function init() {
-      if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
-      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-      try { ctx = new AC(); } catch (e) { return null; }
-      out = ctx.createDynamicsCompressor(); out.threshold.value = -16; out.ratio.value = 4; out.connect(ctx.destination);
+      /* one audio context for the whole app (js/backing.js) */
+      const I = window.GRB && window.GRB.io();
+      if (!I) return null;
+      ctx = I.ctx; out = I.out;
       return ctx;
     }
     const hz = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -232,16 +232,6 @@
     return `<button type="button" class="chip${cls}${on ? ' on' : ''}" data-d="${d}" data-q="${q}" aria-pressed="${on}"><b>${esc(name)}</b><small>${esc(num)}</small></button>`;
   }
   function renderControls() {
-    const k = $('#key');
-    k.innerHTML = G.ROOTS.map((r, i) => `<option value="${i}"${i === S.root ? ' selected' : ''}>${esc(r.n)}</option>`).join('');
-    k.onchange = () => { S.root = +k.value; toTonic(); save(); render(); };
-    const m = $('#mode');
-    m.innerHTML = Object.keys(G.FAM).map(f => `<optgroup label="${esc(G.FAM[f])}">${G.MODES.filter(x => x.fam === f).map(x => `<option value="${x.id}"${x.id === S.mode ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
-    m.onchange = () => { S.mode = m.value; toTonic(); save(); render(); };
-    seg('#inst', 'inst', [['seven', '7-string'], ['six', '6-string']]);
-    const tn = $('#tuning'), list = S.inst === 'six' ? SIX : SEVEN, cur = S.inst === 'six' ? S.six : S.seven;
-    tn.innerHTML = list.map(x => `<option value="${x}"${x === cur ? ' selected' : ''}>${esc(G.TUN[x].name)} · ${esc(G.TUN[x].names.join(' '))}</option>`).join('');
-    tn.onchange = () => { S[S.inst] = tn.value; save(); render(); };
     seg('#lab', 'lab', [['tone', 'R 3 5'], ['note', 'Notes']]);
     $('#inKeyH').textContent = `In ${H.root.n} ${H.mode.name}`;
     $('#inKey').innerHTML = CH.map(c => chip(G.mod(c.rootPc - H.root.pc, 12), c.q3, c.tri, c.num + arrow(c), '')).join('');
@@ -329,13 +319,35 @@
   }
   /* the key's home chord: what the ▶ Play strips sound over (js/backing.js), unless the player picks another */
   const homeChord = () => window.GRB ? window.GRB.fromMode(G, H.mode, H.root, false) : null;
-  function render() { setHome(); renderControls(); renderSheet(); if (window.GRB) window.GRB.refresh(); }
+  /* links from the chord on the sheet to the other tabs */
+  function renderLinks() {
+    const a = info(S.d, S.q), iv = T.TQ[a.q].iv.slice(), c = { pc: a.pc, iv };
+    $('#triLinks').innerHTML = S.view === 'one'
+      ? app.link('auditioner', `Add ${a.name} to the progression`, { add: c }) + app.link('arpeggios', `${a.name} as sweeps and arpeggios`, { chord: c })
+      : app.link('auditioner', `Loop the key's chords`, { preset: 'home' }) + app.link('modes', `${H.root.n} ${H.mode.name} in the mode atlas`, { at: 'atlas' });
+  }
+  let lastKey = null;
+  function render() {
+    app.load(S, SHARE);
+    const k = S.root + '|' + S.mode;
+    if (lastKey !== null && lastKey !== k) toTonic();
+    lastKey = k;
+    setHome(); renderControls(); renderSheet(); renderLinks();
+  }
+  /* a chord passed from another tab: show it here */
+  function open(p) {
+    const c = p && p.chord; if (!c || !Array.isArray(c.iv)) return;
+    const tri = c.iv.slice(0, 3).map(x => G.mod(x, 12)).join(',');
+    const q = Object.keys(T.TQ).find(k => T.TQ[k].iv.join(',') === tri) || (c.iv[1] === 3 ? 'min' : 'maj');
+    S.d = G.mod(c.pc - H.root.pc, 12); S.q = q; S.view = 'one'; save(); renderControls(); renderSheet(); renderLinks();
+  }
 
-  document.addEventListener('click', e => {
+  root.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (b) {
+      if (b.dataset.go) return;
       if (b.dataset.q && b.dataset.d != null) { S.d = +b.dataset.d; S.q = b.dataset.q; render(); return; }
-      if (b.dataset.view) { if (S.view !== b.dataset.view) { S.view = b.dataset.view; save(); renderSheet(); } return; }
+      if (b.dataset.view) { if (S.view !== b.dataset.view) { S.view = b.dataset.view; save(); renderSheet(); renderLinks(); } return; }
       if (b.dataset.range) { if (S.range !== b.dataset.range) { S.range = b.dataset.range; save(); renderSheet(); } return; }
       if (b.dataset.set) { if (S.set !== b.dataset.set) { S.set = b.dataset.set; save(); renderSheet(); } return; }
       if (b.id === 'playUp') {
@@ -346,7 +358,6 @@
         if (window.GRB && all.length) window.GRB.under(t0, all.length * 0.62 + 1.2, homeChord(), AU.io());
         return;
       }
-      if (b.id === 'stop') AU.stop();
       return;
     }
     const d = e.target.closest('[data-m]');
@@ -357,8 +368,7 @@
   const onMq = () => renderSheet();
   if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
 
-  setHome(); S.d = 0; S.q = H.tonic.q;
+  setHome(); S.d = 0; S.q = H.tonic.q; lastKey = S.root + '|' + S.mode;
   const bb = $('#borrowBox'); if (bb && !narrow()) bb.open = true;
-  if (window.GRB) window.GRB.mount($('#backing'), homeChord);
-  render();
-}
+  return { render, open, stop: () => AU.stop(), auto: homeChord };
+});

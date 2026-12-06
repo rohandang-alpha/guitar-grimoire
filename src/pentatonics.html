@@ -36,7 +36,7 @@ button,select{font:inherit;color:inherit}
 .top h1{font-size:clamp(30px,4.6vw,46px);margin:2px 0 6px}
 .top .sub{margin:0;color:var(--mute);max-width:80ch;font-size:15.5px}
 .layout{display:grid;gap:14px;padding-block:12px 26px}
-@media(min-width:1100px){.layout{grid-template-columns:310px minmax(0,1fr);align-items:start;gap:22px}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;padding-right:2px}}
+@media(min-width:1100px){.layout:not(.one){grid-template-columns:310px minmax(0,1fr);align-items:start;gap:22px}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;padding-right:2px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .ctl{display:grid;gap:4px;margin-bottom:10px}
 .ctl>span{font-size:12.5px;font-weight:600;color:var(--mute)}
@@ -53,6 +53,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .main{display:grid;gap:14px}
 .intro,.psec{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px clamp(12px,2vw,22px) 14px}
 .intro p{margin:0 0 8px;max-width:84ch}
+.intro .tools{margin:4px 0 8px}
 .psec h2{font-size:clamp(21px,2.6vw,26px);margin-bottom:8px}
 .psec .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;font-size:14px;margin-right:8px;vertical-align:4px}
 .duo{display:grid;gap:10px 18px}
@@ -130,36 +131,21 @@ svg .bt text{fill:#fff;font-size:10px;font-weight:700}
 .foot ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
 @media(max-width:599px){.psec,.intro{padding:12px}.card{padding:12px}.cards,.subs{grid-template-columns:1fr}.tools .segs{flex:1 1 100%}.tools .segs button{flex:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Guitar grimoire · Volume 0 · the base</p>
+ <p class="eyebrow">Volume 0 · the base</p>
  <h1>Pentatonics &amp; CAGED</h1>
- <p class="sub">Where the roots sit, the five pentatonic boxes, and how every other scale in the grimoire is one of those boxes plus two notes. Generated in your key, scale and tuning; every box plays over a chord. The applied material stays where it was: <a href="https://claude.ai/artifact/KSzRSNjyQAvThLVq5A1k5U">I · Modal harmony</a> · <a href="https://claude.ai/artifact/SV2s3axwZsrR8SiRsSHLcQ">II · Triad Map</a> · <a href="https://claude.ai/artifact/6q18vzFwyEKDobywjdxDBz">II · Sweeps</a> · <a href="https://claude.ai/artifact/1g7nxSiv4jqtFNRiNCGJMW">III · Tapping</a> · <a href="https://claude.ai/artifact/1j4YZtPKEViJAbNhfqvUxA">the Progression Auditioner</a>.</p>
+ <p class="sub">Where the roots sit, the five pentatonic boxes, and how every other scale here is one of those boxes plus two notes. Everything follows the settings bar above; the applied material is in the other tabs.</p>
 </div></header>
 
-<main class="wrap layout">
- <aside class="side" aria-label="Key, scale and guitar">
-  <section class="card">
-   <div class="row2">
-    <label class="ctl"><span>Key</span><select id="key"></select></label>
-    <label class="ctl"><span>Scale</span><select id="mode"></select></label>
-   </div>
-   <label class="ctl"><span>Tuning</span><select id="tuning"></select></label>
-   <div class="ctl"><span>Guitar</span><div class="segs" id="inst" role="group" aria-label="Guitar"></div></div>
-   <div class="ctl"><span>Dots show</span><div class="segs" id="lab" role="group" aria-label="What the dots show"></div></div>
-  </section>
-  <section class="card" aria-label="Sound">
-   <div id="backing"></div>
-   <div class="ctl"><span>Playback speed</span><div class="segs" id="speed" role="group" aria-label="Playback speed"></div></div>
-   <button type="button" class="btn" id="stop">■ Stop sound</button>
-  </section>
- </aside>
-
+<div class="wrap layout one">
  <div class="main">
   <section class="intro" aria-label="How to read this page">
-   <p>Learn this page once and the rest of the grimoire reads as small changes to it. Each section has the theory first, then what it means under your hands; every diagram is drawn for the key, scale, guitar and tuning on the left.</p>
+   <p>Learn this page once and the rest of the grimoire reads as small changes to it. Each section has the theory first, then what it means under your hands; every diagram is drawn for the key, scale, guitar and tuning in the settings bar.</p>
+   <div class="tools"><div class="segs" id="ptLab" role="group" aria-label="What the dots show"></div><div class="segs" id="ptSpeed" role="group" aria-label="Playback speed"></div></div>
    <div class="legend"><span><i class="lg r">1</i>Root</span><span><i class="lg p">5</i>Pentatonic note</span><span><i class="lg a">2</i>Added note</span><span><i class="lg t">6</i>The scale's tell</span><span><i class="lg m">♭5</i>Pentatonic note moved a fret</span><span><i class="lg b">♭5</i>Blue note</span></div>
   </section>
 
@@ -202,6 +188,7 @@ svg .bt text{fill:#fff;font-size:10px;font-weight:700}
    </div>
    <div class="cards" id="growCards"></div>
    <p class="drill"><b>Drill</b><span id="growDrill"></span></p>
+   <div class="golinks" id="growLinks"></div>
   </section>
 
   <section class="psec" id="inside">
@@ -221,7 +208,7 @@ svg .bt text{fill:#fff;font-size:10px;font-weight:700}
    </details>
   </section>
  </div>
-</main>
+</div>
 
 <footer class="wrap foot">
  <b>Lessons behind this page</b>

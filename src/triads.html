@@ -147,30 +147,20 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .foot ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
 @media(max-width:599px){.main{padding:12px 8px}.tabs button{padding:0 11px;font-size:13.5px}.card{padding:12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Guitar grimoire · Volume II</p>
+ <p class="eyebrow">Volume II</p>
  <h1>Triad Map</h1>
- <p class="sub">Three strings at a time, up the whole neck, the way a teacher draws it on staff paper. Pick a chord; each tinted box on the sheet is one grip. Modes and theory are in <a href="https://claude.ai/artifact/KSzRSNjyQAvThLVq5A1k5U">Volume I</a>; sweep shapes are in <a href="https://claude.ai/artifact/6q18vzFwyEKDobywjdxDBz">Sweep Arpeggios</a>; tapping is in <a href="https://claude.ai/artifact/1g7nxSiv4jqtFNRiNCGJMW">Volume III</a>; the pentatonic boxes and CAGED frames are in <a href="https://claude.ai/artifact/XnmfrcthK6PbYi2nhUiXT7">Volume 0</a>; to loop chords and hear lines over them, use the <a href="https://claude.ai/artifact/1j4YZtPKEViJAbNhfqvUxA">Progression Auditioner</a>.</p>
+ <p class="sub">Three strings at a time, up the whole neck, the way a teacher draws it on staff paper. Pick a chord; each tinted box on the sheet is one grip. The key, scale and tuning come from the settings bar; any chord here can go into the Auditioner or the Arpeggios tab.</p>
 </div></header>
 
-<main class="wrap layout">
+<div class="wrap layout">
  <aside class="side" aria-label="Key, guitar and chord">
-  <section class="card" aria-label="Key and guitar">
-   <div class="row2">
-    <label class="ctl"><span>Key</span><select id="key"></select></label>
-    <label class="ctl"><span>Mode</span><select id="mode"></select></label>
-   </div>
-   <label class="ctl"><span>Tuning</span><select id="tuning"></select></label>
-   <div class="row2">
-    <div class="ctl"><span>Guitar</span><div class="segs" id="inst" role="group" aria-label="Guitar"></div></div>
-    <div class="ctl"><span>Dots show</span><div class="segs" id="lab" role="group" aria-label="What the dots show"></div></div>
-   </div>
-   <div id="backing"></div>
-  </section>
   <section class="card" aria-label="Choose a triad">
+   <div class="ctl"><span>Dots show</span><div class="segs" id="lab" role="group" aria-label="What the dots show"></div></div>
    <h2 class="ph" id="inKeyH">In the key</h2>
    <div class="chips" id="inKey"></div>
    <details class="bbox" id="borrowBox">
@@ -193,11 +183,12 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
   <div class="setrow" id="setRow" hidden><div class="tabs" id="setChips" role="group" aria-label="String set"></div></div>
   <div class="legend" id="legend"></div>
   <div class="scroll"><div class="sheet" id="sheet"></div></div>
-  <div class="btns"><button type="button" class="btn pri" id="playUp">▶ Play</button><button type="button" class="btn" id="stop">■ Stop</button></div>
+  <div class="btns"><button type="button" class="btn pri" id="playUp">▶ Play</button></div>
+  <div class="golinks" id="triLinks"></div>
   <p class="cap" id="note"></p>
   <p class="cap">Tap a box to strum that grip, or a dot to hear one note. On an iPhone, sound needs the silent switch off.</p>
  </section>
-</main>
+</div>
 
 <section class="wrap practice" aria-labelledby="pr">
  <h2 id="pr">How to practise the sheet</h2>

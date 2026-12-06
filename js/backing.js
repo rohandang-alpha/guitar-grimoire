@@ -13,7 +13,10 @@ window.GRB = (function () {
     ['sus2', 'sus2', 'sus2', [0, 2, 7]], ['sus4', 'sus4', 'sus4', [0, 5, 7]], ['dim', '°', 'diminished', [0, 3, 6]], ['aug', '+', 'augmented', [0, 4, 8]],
     ['maj7', 'maj7', 'maj7', [0, 4, 7, 11]], ['7', '7', '7', [0, 4, 7, 10]], ['m7', 'm7', 'm7', [0, 3, 7, 10]], ['m7b5', 'm7♭5', 'm7♭5', [0, 3, 6, 10]],
     ['dim7', '°7', '°7', [0, 3, 6, 9]], ['mmaj7', 'm(maj7)', 'm(maj7)', [0, 3, 7, 11]], ['maj7s5', 'maj7♯5', 'maj7♯5', [0, 4, 8, 11]],
-    ['7b9', '7♭9', '7♭9', [0, 4, 7, 10, 13]], ['7s9', '7♯9', '7♯9', [0, 4, 7, 10, 15]], ['add9', 'add9', 'add9', [0, 4, 7, 14]], ['madd9', 'm(add9)', 'm(add9)', [0, 3, 7, 14]]
+    ['7b9', '7♭9', '7♭9', [0, 4, 7, 10, 13]], ['7s9', '7♯9', '7♯9', [0, 4, 7, 10, 15]], ['add9', 'add9', 'add9', [0, 4, 7, 14]], ['madd9', 'm(add9)', 'm(add9)', [0, 3, 7, 14]],
+    /* colour chords: 9ths, 11ths, 6/9, ♯11, 7sus4 and a stack of 4ths */
+    ['maj9', 'maj9', 'maj9', [0, 4, 7, 11, 14]], ['m9', 'm9', 'm9', [0, 3, 7, 10, 14]], ['9', '9', '9', [0, 4, 7, 10, 14]], ['m11', 'm11', 'm11', [0, 3, 7, 10, 14, 17]],
+    ['69', '6/9', '6/9', [0, 4, 7, 9, 14]], ['maj7s11', 'maj7♯11', 'maj7♯11', [0, 4, 7, 11, 18]], ['7sus4', '7sus4', '7sus4', [0, 5, 7, 10]], ['q4', ' 4ths', 'stack of 4ths', [0, 5, 10, 15]]
   ];
   var Q = {}; QS.forEach(function (q) { Q[q[0]] = { id: q[0], suf: q[1], label: q[2], iv: q[3] }; });
   var MODES = ['none', 'drone', 'chord'];
@@ -125,6 +128,16 @@ window.GRB = (function () {
     var bus = driveBus(I);
     ms.forEach(function (m) { pluck(m, t, dur || 0.14, vel == null ? 0.28 : vel, I, bus); });
   }
+  /* tremolo: the top two chord tones picked as fast repeated notes over a held bass, the post-rock / blackgaze texture */
+  function tremolo(root, iv, t, d, rate, I) {
+    I = I || io(); if (!I) return;
+    var r = bassOf(root) + 24, ups = iv.slice(1).map(function (x) { return r + x; }).filter(function (m) { return m <= 79; });
+    var top = ups.slice(-2), step = 1 / (rate || 12), n = Math.max(1, Math.floor(d / step));
+    if (!top.length) top = [r];
+    for (var k = 0; k < n; k++) pluck(top[Math.floor(k / 6) % top.length], t + k * step, step * 1.6, k % 6 === 0 ? 0.17 : 0.11, I);
+    var bg = I.ctx.createGain(); env(bg.gain, t, t + d, 0.13, 0.03, 0.2); bg.connect(I.out);
+    osc(I.ctx, 'triangle', bassOf(root), 0, t, t + d + 0.25, bg);
+  }
   /* the backing under a page's notes */
   function under(t0, d, auto, I) {
     I = I || io(); if (!I || st.mode === 'none' || !auto) return;
@@ -191,5 +204,5 @@ window.GRB = (function () {
     });
   }
   return { NAMES: NAMES, QS: QS, Q: Q, chord: chord, fromMode: fromMode, resolve: resolve, state: function () { return st; },
-    io: io, now: now, stop: stop, pad: pad, drone: drone, pluck: pluck, strum: strum, chug: chug, under: under, mount: mount, refresh: refresh };
+    io: io, now: now, stop: stop, pad: pad, drone: drone, pluck: pluck, strum: strum, chug: chug, tremolo: tremolo, under: under, mount: mount, refresh: refresh };
 })();

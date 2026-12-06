@@ -1,18 +1,18 @@
-/* Guitar Grimoire · Progression Auditioner.
+/* Guitar Grimoire · Progression Auditioner (a section of the app).
    Chords are stored as semitones above the key root plus their intervals, so changing the key transposes the progression.
    Each chord gets the scale that fits it with the fewest changes to the key; the progression loops with a backing style
    and, if chosen, a line on top built from the key's scale, each chord's scale, its pentatonic, arpeggios or voice-led triads. */
-{
-  const G = window.GR, T = G.T, B = window.GRB, $ = s => document.querySelector(s), esc = G.esc, mod = x => G.mod(x, 12);
+GG.section('auditioner', function (root, app) {
+  const G = window.GR, T = G.T, B = window.GRB, $ = s => root.querySelector(s), esc = G.esc, mod = x => G.mod(x, 12);
   const SIX = ['d6', 'e6', 'dd6', 'dc6', 'db6'], SEVEN = ['b7', 'a7'];
   const SKEY = 'grimoire-prog-v1';
-  const STYLES = [['strum', 'Strum'], ['pad', 'Pad'], ['power', 'Power'], ['arp', 'Arp']];
+  const STYLES = [['strum', 'Strum: open chords'], ['pad', 'Pad: sustained'], ['tremolo', 'Tremolo: post-rock, blackgaze'], ['arp', 'Arpeggio: picked'], ['power', 'Power chords: palm-muted']];
   const OVERS = [['none', 'Nothing: just the chords'], ['scale', "The key's scale"], ['cscale', "Each chord's own scale"], ['pent', "Each chord's pentatonic"], ['arp', 'Arpeggios of each chord'], ['triad', 'Voice-led triads']];
   const DEF = { root: 11, mode: 'aeolian', inst: 'seven', six: 'd6', seven: 'b7', bpm: 100, beats: 4, style: 'strum', over: 'cscale', loop: true, pos: 1, lab: 'chord', slots: null };
   const SHARE = { root: 'root', mode: 'mode', inst: 'inst', six: 'six', seven: 'seven' };
   const S = Object.assign({}, DEF);
   try { Object.assign(S, JSON.parse(localStorage.getItem(SKEY) || '{}')); } catch (e) {}
-  if (window.GRS) window.GRS.load(S, SHARE);
+  app.load(S, SHARE);
   if (!(Number.isInteger(S.root) && S.root >= 0 && S.root < 12)) S.root = DEF.root;
   if (!G.MODE[S.mode]) S.mode = DEF.mode;
   if (['six', 'seven'].indexOf(S.inst) < 0) S.inst = DEF.inst;
@@ -27,10 +27,7 @@
   if (['chord', 'key', 'note'].indexOf(S.lab) < 0) S.lab = DEF.lab;
   const okSlot = x => x && Number.isInteger(x.rel) && x.rel >= 0 && x.rel < 12 && Array.isArray(x.iv) && x.iv.length >= 2 && x.iv.every(Number.isInteger) && Number.isInteger(x.beats) && x.beats >= 1 && x.beats <= 16;
   S.slots = Array.isArray(S.slots) ? S.slots.filter(okSlot).slice(0, 32) : null;
-  function save() {
-    try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {}
-    if (window.GRS) window.GRS.save(S, SHARE);
-  }
+  function save() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} }
   const ROOT = () => G.ROOTS[S.root], MODE = () => G.MODE[S.mode], TUN = () => G.TUN[S.inst === 'six' ? S.six : S.seven];
   const P = d => G.pretty(d), list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   let H = null, sel = 0, cur = -1, playing = false, timers = [];
@@ -41,10 +38,11 @@
   function rootName(rel) { const pc = mod(H.root.pc + rel), i = H.pcs.indexOf(pc); return i >= 0 ? G.spell(H.root, H.tokens[i]) : T.triName(pc, 'maj', H.preferFlat).root; }
   const rootObj = rel => { const n = rootName(rel); return { n, l: 'CDEFGAB'.indexOf(n[0]), pc: mod(H.root.pc + rel) }; };
   const nameOf = sl => rootName(sl.rel) + suffix(sl.iv);
-  const TRIQ = { '0,4,7': 'maj', '0,3,7': 'min', '0,3,6': 'dim', '0,4,8': 'aug', '0,2,7': 'sus', '0,5,7': 'sus4', '0,4,6': 'maj♭5', '0,2,6': 'sus2♭5' };
+  const TRIQ = { '0,4,7': 'maj', '0,3,7': 'min', '0,3,6': 'dim', '0,4,8': 'aug', '0,2,7': 'sus', '0,5,7': 'sus4', '0,4,6': 'maj♭5', '0,2,6': 'sus2♭5', '0,5,10': 'q4' };
   const triQ = iv => TRIQ[iv.slice(0, 3).join(',')] || (iv.length === 2 ? 'pow' : 'maj');
   const NSUF = { '0,7': '5', '0,3,6': '°', '0,4,8': '+', '0,2,7': 'sus2', '0,5,7': 'sus4', '0,4,7,11': 'maj7', '0,4,7,10': '7', '0,3,7,10': '7', '0,3,6,10': 'ø7', '0,3,6,9': '°7',
-    '0,3,7,11': '(maj7)', '0,4,8,11': '+maj7', '0,4,7,10,13': '7♭9', '0,4,7,10,15': '7♯9', '0,4,7,14': 'add9', '0,3,7,14': '(add9)', '0,4,6': '(♭5)', '0,2,6': 'sus2(♭5)', '0,4,8,10': '+7', '0,4,6,10': '7♭5', '0,3,7,9': '6', '0,4,7,9': '6' };
+    '0,3,7,11': '(maj7)', '0,4,8,11': '+maj7', '0,4,7,10,13': '7♭9', '0,4,7,10,15': '7♯9', '0,4,7,14': 'add9', '0,3,7,14': '(add9)', '0,4,6': '(♭5)', '0,2,6': 'sus2(♭5)', '0,4,8,10': '+7', '0,4,6,10': '7♭5', '0,3,7,9': '6', '0,4,7,9': '6',
+    '0,4,7,11,14': 'maj9', '0,3,7,10,14': '9', '0,4,7,10,14': '9', '0,3,7,10,14,17': '11', '0,4,7,9,14': '6/9', '0,4,7,11,18': 'maj7♯11', '0,5,7,10': '7sus4', '0,5,10,15': ' 4ths' };
   function numeral(sl) {
     const q = triQ(sl.iv), m = /^(♭?)(.*)$/.exec(T.RN[sl.rel]);
     return m[1] + (q === 'min' || q === 'dim' ? m[2].toLowerCase() : m[2]) + (NSUF[sl.iv.join(',')] || '');
@@ -67,7 +65,7 @@
       if (m.down) return;
       const pcs = G.sems(m).map(x => mod(pc + x));
       if (!cp.every(p => pcs.indexOf(p) >= 0)) return;
-      if (['pow', 'sus', 'sus4'].indexOf(q) < 0 && G.chordsOf(m, G.ROOTS[pc])[0].q3 !== q) return;
+      if (['pow', 'sus', 'sus4', 'q4'].indexOf(q) < 0 && G.chordsOf(m, G.ROOTS[pc])[0].q3 !== q) return;
       const out = pcs.filter(p => key.indexOf(p) < 0).length, sc = out * 10 + FAMR[m.fam] + (pcs.length !== 7 ? 4 : 0);
       if (!best || sc < best.sc) best = { m, sc };
     });
@@ -128,6 +126,7 @@
     const pc = mod(H.root.pc + sl.rel), b = 60 / S.bpm, d = sl.beats * b, e = b / 2;
     if (S.style === 'pad') B.pad(pc, sl.iv, t, d, 1, I);
     else if (S.style === 'strum') { const v = voicing(pc, sl.iv); for (let k = 0; k < sl.beats; k++) B.strum(k % 2 ? v.slice(0, 4) : v, t + k * b, b * 0.95, k === 0 ? 0.2 : 0.13, 0.016, I); }
+    else if (S.style === 'tremolo') B.tremolo(pc, sl.iv, t, d, 4 / b, I);
     else if (S.style === 'power') { const r = lowest(pc), f = fifth(sl.iv), v = f != null ? [r, r + f, r + 12] : [r, r + 12]; for (let k = 0; k < sl.beats * 2; k++) B.chug(v, t + k * e, e * 0.8, k % 2 ? 0.2 : 0.3, I); }
     else { const v = voicing(pc, sl.iv), sq = v.concat(v.slice(1, -1).reverse()); for (let k = 0; k < sl.beats * 2; k++) B.pluck(sq[k % sq.length], t + k * e, e * 2.2, 0.2, I); }
     if (S.over === 'none') return;
@@ -215,9 +214,15 @@
   }
   function renderPalette() {
     const up = G.chordsOf(MODE(), ROOT());
-    $('#inKeyH').textContent = `In ${ROOT().n} ${MODE().name}`;
-    $('#inKey').innerHTML = up.filter(c => G.S3[c.q3] !== undefined).map(c => chip(fromEngine(c, false), c.tri, c.num, c.sig ? 'sig' : '')).join('');
+    $('#auInKeyH').textContent = `In ${ROOT().n} ${MODE().name}`;
+    $('#auInKey').innerHTML = up.filter(c => G.S3[c.q3] !== undefined).map(c => chip(fromEngine(c, false), c.tri, c.num, c.sig ? 'sig' : '')).join('');
     $('#inKey7').innerHTML = up.map(c => { const sl = fromEngine(c, true); return sl ? chip(sl, c.sev, numeral(sl), c.sig ? 'sig' : '') : ''; }).join('');
+    /* colour chords: every 9th, 11th, 6/9, ♯11, sus and 4ths chord on a scale note whose notes are all in the key */
+    const COL = ['add9', 'madd9', 'maj9', 'm9', '9', 'm11', '69', 'maj7s11', 'sus2', 'sus4', '7sus4', 'q4'];
+    const col = [];
+    H.tokens.forEach(d => { if (H.mode.down && H.mode.deg.indexOf(d) < 0) return; const rel = G.SEMI[d]; COL.forEach(id => { const q = B.Q[id]; if (q.iv.every(x => H.pcs.indexOf(mod(H.root.pc + rel + x)) >= 0)) col.push({ rel, iv: q.iv.slice(), beats: S.beats }); }); });
+    $('#colour').innerHTML = col.map(sl => chip(sl, nameOf(sl), numeral(sl))).join('') || '<p class="cap">None in this scale.</p>';
+    $('#colourN').textContent = col.length ? `(${col.length})` : '';
     $('#moves').innerHTML = T.recipes(H).map(r => { const sl = tri(r.pc, r.q); return `<button type="button" class="chip wide" data-rel="${sl.rel}" data-iv="${sl.iv.join(',')}" title="${esc(r.why)}"><b>${esc(T.triName(r.pc, r.q, H.preferFlat).name)} · ${esc(r.name)}</b><small>${esc(r.why)}</small></button>`; }).join('');
     const by = {};
     for (let d = 0; d < 12; d++) ['maj', 'min', 'dim', 'aug'].forEach(q => {
@@ -226,9 +231,9 @@
       (by[a.nearest.id] = by[a.nearest.id] || { m: G.MODE[a.nearest.id], dist: a.nearest.dist, items: [] }).items.push(a);
     });
     const order = G.MODES.map(m => m.id);
-    $('#borrow').innerHTML = Object.keys(by).map(k => by[k]).sort((x, y) => x.dist - y.dist || order.indexOf(x.m.id) - order.indexOf(y.m.id)).map(g =>
+    $('#auBorrow').innerHTML = Object.keys(by).map(k => by[k]).sort((x, y) => x.dist - y.dist || order.indexOf(x.m.id) - order.indexOf(y.m.id)).map(g =>
       `<h4 class="ph">From ${esc(ROOT().n)} ${esc(g.m.name)} <span class="chg">· ${esc(change(g.m))}</span></h4><div class="chips">${g.items.map(a => chip(tri(a.pc, a.q), a.name, a.num)).join('')}</div>`).join('') || '<p class="cap">None.</p>';
-    const ar = $('#anyRoot'), aq = $('#anyQ'), keepR = ar.value, keepQ = aq.value;
+    const ar = $('#auAnyRoot'), aq = $('#auAnyQ'), keepR = ar.value, keepQ = aq.value;
     ar.innerHTML = Array.from({ length: 12 }, (_, r) => `<option value="${r}">${esc(rootName(r))}</option>`).join('');
     aq.innerHTML = B.QS.map(q => `<option value="${q[0]}">${esc(q[2])}</option>`).join('');
     if (keepR) ar.value = keepR; if (keepQ) aq.value = keepQ;
@@ -238,10 +243,12 @@
     if (!sl) {
       $('#overTitle').textContent = 'Over each chord';
       $('#overTheory').textContent = 'Add a chord, then tap it to see the scale that fits it.'; $('#overGuitar').textContent = '';
-      $('#overNotes').innerHTML = ''; $('#overNeck').innerHTML = ''; $('#pos').innerHTML = ''; $('#lab').innerHTML = '';
+      $('#overNotes').innerHTML = ''; $('#overNeck').innerHTML = ''; $('#auPos').innerHTML = ''; $('#auLab').innerHTML = ''; $('#overLinks').innerHTML = '';
       return;
     }
     const info = chordScale(sl), nm = nameOf(sl), num = numeral(sl), r = rootObj(sl.rel), chord = sl.iv.map(x => mod(r.pc + x));
+    const cc = { pc: r.pc, iv: sl.iv.slice() };
+    $('#overLinks').innerHTML = app.link('triads', `${nm} as triad grips`, { chord: cc }) + app.link('arpeggios', `${nm} as arpeggios`, { chord: cc });
     $('#overTitle').textContent = info ? `Over ${nm} (${num}): ${r.n} ${info.m.name}` : `Over ${nm} (${num})`;
     if (!info) {
       $('#overTheory').textContent = `No scale in the grimoire has ${nm} as its home chord; the line over it uses the key's notes.`;
@@ -259,8 +266,8 @@
       return `<span class="pill ${c}"><b>${esc(d === '1' ? 'R' : P(d))}</b><i>${esc(info.names[k])}</i></span>`;
     }).join('');
     const t = TUN(), tun = t.strings, boxes = [1, 2, 3, 4, 5].map(pos => G.pentScaleBox(MODE(), ROOT(), tun, pos, 2));
-    $('#pos').innerHTML = boxes.map((bx, k) => `<button type="button" data-pos="${k + 1}" aria-pressed="${S.pos === k + 1}">${k + 1}${bx.caged ? ' · ' + bx.caged : ''}</button>`).join('');
-    $('#lab').innerHTML = [['chord', 'From the chord'], ['key', 'From the key'], ['note', 'Notes']].map(o => `<button type="button" data-lab="${o[0]}" aria-pressed="${S.lab === o[0]}">${o[1]}</button>`).join('');
+    $('#auPos').innerHTML = boxes.map((bx, k) => `<button type="button" data-pos="${k + 1}" aria-pressed="${S.pos === k + 1}">${k + 1}${bx.caged ? ' · ' + bx.caged : ''}</button>`).join('');
+    $('#auLab').innerHTML = [['chord', 'From the chord'], ['key', 'From the key'], ['note', 'Notes']].map(o => `<button type="button" data-lab="${o[0]}" aria-pressed="${S.lab === o[0]}">${o[1]}</button>`).join('');
     const bx = boxes[S.pos - 1], drop = tun[1] - tun[0] === 7 ? 0 : -1, std = bx.filter(x => x.s !== drop), lo = Math.min(...std.map(x => x.f)), hi = Math.max(...std.map(x => x.f));
     const notes = [];
     for (let s = 0; s < tun.length; s++) for (let f = Math.max(0, lo + (s === drop ? 2 : 0)); f <= hi + (s === drop ? 2 : 0); f++) {
@@ -272,7 +279,7 @@
     $('#overNeck').innerHTML = neck({ tun, names: t.names, from: Math.max(0, lo - 1), to: Math.min(24, hi + 2), notes, fw: 40, sg: 22, R: 9.5, aria: `${nm} with ${r.n} ${m.name} in position ${S.pos}` });
   }
   function markCur() {
-    document.querySelectorAll('#prog .slot').forEach((el, i) => { el.classList.toggle('cur', i === cur); el.classList.toggle('on', i === sel); });
+    root.querySelectorAll('#prog .slot').forEach((el, i) => { el.classList.toggle('cur', i === cur); el.classList.toggle('on', i === sel); });
     renderOver();
   }
   function seg(selr, key, opts) {
@@ -281,28 +288,20 @@
     el.onclick = e => { const b = e.target.closest('button[data-v]'); if (!b) return; S[key] = opts.find(o => String(o[0]) === b.dataset.v)[0]; save(); renderControls(); renderProg(); };
   }
   function renderControls() {
-    const k = $('#key');
-    k.innerHTML = G.ROOTS.map((x, i) => `<option value="${i}"${i === S.root ? ' selected' : ''}>${esc(x.n)}</option>`).join('');
-    k.onchange = () => { S.root = +k.value; save(); render(); };
-    const md = $('#mode');
-    md.innerHTML = Object.keys(G.FAM).map(f => `<optgroup label="${esc(G.FAM[f])}">${G.MODES.filter(x => x.fam === f).map(x => `<option value="${x.id}"${x.id === S.mode ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
-    md.onchange = () => { S.mode = md.value; save(); render(); };
-    seg('#inst', 'inst', [['seven', '7-string'], ['six', '6-string']]);
-    $('#inst').onclick = e => { const b = e.target.closest('button[data-v]'); if (!b) return; S.inst = b.dataset.v; save(); render(); };
-    const tn = $('#tuning'), lst = S.inst === 'six' ? SIX : SEVEN, cu = S.inst === 'six' ? S.six : S.seven;
-    tn.innerHTML = lst.map(x => `<option value="${x}"${x === cu ? ' selected' : ''}>${esc(G.TUN[x].name)} · ${esc(G.TUN[x].names.join(' '))}</option>`).join('');
-    tn.onchange = () => { S[S.inst] = tn.value; save(); render(); };
     const bp = $('#bpm'); bp.value = S.bpm; $('#bpmVal').textContent = S.bpm + ' bpm';
     bp.oninput = () => { S.bpm = +bp.value; $('#bpmVal').textContent = S.bpm + ' bpm'; };
     bp.onchange = () => { save(); renderProg(); };
     seg('#loop', 'loop', [[true, 'Loop'], [false, 'Once']]);
-    seg('#style', 'style', STYLES);
+    const sty = $('#style');
+    sty.innerHTML = STYLES.map(o => `<option value="${o[0]}"${o[0] === S.style ? ' selected' : ''}>${esc(o[1])}</option>`).join('');
+    sty.onchange = () => { S.style = sty.value; save(); };
     seg('#beats', 'beats', [[2, '2 beats'], [4, '4 beats'], [8, '8 beats']]);
     const ov = $('#over');
     ov.innerHTML = OVERS.map(o => `<option value="${o[0]}"${o[0] === S.over ? ' selected' : ''}>${esc(o[1])}</option>`).join('');
     ov.onchange = () => { S.over = ov.value; save(); };
   }
   function render() {
+    app.load(S, SHARE);
     H = T.home(S.root, S.mode);
     if (!S.slots) { const p = presets(); S.slots = (p[1] || p[0] || []).slice(); save(); }
     if (sel >= S.slots.length) sel = Math.max(0, S.slots.length - 1);
@@ -310,7 +309,7 @@
   }
 
   /* ---------------- events ---------------- */
-  document.addEventListener('click', e => {
+  root.addEventListener('click', e => {
     if (e.target.closest('#play')) { play(); return; }
     if (e.target.closest('#stop')) { stopAll(); return; }
     const add = e.target.closest('[data-rel][data-iv]');
@@ -319,7 +318,7 @@
       S.slots.push(sl); sel = S.slots.length - 1; save(); renderProg(); renderOver(); audition(sl); return;
     }
     if (e.target.closest('#anyAdd')) {
-      const q = B.Q[$('#anyQ').value], sl = { rel: +$('#anyRoot').value, iv: q.iv.slice(), beats: S.beats };
+      const q = B.Q[$('#auAnyQ').value], sl = { rel: +$('#auAnyRoot').value, iv: q.iv.slice(), beats: S.beats };
       S.slots.push(sl); sel = S.slots.length - 1; save(); renderProg(); renderOver(); audition(sl); return;
     }
     const pr = e.target.closest('[data-preset]');
@@ -327,8 +326,8 @@
       if (pr.dataset.preset === 'clear') S.slots = []; else S.slots = presets()[+pr.dataset.preset].map(x => Object.assign({}, x));
       sel = 0; save(); renderProg(); renderOver(); return;
     }
-    const ps = e.target.closest('#pos [data-pos]'); if (ps) { S.pos = +ps.dataset.pos; save(); renderOver(); return; }
-    const lb = e.target.closest('#lab [data-lab]'); if (lb) { S.lab = lb.dataset.lab; save(); renderOver(); return; }
+    const ps = e.target.closest('#auPos [data-pos]'); if (ps) { S.pos = +ps.dataset.pos; save(); renderOver(); return; }
+    const lb = e.target.closest('#auLab [data-lab]'); if (lb) { S.lab = lb.dataset.lab; save(); renderOver(); return; }
     const slot = e.target.closest('#prog .slot');
     if (slot) {
       const i = +slot.dataset.i, act = e.target.closest('[data-act]');
@@ -345,9 +344,24 @@
     const d = e.target.closest('.dt[data-m]');
     if (d && !playing) { const I = B.io(); if (I) B.pluck(+d.dataset.m, I.ctx.currentTime + 0.03, 1, 0.35, I); }
   });
-  document.addEventListener('keydown', e => {
+  root.addEventListener('keydown', e => {
     const slot = e.target.closest && e.target.closest('#prog .slot');
     if (slot && (e.key === 'Enter' || e.key === ' ') && e.target === slot) { e.preventDefault(); sel = +slot.dataset.i; markCur(); audition(S.slots[sel]); }
   });
-  render();
-}
+  /* context from another tab: a chord to add, or a preset to start from */
+  function open(p) {
+    if (!p) return;
+    if (Array.isArray(p.progression) && p.progression.length) {
+      p.progression.forEach(c => S.slots.push({ rel: mod(c.pc - H.root.pc), iv: c.iv.slice(), beats: S.beats }));
+      sel = S.slots.length - p.progression.length; save(); renderProg(); renderOver(); return;
+    }
+    const c = p.add || p.chord;
+    if (c && Array.isArray(c.iv)) {
+      const sl = { rel: mod(c.pc - H.root.pc), iv: c.iv.slice(), beats: S.beats };
+      S.slots.push(sl); sel = S.slots.length - 1; save(); renderProg(); renderOver(); audition(sl);
+      const el = root.querySelectorAll('#prog .slot')[sel]; if (el) el.scrollIntoView({ block: 'nearest' });
+    } else if (p.preset && !S.slots.length) { S.slots = (presets()[0] || []).map(x => Object.assign({}, x)); sel = 0; save(); renderProg(); renderOver(); }
+  }
+  const cb = $('#colourBox'); if (cb && !window.matchMedia('(max-width: 599px)').matches) cb.open = true;
+  return { render, open, stop: stopAll, auto: () => ({ follow: true, short: 'your chords', text: 'Here the backing is your progression; Play over applies to the other tabs.' }) };
+});

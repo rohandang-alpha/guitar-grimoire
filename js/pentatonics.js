@@ -1,8 +1,8 @@
-/* Guitar Grimoire · Volume 0: Pentatonics & CAGED.
+/* Guitar Grimoire · Volume 0 (a section of the app): Pentatonics & CAGED.
    Octave shapes and the five CAGED frames, the five pentatonic boxes, and each of the 34 scales drawn as a pentatonic box
    plus two notes, with the pentatonics that hide inside it. Every box plays over the backing chosen in the side panel. */
-{
-  const G = window.GR, B = window.GRB, $ = s => document.querySelector(s), esc = G.esc;
+GG.section('pentatonics', function (root, app) {
+  const G = window.GR, B = window.GRB, $ = s => root.querySelector(s), esc = G.esc;
   const SIX = ['d6', 'e6', 'dd6', 'dc6', 'db6'], SEVEN = ['b7', 'a7'];
   const SKEY = 'grimoire-pent-v1';
   const DEF = { root: 11, mode: 'aeolian', inst: 'seven', six: 'd6', seven: 'b7', lab: 'deg', pk: 'minor', blue: false, per: 2, speed: 'mid' };
@@ -10,7 +10,7 @@
   const STEP = { slow: 0.34, mid: 0.24, fast: 0.15 };
   const S = Object.assign({}, DEF);
   try { Object.assign(S, JSON.parse(localStorage.getItem(SKEY) || '{}')); } catch (e) {}
-  if (window.GRS) window.GRS.load(S, SHARE);
+  app.load(S, SHARE);
   if (!(Number.isInteger(S.root) && S.root >= 0 && S.root < 12)) S.root = DEF.root;
   if (!G.MODE[S.mode]) S.mode = DEF.mode;
   if (['six', 'seven'].indexOf(S.inst) < 0) S.inst = DEF.inst;
@@ -21,10 +21,7 @@
   S.blue = S.blue === true;
   if ([2, 3].indexOf(S.per) < 0) S.per = DEF.per;
   if (!STEP[S.speed]) S.speed = DEF.speed;
-  function save() {
-    try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {}
-    if (window.GRS) window.GRS.save(S, SHARE);
-  }
+  function save() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} }
   const ROOT = () => G.ROOTS[S.root];
   const TUN = () => G.TUN[S.inst === 'six' ? S.six : S.seven];
   const MODE = () => G.MODE[S.mode];
@@ -174,6 +171,8 @@
       (mv.length ? `; the gold ${mv.length === 1 ? 'note is a pentatonic note' : 'notes are pentatonic notes'} moved one fret on the same string (the dashed ring is where ${mv.length === 1 ? 'it was' : 'they were'})` : '') +
       `. Each box below is one of the scale's five CAGED positions, so these are the same five places your hand already knows.`;
     $('#growDrill').textContent = `Play ${sk.P.name.toLowerCase()} box 1 over the chord, then the same box with the ${list(add) || 'new notes'}; land on the ${list(tl)} and hear it against the chord, then resolve it a fret to a chord tone.`;
+    $('#growLinks').innerHTML = app.link('sequences', `Run sequences through these boxes`, { system: 'caged' }) + app.link('arpeggios', `Arpeggios in ${root.n} ${m.name}`, { scale: true }) +
+      app.link('triads', `Its triads up the neck`) + app.link('auditioner', `Loop its chords`, { preset: 'home' }) + app.link('modes', `${m.name} in the mode atlas`, { at: 'atlas' });
     const boxes = [1, 2, 3, 4, 5].map(pos => G.pentScaleBox(m, root, tun, pos, 2));
     $('#growCards').innerHTML = boxes.map((bx, i) => {
       const sp = span(bx, tun), notes = bx.map(x => ({ s: x.s, f: x.f, midi: x.midi, cls: growCls(x, m), label: lab(root, x.d) }));
@@ -240,31 +239,26 @@
     };
   }
   function renderControls() {
-    const k = $('#key');
-    k.innerHTML = G.ROOTS.map((x, i) => `<option value="${i}"${i === S.root ? ' selected' : ''}>${esc(x.n)}</option>`).join('');
-    k.onchange = () => { S.root = +k.value; save(); render(); };
-    const m = $('#mode');
-    m.innerHTML = Object.keys(G.FAM).map(f => `<optgroup label="${esc(G.FAM[f])}">${G.MODES.filter(x => x.fam === f).map(x => `<option value="${x.id}"${x.id === S.mode ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
-    m.onchange = () => setMode(m.value);
-    seg('#inst', 'inst', [['seven', '7-string'], ['six', '6-string']]);
-    const tn = $('#tuning'), lst = S.inst === 'six' ? SIX : SEVEN, cur = S.inst === 'six' ? S.six : S.seven;
-    tn.innerHTML = lst.map(x => `<option value="${x}"${x === cur ? ' selected' : ''}>${esc(G.TUN[x].name)} · ${esc(G.TUN[x].names.join(' '))}</option>`).join('');
-    tn.onchange = () => { S[S.inst] = tn.value; save(); render(); };
-    seg('#lab', 'lab', [['deg', 'Degrees'], ['note', 'Notes']]);
-    seg('#speed', 'speed', [['slow', 'Slow'], ['mid', 'Medium'], ['fast', 'Fast']]);
+    seg('#ptLab', 'lab', [['deg', 'Degrees'], ['note', 'Notes']]);
+    seg('#ptSpeed', 'speed', [['slow', 'Slow'], ['mid', 'Medium'], ['fast', 'Fast']]);
   }
-  function setMode(id) { S.mode = id; S.pk = G.pentSkeleton(G.MODE[id]).pent; save(); render(); }
-  function render() { renderControls(); renderOctaves(); renderBoxes(); renderGrow(); renderInside(); renderAll(); B.refresh(); }
+  /* the scale is a shared setting; the minor/major choice follows it when it changes */
+  function setMode(id) { app.set({ mode: id }); }
+  let lastMode = null;
+  function render() {
+    app.load(S, SHARE);
+    if (lastMode !== null && lastMode !== S.mode) S.pk = G.pentSkeleton(MODE()).pent;
+    lastMode = S.mode;
+    renderControls(); renderOctaves(); renderBoxes(); renderGrow(); renderInside(); renderAll();
+  }
 
-  B.mount($('#backing'), homeChord);
-  document.addEventListener('click', e => {
+  root.addEventListener('click', e => {
     const p = e.target.closest('[data-play]');
     if (p) { const x = PLAY[p.dataset.play]; if (x) play(x.ms, x.auto()); return; }
     const md = e.target.closest('#allTable button[data-mode]');
     if (md) { setMode(md.dataset.mode); $('#grow').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
-    if (e.target.closest('#stop')) { B.stop(); return; }
     const d = e.target.closest('.dt[data-m]');
     if (d) { const I = B.io(); if (I) B.pluck(+d.dataset.m, I.ctx.currentTime + 0.03, 1, 0.35, I); }
   });
-  render();
-}
+  return { render, auto: homeChord, stop: () => B.stop() };
+});

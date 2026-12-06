@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start</title>
+<style>
+/* VOICE   the front of the grimoire: what is in it, and where to go for the sound you are after
+   IDEA    a table of contents that answers "where do I work on this?"
+   PICTURE cards for the tabs; a short list of sounds, each pointing at the chapters that build it
+   COLOUR  same paper as the other sections; links in the accent red
+   TYPE    Cinzel for titles, Inter for text
+   LAYOUT  intro, the current settings, the tabs, then the sounds */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe8,#0f0b09);--paper:light-dark(#fffdf9,#17110e);--card:light-dark(#ffffff,#1e1713);
+--ink:light-dark(#1b1411,#efe7db);--mute:light-dark(#675d55,#aa9e92);--line:light-dark(#e1d8cd,#352a22);--acc:light-dark(#b3262a,#ff7d6d);--tell:light-dark(#0a776c,#58d6c7)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(12px,3vw)}
+.top{padding:22px 0 4px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.top h1{font-size:clamp(34px,6vw,56px);margin:2px 0 8px}
+.top .sub{margin:0;color:var(--mute);max-width:72ch;font-size:16px}
+#now{margin:14px 0 4px;font-size:15px;color:var(--mute)}
+#now b{color:var(--ink)}
+.sh{font-size:22px;margin:22px 0 10px}
+.vols{display:grid;gap:12px}
+@media(min-width:760px){.vols{grid-template-columns:1fr 1fr}}
+@media(min-width:1060px){.vols{grid-template-columns:1fr 1fr 1fr}}
+.vol{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:border-color .15s}
+.vol:hover{border-color:var(--acc)}
+.vol .num{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.vol h3{font-size:21px;margin:4px 0 6px}
+.vol p{margin:0;color:var(--mute);font-size:14.5px}
+.cap{font-size:14px;color:var(--mute);margin:0 0 10px;max-width:80ch}
+.find{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.find li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px 16px}
+@media(min-width:860px){.find li{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}}
+.find b{font-size:15.5px}
+.find span{color:var(--mute);font-size:14px;display:block}
+.find nav{display:flex;flex-wrap:wrap;gap:6px}
+.find nav a{font:600 13px/1.2 Inter,system-ui,sans-serif;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.find nav a:hover{border-color:var(--acc)}
+.foot{padding:18px 0 40px;color:var(--mute);font-size:14px}
+.foot p{margin:0 0 6px;max-width:80ch}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <p class="eyebrow">Built with Claude, one volume at a time</p>
+ <h1>Guitar Grimoire</h1>
+ <p class="sub">Pentatonics, modes, triads, arpeggios, sequences and tapping for 6- and 7-string guitar, drawn the way a teacher would, in any key, any of 34 scales and seven tunings, with an auditioner for your own progressions. Every diagram plays, over a chord or a drone if you like.</p>
+ <p id="now"></p>
+</div></header>
+<div class="wrap">
+ <h2 class="sh">The tabs</h2>
+ <div class="vols">
+  <a class="vol" href="#pentatonics"><span class="num">Volume 0 · the base</span><h3>Pentatonics &amp; CAGED</h3><p>Octave shapes and the five CAGED frames, the five pentatonic boxes, and every other scale as a pentatonic box plus two notes.</p></a>
+  <a class="vol" href="#modes"><span class="num">Volume I</span><h3>Modes</h3><p>The brightness ladder, 34 scales in four box types, chord grips, triad pairs, the solo toolkit, "Passer", Govan and the genre map.</p></a>
+  <a class="vol" href="#triads"><span class="num">Volume II</span><h3>Triads</h3><p>Every triad as three-string strips up the neck: the key's triads, borrowed ones or any triad you name.</p></a>
+  <a class="vol" href="#arpeggios"><span class="num">Volume II, part 2</span><h3>Arpeggios</h3><p>Sweep shapes on 3 to 7 strings, the five CAGED positions, inversions up the neck, string skipping and spread triads.</p></a>
+  <a class="vol" href="#sequences"><span class="num">New</span><h3>Sequences</h3><p>Groups of 3, 4 and 6 and intervals from 3rds to 6ths through pentatonic, CAGED and three-per-string boxes.</p></a>
+  <a class="vol" href="#tapping"><span class="num">Volume III</span><h3>Tapping</h3><p>Taps in scale runs and on sweeps, string-skipping and two-hand arpeggios, octave and harmonic taps, clean two-hand textures.</p></a>
+  <a class="vol" href="#auditioner"><span class="num">The auditioner</span><h3>Auditioner</h3><p>Your own progression from the key's chords, colour chords, moves or any chord, looped under a line from the scale or the chord.</p></a>
+  <a class="vol" href="#about"><span class="num">Colophon</span><h3>About</h3><p>Your prompts, verbatim, with what each one produced; the roadmap; a handoff for other LLMs.</p></a>
+ </div>
+ <h2 class="sh">Find a sound</h2>
+ <p class="cap">Where in the grimoire each kind of sound is worked out. Everything follows the key and scale in the settings bar.</p>
+ <ul class="find">
+  <li><div><b>Dark, but not plain minor</b><span>Each mode is one note, one fret, from its neighbour.</span></div><nav aria-label="Dark, but not plain minor"><a href="#ladder">Modes · the brightness ladder</a><a href="#atlas">Modes · mode atlas</a></nav></li>
+  <li><div><b>Same root, the light changes</b><span>Major and minor on one root, flipped for a whole section.</span></div><nav aria-label="Same root, the light changes"><a href="#genres">Modes · genre map: parallel major/minor</a><a href="#auditioner">Auditioner · borrowed chords</a></nav></li>
+  <li><div><b>A loop that never quite lands</b><span>Starting on IV, borrowed chords, no V–I.</span></div><nav aria-label="A loop that never quite lands"><a href="#genres">Modes · genre map: Viva la Vida, OK Computer</a><a href="#triads">Triads · borrow</a></nav></li>
+  <li><div><b>Folk melody inside heavy music</b><span>Drones, double tonics, open 4ths and 5ths, twin leads in 3rds.</span></div><nav aria-label="Folk melody inside heavy music"><a href="#genres">Modes · genre map: folk and folk-metal</a><a href="#sequences">Sequences · 3rds</a></nav></li>
+  <li><div><b>An exotic line over a plain riff</b><span>One root held, the scale over it changed.</span></div><nav aria-label="An exotic line over a plain riff"><a href="#passer">Modes · "Passer"</a><a href="#exotic">Modes · exotic and symmetric scales</a></nav></li>
+  <li><div><b>Jazz vocabulary in a metal solo</b><span>Triad pairs, hexatonics, outside-in moves.</span></div><nav aria-label="Jazz vocabulary in a metal solo"><a href="#solo">Modes · solo toolkit</a><a href="#pairs">Modes · triad pairs</a><a href="#govan">Modes · Govan</a></nav></li>
+  <li><div><b>Chords that aren't power chords</b><span>9ths, 11ths, sus and 4ths grips, triads on the top strings.</span></div><nav aria-label="Chords that aren't power chords"><a href="#chords">Modes · chord lab</a><a href="#triads">Triads</a><a href="#auditioner">Auditioner · colour chords</a></nav></li>
+  <li><div><b>Wide, open lead lines</b><span>Skipped strings, spread voicings, 6ths.</span></div><nav aria-label="Wide, open lead lines"><a href="#arpeggios">Arpeggios · string skipping, spread triads</a><a href="#sequences">Sequences · 6ths</a></nav></li>
+  <li><div><b>Fast lines that aren't a scale run</b><span>A pattern walked through the box, sweeps, taps.</span></div><nav aria-label="Fast lines that aren't a scale run"><a href="#sequences">Sequences</a><a href="#arpeggios">Arpeggios · sweeps</a><a href="#tapping">Tapping</a></nav></li>
+  <li><div><b>Clean, ringing, post-rock textures</b><span>Tremolo over a held bass, two-hand textures.</span></div><nav aria-label="Clean, ringing, post-rock textures"><a href="#auditioner">Auditioner · tremolo backing</a><a href="#tapping">Tapping · two-hand textures</a></nav></li>
+ </ul>
+</div>
+<footer class="wrap foot">
+ <p>How this was built, and how to pick it up: the About tab and <a href="https://github.com/{{REPO}}/blob/main/HANDOFF.md">the handoff</a> · source on <a href="https://github.com/{{REPO}}">GitHub</a>.</p>
+</footer>
+</body>
+</html>

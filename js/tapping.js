@@ -1,7 +1,7 @@
-/* Grimoire Volume III · tapping: exercises generated in your key, scale and tuning. Uses GR (engine.js) and GR.A (arp.js). */
-{
+/* Grimoire Volume III (a section of the app) · tapping: exercises generated in the key, scale and tuning. Uses GR (engine.js) and GR.A (arp.js). */
+GG.section('tapping', function (root, app) {
   const G = window.GR, A = G.A;
-  const $ = s => document.querySelector(s), esc = G.esc;
+  const $ = s => root.querySelector(s), esc = G.esc;
 
   /* ---------------- state ---------------- */
   const SIX = ['d6', 'e6', 'dd6', 'dc6', 'db6'], SEVEN = ['b7', 'a7'];
@@ -9,13 +9,13 @@
   const SKEY = 'grimoire-tapping-v1';
   const S = Object.assign({}, DEF);
   try { const sv = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (sv) Object.keys(DEF).forEach(k => { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
-  const SHARE = { root: 'root', mode: 'mode', inst: 'inst', six: 'six', seven: 'seven' };   /* settings shared across the site (js/shared.js), when present */
-  if (window.GRS) window.GRS.load(S, SHARE);
+  const SHARE = { root: 'root', mode: 'mode', inst: 'inst', six: 'six', seven: 'seven' };   /* the app's settings (GG): key, scale, guitar, tunings */
+  app.load(S, SHARE);
   const VALID = { inst: ['six', 'seven'], six: SIX, seven: SEVEN, speed: ['slow', 'med', 'fast'] };
   Object.keys(VALID).forEach(k => { if (VALID[k].indexOf(S[k]) < 0) S[k] = DEF[k]; });
   if (!(Number.isInteger(S.root) && S.root >= 0 && S.root < 12)) S.root = DEF.root;
   if (!G.MODE[S.mode]) S.mode = DEF.mode;
-  function save() { try { const o = {}; Object.keys(DEF).forEach(k => { o[k] = S[k]; }); localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} if (window.GRS) window.GRS.save(S, SHARE); }
+  function save() { try { const o = {}; Object.keys(DEF).forEach(k => { o[k] = S[k]; }); localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} }
   const tun = () => G.TUN[S.inst === 'six' ? S.six : S.seven];
   const ROOT = () => G.ROOTS[S.root], MODE = () => G.MODE[S.mode];
   const DUR = { slow: 0.21, med: 0.13, fast: 0.085 };
@@ -235,10 +235,10 @@
     let ctx = null, out = null, srcs = [];
     const cache = {};
     function init() {
-      if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
-      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-      try { ctx = new AC(); } catch (e) { return null; }
-      out = ctx.createDynamicsCompressor(); out.threshold.value = -16; out.ratio.value = 4; out.connect(ctx.destination);
+      /* one audio context for the whole app (js/backing.js) */
+      const I = window.GRB && window.GRB.io();
+      if (!I) return null;
+      ctx = I.ctx; out = I.out;
       return ctx;
     }
     const hz = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -291,16 +291,6 @@
     el.onclick = e => { const b = e.target.closest('button[data-v]'); if (!b || S[key] === b.dataset.v) return; S[key] = b.dataset.v; save(); render(); };
   }
   function renderControls() {
-    const k = $('#key');
-    k.innerHTML = G.ROOTS.map((x, i) => `<option value="${i}"${i === S.root ? ' selected' : ''}>${esc(x.n)}</option>`).join('');
-    k.onchange = () => { S.root = +k.value; save(); render(); };
-    const m = $('#mode');
-    m.innerHTML = Object.keys(G.FAM).map(f => `<optgroup label="${esc(G.FAM[f])}">${G.MODES.filter(x => x.fam === f).map(x => `<option value="${x.id}"${x.id === S.mode ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
-    m.onchange = () => { S.mode = m.value; save(); render(); };
-    seg('#inst', 'inst', [['seven', '7-string'], ['six', '6-string']]);
-    const tn = $('#tuning'), list = S.inst === 'six' ? SIX : SEVEN, cur = S.inst === 'six' ? S.six : S.seven;
-    tn.innerHTML = list.map(x => `<option value="${x}"${x === cur ? ' selected' : ''}>${esc(G.TUN[x].name)} · ${esc(G.TUN[x].names.join(' '))}</option>`).join('');
-    tn.onchange = () => { S[S.inst] = tn.value; save(); render(); };
     seg('#speed', 'speed', [['slow', 'Slow'], ['med', 'Medium'], ['fast', 'Fast']]);
   }
   /* the backing chord for a tab segment (js/backing.js): the chord in its label, or the home chord for scale runs */
@@ -311,12 +301,15 @@
     return window.GRB.chord(c.pc, pcs.map(p => G.mod(p - c.pc, 12)).sort((a, b) => a - b), sev ? c.sev : c.name);
   }
   function render() {
+    app.load(S, SHARE);
     renderControls();
     if (window.GRB) window.GRB.refresh();
     const t = tun(), ch = changes();
     $('#changes').innerHTML = `${esc(ROOT().n)} ${esc(MODE().name)} · the exercises run through <b>${ch.map(c => esc(c.name)).join(' – ')}</b> (${ch.map(c => esc(c.num)).join(' – ')}) on ${esc(t.inst)} ${esc(t.name)}.`;
+    $('#tapLinks').innerHTML = app.link('auditioner', 'Loop these changes', { progression: ch.map(c => ({ pc: c.pc, iv: G.QIV[c.q].slice() })) }) +
+      app.link('arpeggios', 'Their sweep shapes', { chord: { pc: ch[0].pc, iv: G.QIV[ch[0].q].slice() } });
     Object.keys(EX).forEach(id => {
-      const el = document.querySelector(`[data-ex="${id}"]`); if (!el) return;
+      const el = root.querySelector(`[data-ex="${id}"]`); if (!el) return;
       let segs = [];
       try { segs = EX[id](); } catch (e) { segs = []; }
       if (!segs.length) { el.innerHTML = '<p class="cap">This exercise does not fit this key and tuning; try another root.</p>'; PLAY[id] = null; return; }
@@ -325,7 +318,7 @@
       el.innerHTML = `<div class="tabw"><div class="tabin" style="min-width:${Math.round(r.W * 0.85)}px;max-width:${Math.round(r.W)}px">${r.svg}</div></div><div class="btns"><button type="button" class="btn sm" data-play="${id}">▶ Play</button></div>`;
     });
   }
-  document.addEventListener('click', e => {
+  root.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.play) {
@@ -339,8 +332,6 @@
       }
       return;
     }
-    if (b.id === 'stop') AU.stop();
   });
-  if (window.GRB) window.GRB.mount($('#backing'), () => ({ follow: true, short: 'follows', text: 'Follows the chords of each exercise; scale runs play over the home chord.' }));
-  render();
-}
+  return { render, stop: () => AU.stop(), auto: () => ({ follow: true, short: 'follows', text: 'In Tapping, each exercise plays over its own chords; scale runs play over the home chord.' }) };
+});

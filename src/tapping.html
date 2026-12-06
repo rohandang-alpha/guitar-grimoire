@@ -34,7 +34,8 @@ button,select{font:inherit;color:inherit}
 .top h1{font-size:clamp(30px,4.6vw,46px);margin:2px 0 6px}
 .top .sub{margin:0;color:var(--mute);max-width:80ch;font-size:15.5px}
 .layout{display:grid;gap:14px;padding-block:12px 26px}
-@media(min-width:1100px){.layout{grid-template-columns:300px minmax(0,1fr);align-items:start;gap:22px}.side{position:sticky;top:12px}}
+@media(min-width:1100px){.layout:not(.one){grid-template-columns:300px minmax(0,1fr);align-items:start;gap:22px}.side{position:sticky;top:12px}}
+.tbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:2px 0 8px}.tbar .segs{flex:none}.tbar .segs button{flex:none;padding:0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .ctl{display:grid;gap:4px;margin-bottom:10px}
 .ctl>span{font-size:12.5px;font-weight:600;color:var(--mute)}
@@ -85,33 +86,21 @@ svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
 .foot{padding-block:10px 40px;color:var(--mute);font-size:14px}
 .foot ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
 @media(max-width:599px){.tsec,.intro{padding:12px}.card{padding:12px}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Guitar grimoire · Volume III</p>
+ <p class="eyebrow">Volume III</p>
  <h1>Tapping</h1>
- <p class="sub">Beyond "Eruption" triplets: taps added to scale runs and sweeps, string-skipping and two-hand arpeggios, octave and harmonic tapping, and clean two-hand textures. Every exercise is generated in your key, scale and tuning. Other volumes: <a href="https://claude.ai/artifact/KSzRSNjyQAvThLVq5A1k5U">I · Modal harmony</a> · <a href="https://claude.ai/artifact/SV2s3axwZsrR8SiRsSHLcQ">II · Triad Map</a> · <a href="https://claude.ai/artifact/6q18vzFwyEKDobywjdxDBz">II · Sweep Arpeggios</a> · <a href="https://claude.ai/artifact/XnmfrcthK6PbYi2nhUiXT7">0 · Pentatonics &amp; CAGED</a> · <a href="https://claude.ai/artifact/1j4YZtPKEViJAbNhfqvUxA">the Progression Auditioner</a>.</p>
+ <p class="sub">Beyond "Eruption" triplets: taps added to scale runs and sweeps, string-skipping and two-hand arpeggios, octave and harmonic tapping, and clean two-hand textures. Every exercise is generated in the key, scale and tuning in the settings bar, and runs through that scale's chords.</p>
 </div></header>
 
-<main class="wrap layout">
- <aside class="side" aria-label="Key, scale and guitar">
-  <section class="card">
-   <div class="row2">
-    <label class="ctl"><span>Key</span><select id="key"></select></label>
-    <label class="ctl"><span>Scale</span><select id="mode"></select></label>
-   </div>
-   <label class="ctl"><span>Tuning</span><select id="tuning"></select></label>
-   <div class="ctl"><span>Guitar</span><div class="segs" id="inst" role="group" aria-label="Guitar"></div></div>
-   <div id="backing"></div>
-   <div class="ctl"><span>Playback speed</span><div class="segs" id="speed" role="group" aria-label="Playback speed"></div></div>
-   <button type="button" class="btn" id="stop">■ Stop sound</button>
-  </section>
- </aside>
-
+<div class="wrap layout one">
  <div class="main">
   <section class="intro" aria-label="How to read this page">
    <p id="changes"></p>
+   <div class="tbar"><div class="segs" id="speed" role="group" aria-label="Playback speed"></div><span class="golinks" id="tapLinks"></span></div>
    <p class="cap">The shift this page follows: tapping has moved from single-string phrases in the Van Halen mould to a way of reaching wide intervals across strings (<a href="https://www.guitarworld.com/lessons/modern-legato-video-masterclass">Guitar World</a>). Every card has the same order: what the device is, where you hear it, an exercise in your key, and a drill. The exercises are patterns in the style of the players named, not transcriptions of their songs.</p>
    <div class="legend"><span><b class="k-tap">T</b> picking-hand tap</span><span><b class="k-lh">L</b> fretting-hand tap (hammer-on from nowhere)</span><span><b>h</b> / <b>p</b> hammer-on / pull-off</span><span><b>⊓</b> / <b>V</b> down / up pick</span><span><b class="k-harm">&lt;17&gt;</b> tapped harmonic at fret 17</span></div>
   </section>
@@ -239,7 +228,7 @@ svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
    <p class="cap">Raise the tempo only when every note of the exercise is the same volume; tapped notes tend to jump out and pull-offs to disappear.</p>
   </section>
  </div>
-</main>
+</div>
 
 <footer class="wrap foot">
  <b>Method books and courses</b>
