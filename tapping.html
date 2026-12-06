@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapping · Guitar Grimoire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   a teacher's handout for a player who already taps: what's new, where it's used, how to drill it
+   IDEA    nine modern tapping devices, each with a tab exercise generated in your key, scale and tuning
+   PICTURE one card per device: short theory, where you hear it (with sources), the tab with tap marks, a drill line
+   COLOUR  same paper as the other volumes; taps in red, fretting-hand taps in teal, harmonics in gold
+   TYPE    Cinzel for titles, Inter for text, JetBrains Mono for tab numbers
+   LAYOUT  laptop: settings in a sticky left column, cards on the right; phone: settings, then the cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe8,#0f0b09);--paper:light-dark(#fffdf9,#17110e);--card:light-dark(#ffffff,#1e1713);
+--ink:light-dark(#1b1411,#efe7db);--mute:light-dark(#675d55,#aa9e92);--line:light-dark(#e1d8cd,#352a22);--acc:light-dark(#b3262a,#ff7d6d);
+--tap:light-dark(#c62828,#ff7d6d);--lh:light-dark(#0a776c,#58d6c7);--harm:light-dark(#8a5d00,#f0c35a);--fret:light-dark(#d3c9bd,#46392f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;margin:0;letter-spacing:-.01em}
+h3{margin:0;font-size:15px}
+a{color:var(--acc)}
+.wrap{max-width:1400px;margin:0 auto;padding-inline:max(12px,3vw)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lh);outline-offset:2px}
+.cap{font-size:13.5px;color:var(--mute);margin:6px 0}
+.top{padding:18px 0 4px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.top h1{font-size:clamp(30px,4.6vw,46px);margin:2px 0 6px}
+.top .sub{margin:0;color:var(--mute);max-width:80ch;font-size:15.5px}
+.layout{display:grid;gap:14px;padding-block:12px 26px}
+@media(min-width:1100px){.layout{grid-template-columns:300px minmax(0,1fr);align-items:start;gap:22px}.side{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.ctl{display:grid;gap:4px;margin-bottom:10px}
+.ctl>span{font-size:12.5px;font-weight:600;color:var(--mute)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:0 10px;font-size:16px;width:100%}
+.segs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.segs button{flex:1;border:0;background:none;min-height:44px;padding:0 8px;cursor:pointer;font-size:14.5px;white-space:nowrap}
+.segs button+button{border-left:1px solid var(--line)}
+.segs button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;font-size:14.5px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.main{display:grid;gap:14px}
+.intro{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px clamp(12px,2vw,22px)}
+.intro p{margin:0 0 8px;max-width:82ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mute);margin-top:6px}
+.legend b{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.k-tap{color:var(--tap)}.k-lh{color:var(--lh)}.k-harm{color:var(--harm)}
+.tsec{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px clamp(12px,2vw,22px) 12px}
+.tsec h2{font-size:clamp(21px,2.6vw,26px);margin-bottom:8px}
+.tsec .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;font-size:14px;margin-right:8px;vertical-align:4px}
+.duo{display:grid;gap:10px 18px}
+@media(min-width:800px){.duo{grid-template-columns:1fr 1fr}}
+.duo h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:4px}
+.duo p{margin:0 0 6px;font-size:15px}
+.ex{margin-top:10px}
+.ex h3{font-size:14px;margin:10px 0 2px}
+.drill{margin:10px 0 2px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+.drill b{margin-right:6px}
+.tabw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px}
+.tabin svg{display:block;width:100%;height:auto}
+svg text{font-family:Inter,system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}
+svg .tl{stroke:var(--fret);stroke-width:1}
+svg .tb{stroke:var(--mute);stroke-width:1.2}
+svg .tn{font-size:10px;font-weight:700;fill:var(--mute);text-anchor:end}
+svg .tbg{fill:var(--paper)}
+svg .tf{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:700}
+svg .tf.tap{fill:var(--tap)}svg .tf.lh{fill:var(--lh)}svg .tf.harm{fill:var(--harm)}
+svg .mk{font-size:11px;font-weight:700;fill:var(--mute)}
+svg .mk.tap{fill:var(--tap)}svg .mk.lh{fill:var(--lh)}svg .mk.harm{fill:var(--harm)}svg .mk.lg{font-style:italic;fill:var(--mute)}
+svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
+.songs{width:100%;border-collapse:collapse;font-size:14.5px;min-width:720px}
+.songs th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.songs td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid;border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.tag.hi{color:var(--lh)}.tag.mid{color:var(--mute)}.tag.lo{color:var(--harm)}
+.plan{margin:0;padding-left:22px;display:grid;gap:6px}
+.foot{padding-block:10px 40px;color:var(--mute);font-size:14px}
+.foot ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+@media(max-width:599px){.tsec,.intro{padding:12px}.card{padding:12px}}
+</style>
+<style>
+/* site nav, shared by every page */
+.gg-nav{background:#1b1411;color:#f4efe8;border-bottom:1px solid #352a22;font:600 14px/1 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.gg-nav .gg-in{max-width:1400px;margin:0 auto;padding:0 max(8px,3vw);display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
+.gg-nav .gg-in::-webkit-scrollbar{display:none}
+.gg-nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;border-bottom:3px solid transparent}
+.gg-nav a:hover{color:#ffb4a8}
+.gg-nav a[aria-current=page]{border-bottom-color:#ff7d6d}
+.gg-nav .gg-brand{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:15px;margin-right:6px;letter-spacing:.02em}
+.gg-nav a:focus-visible{outline:3px solid #58d6c7;outline-offset:-3px}
+@media(max-width:599px){.gg-nav a{padding:0 7px;font-size:13px}.gg-nav .gg-brand{font-size:14px}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c7 0 12 3 12 8 0 7-7 15-12 20C11 25 4 17 4 10c0-5 5-8 12-8z' fill='%23b3262a'/%3E%3C/svg%3E">
+</head>
+<body>
+<nav class="gg-nav" aria-label="Guitar Grimoire"><div class="gg-in"><a class="gg-brand" href="index.html">Grimoire</a><a href="modes.html">I · Modes</a><a href="triads.html">II · Triads</a><a href="sweeps.html">II · Sweeps</a><a href="tapping.html" aria-current="page">III · Tapping</a></div></nav>
+
+<header class="top"><div class="wrap">
+ <p class="eyebrow">Guitar grimoire · Volume III</p>
+ <h1>Tapping</h1>
+ <p class="sub">Beyond "Eruption" triplets: taps added to scale runs and sweeps, string-skipping and two-hand arpeggios, octave and harmonic tapping, and clean two-hand textures. Every exercise is generated in your key, scale and tuning. Other volumes: <a href="modes.html">I · Modal harmony</a> · <a href="triads.html">II · Triad Map</a> · <a href="sweeps.html">II · Sweep Arpeggios</a>.</p>
+</div></header>
+
+<main class="wrap layout">
+ <aside class="side" aria-label="Key, scale and guitar">
+  <section class="card">
+   <div class="row2">
+    <label class="ctl"><span>Key</span><select id="key"></select></label>
+    <label class="ctl"><span>Scale</span><select id="mode"></select></label>
+   </div>
+   <label class="ctl"><span>Tuning</span><select id="tuning"></select></label>
+   <div class="ctl"><span>Guitar</span><div class="segs" id="inst" role="group" aria-label="Guitar"></div></div>
+   <div class="ctl"><span>Playback speed</span><div class="segs" id="speed" role="group" aria-label="Playback speed"></div></div>
+   <button type="button" class="btn" id="stop">■ Stop sound</button>
+  </section>
+ </aside>
+
+ <div class="main">
+  <section class="intro" aria-label="How to read this page">
+   <p id="changes"></p>
+   <p class="cap">The shift this page follows: tapping has moved from single-string phrases in the Van Halen mould to a way of reaching wide intervals across strings (<a href="https://www.guitarworld.com/lessons/modern-legato-video-masterclass">Guitar World</a>). Every card has the same order: what the device is, where you hear it, an exercise in your key, and a drill. The exercises are patterns in the style of the players named, not transcriptions of their songs.</p>
+   <div class="legend"><span><b class="k-tap">T</b> picking-hand tap</span><span><b class="k-lh">L</b> fretting-hand tap (hammer-on from nowhere)</span><span><b>h</b> / <b>p</b> hammer-on / pull-off</span><span><b>⊓</b> / <b>V</b> down / up pick</span><span><b class="k-harm">&lt;17&gt;</b> tapped harmonic at fret 17</span></div>
+  </section>
+
+  <section class="tsec" id="setup">
+   <h2><span class="num">0</span>Set-up that makes modern tapping work</h2>
+   <div class="duo">
+    <div><h3>Muting</h3><p>Use a fret wrap or a hair tie near the nut. Before wraps were a product, players used a scrunchie or a handkerchief; Michael Angelo Batio and Jennifer Batten use dedicated string dampers (<a href="https://www.guitarworld.com/features/everything-you-need-to-know-about-fretwraps">Guitar World</a>). Guthrie Govan keeps a dampener or hair tie on the headstock even when it isn't over the strings (<a href="https://guitargearfinder.com/?p=2256">Guitar Gear Finder</a>). A wrap doesn't replace hand muting: the undersides of the fretting fingers and the picking-hand palm still do most of it.</p></div>
+    <div><h3>Fingers, action, tone</h3><p>Tap with the middle finger and keep the pick: Guitar World's tapping lesson prefers it to moving the pick, because switching back to picking is easier (<a href="https://www.guitarworld.com/lessons/5-ways-to-make-two-hand-tapping-work-for-you">Guitar World</a>). Stanley Jordan called low action "the most important single factor" in 1984 (<a href="https://www.guitarworld.com/features/stanley-jordan-stairway-to-heaven">Guitar World</a>). Yvette Young's tapping lesson covers string gauge, action and effects, including compression to make tapped notes sound more fluid (<a href="https://www.guitarworld.com/news/yvette-young-guitar-tapping-lesson">Guitar World</a>); do some reps without it so you hear what your hands are doing.</p></div>
+   </div>
+  </section>
+
+  <section class="tsec" id="one">
+   <h2><span class="num">1</span>One string, through the changes</h2>
+   <div class="duo">
+    <div><h3>What it is</h3><p>Tap the top note, pull off to the lowest, hammer the middle one, and chain the three into an unbroken loop (<a href="https://www.guitarworld.com/lessons/how-to-two-hand-tap-like-eddie-van-halen">Guitar World</a>). "Eruption" is the classic study (<a href="https://guitargearfinder.com/lessons/tapping-songs/">Guitar Gear Finder</a>).</p></div>
+    <div><h3>The modern move</h3><p>Instead of parking on one shape, the three notes follow the chords, so the tapping states the harmony. Each chord takes the three chord tones nearest the last position, so the hands move as little as possible.</p></div>
+   </div>
+   <div class="ex" data-ex="oneString"></div>
+   <p class="drill"><b>Drill</b>Sextuplets (two triplets a beat) at a tempo where all three notes are equally loud; change chord every beat, then every half beat.</p>
+  </section>
+
+  <section class="tsec" id="runs">
+   <h2><span class="num">2</span>Taps inside scale runs</h2>
+   <div class="duo">
+    <div><h3>What it is</h3><p>Three-notes-per-string runs where the tap replaces the third or fourth finger, an approach Greg Howe and Reb Beach made their own (<a href="https://guitarworld.com/lessons/using-tapping-scale-runs">Guitar World</a>). In Howe's linear version the fretting hand plays two notes and the tap the third; going down, a tap starts each new string (<a href="https://www.premierguitar.com/lessons/master-ultra-fast-runs-with-linear-tapping">Premier Guitar</a>).</p></div>
+    <div><h3>On the neck</h3><p>Going up, start each new string with a fretting-hand tap (L), the "hammer-on from nowhere" Howe named (<a href="https://www.guitarworld.com/lessons/modern-legato-video-masterclass">Guitar World</a>), so nothing after the first note is picked. Dave Martone's favourite order on one string is low–high–low–mid–high–mid (<a href="https://guitarmessenger.com/?p=1288">Guitar Messenger masterclass</a>): six notes a string, sextuplets.</p></div>
+   </div>
+   <div class="ex"><h3>A · Linear, top four strings</h3><div data-ex="linear"></div><h3>B · Martone's order, top three strings</h3><div data-ex="martone"></div></div>
+   <p class="drill"><b>Drill</b>Play A as straight 16ths: Howe built the approach partly to hide the triplet feel of three-notes-per-string legato (<a href="https://www.premierguitar.com/lessons/master-ultra-fast-runs-with-linear-tapping">Premier Guitar</a>). Then B at the same tempo.</p>
+  </section>
+
+  <section class="tsec" id="sweeptap">
+   <h2><span class="num">3</span>Taps on top of sweeps</h2>
+   <div class="duo">
+    <div><h3>What it is</h3><p>Sweep up an arpeggio and tap above its top note. In Batio's lesson the Am sweep sits in 12th position on the top five strings; he taps a high C at the 20th fret with his middle finger, pulls off twice and sweeps back down (<a href="https://www.guitarworld.com/lessons/time-burn-michael-angelo-batio-using-tapping-extend-sweep-arpeggios">Guitar World</a>).</p></div>
+    <div><h3>Variations</h3><p>Sweep up and tap your way down, starting each lower string with a hammer-on from nowhere (<a href="https://www.premierguitar.com/lessons/power-shred-sweep-and-tap">Premier Guitar</a>). With two tapping fingers the index takes the lower tap and the ring or pinky the higher one (<a href="https://www.guitarworld.com/columns-rock/your-guide-fretboard-tapping-using-mulitple-fingers/29448">Guitar World</a>), as in the exercise below. Tony MacAlpine chains sweeps and taps into four-octave arpeggios (<a href="https://www.guitarworld.com/lessons/5-soloing-ideas-to-learn-from-tony-macalpine">Guitar World</a>).</p></div>
+   </div>
+   <div class="ex" data-ex="sweepTap"></div>
+   <p class="drill"><b>Drill</b>Loop the shape and the taps as one even stream; then move it through the changes using the shapes from Sweep Arpeggios.</p>
+  </section>
+
+  <section class="tsec" id="skip">
+   <h2><span class="num">4</span>String-skipping tapped arpeggios ("Sea of Lies" style)</h2>
+   <div class="duo">
+    <div><h3>What it is</h3><p>An arpeggio spread over non-adjacent strings, three notes a string: two fretted, one tapped. The tapping in "Sea of Lies" is a wide arpeggio combining tapping, legato and string skipping; the taps on the G string free the fretting hand to move across to the first string (<a href="https://guitargearfinder.com/lessons/tapping-songs/">Guitar Gear Finder</a>).</p></div>
+    <div><h3>Why it matters</h3><p>One forum post calls the lick to tapping what Becker's "Serrana" is to sweeping (<a href="https://forum.troygrady.com/t/michael-romeo-shredding-in-1994/2677">Cracking the Code forum</a>, low authority). Romeo's string-skipped arpeggios mix picking-hand and fretting-hand taps with no picking, for a synth-like sound (<a href="https://www.guitarworld.com/lessons/michael-romeo-symphony-x-shred">Guitar World</a>). Australian Guitar runs the same idea with 7th chords (<a href="https://www.pressreader.com/australia/australian-guitar/20190401/282686163544307">Australian Guitar</a>).</p></div>
+   </div>
+   <div class="ex"><h3>A · Triads</h3><div data-ex="skip"></div><h3>B · Seventh chords</h3><div data-ex="skip7"></div></div>
+   <p class="drill"><b>Drill</b>Mute the skipped strings with the underside of the fretting fingers; a ringing skipped string is the usual problem. Australian Guitar plays these in 16th-note triplets and says they sound best around 100–140 bpm.</p>
+  </section>
+
+  <section class="tsec" id="twohand">
+   <h2><span class="num">5</span>Two-hand broken chords ("Midnight" style)</h2>
+   <div class="duo">
+    <div><h3>What it is</h3><p>Both hands tap: the fretting hand takes the low notes, the picking hand the high ones, so one chord spans more than an octave. In "Midnight" one of Satriani's approaches turns a hard Am voicing into two tapped pairs, the left hand tapping the first two notes and the right hand the last two (<a href="https://www.guitarplayer.com/lessons/joe-satriani-10-things-you-gotta-do-to-play-like-the-shred-legend">Guitar Player</a>). No note in the song is picked (<a href="https://guitargearfinder.com/lessons/tapping-songs/">Guitar Gear Finder</a>).</p></div>
+    <div><h3>Fingering</h3><p>Fretting-hand fingers 1 and 3, then picking-hand fingers 1 and 2, letting the notes ring (<a href="https://guitarplayer.com/lessons/how-to-shred-like-joe-satriani">Guitar Player</a>). Eight-finger tapping takes the idea to every finger: T.J. Helmerich (<a href="https://www.premierguitar.com/lessons/cram-session-two-hand-tapping">Premier Guitar</a>), Jennifer Batten and Stanley Jordan (<a href="https://www.guitarworld.com/lessons/5-ways-to-make-two-hand-tapping-work-for-you">Guitar World</a>).</p></div>
+   </div>
+   <div class="ex" data-ex="twoHand"></div>
+   <p class="drill"><b>Drill</b>Clean tone; hold each note until the next chord. Then reverse the order (T T L L) and alternate it (L T L T).</p>
+  </section>
+
+  <section class="tsec" id="mirror">
+   <h2><span class="num">6</span>Octave mirror on the low strings ("CAFO" style)</h2>
+   <div class="duo">
+    <div><h3>What it is</h3><p>Tap 12 frets above a fretted note and pull off to it: every note sounds twice, an octave apart. Tosin Abasi says "CAFO" uses this octave idea, tapping on the same string twelve frets away (<a href="https://guitarmessenger.com/?p=5382">Guitar Messenger masterclass</a>).</p></div>
+    <div><h3>On the neck</h3><p>Joel Hoekstra's "octave mirror" runs a whole scale shape this way, a tap and pull-off on every note; the lower note can be an open string (<a href="https://guitarworld.com/lessons/joel-hoekstra-lesson-mirroring-fretboard-shapes-12-frets-higher-taps">Guitar World</a>). It sits well on the low strings of a 7-string.</p></div>
+   </div>
+   <div class="ex" data-ex="mirror"></div>
+   <p class="drill"><b>Drill</b>Both notes of each pair at the same volume; then play the scale in thirds with the same mirror.</p>
+  </section>
+
+  <section class="tsec" id="harm">
+   <h2><span class="num">7</span>Tapped harmonics over chords</h2>
+   <div class="duo">
+    <div><h3>What it is</h3><p>Fret a note and tap the fret wire exactly 12 frets higher with a quick on-and-off motion: a harmonic an octave up. Eddie Van Halen is the player most associated with it; Guitar World's lesson also covers Tuck Andress (<a href="https://www.guitarworld.com/lessons/techniques/tapped-harmonics">Guitar World</a>), and Andy Timmons' "Electric Gypsy" is built on it (<a href="https://www.pressreader.com/uk/guitar-world/20210907/281612423501501">Guitar World</a>).</p></div>
+    <div><h3>On the neck</h3><p>Hold a triad and tap each string 12 frets above it, one at a time. Harmonics also sound 4, 5 and 7 frets above the fretted note (<a href="https://www.musicradar.com/tuition/guitars/how-to-play-guitar-pinched-harmonics-626704">MusicRadar</a>).</p></div>
+   </div>
+   <div class="ex" data-ex="harm"></div>
+   <p class="drill"><b>Drill</b>Bounce off the wire; don't press. Once the 12-fret harmonics ring, try 7 and 5 frets above the same shapes.</p>
+  </section>
+
+  <section class="tsec" id="texture">
+   <h2><span class="num">8</span>Clean two-hand textures (Covet, Chon, Stanley Jordan)</h2>
+   <div class="duo">
+    <div><h3>What it is</h3><p>The hands as two keyboard hands: bass and harmony from the fretting hand, chords or melody from the picking hand, apart or together in rhythmic cells such as 3+3+2 (<a href="https://www.premierguitar.com/lessons/expanded-two-hand-tapping">Premier Guitar</a>). Guitar World describes Covet's and Chon's tapping as piano-like (<a href="https://guitarworld.com/lessons/cutting-edge-prog-guitar">Guitar World</a>).</p></div>
+    <div><h3>Where you hear it</h3><p>Yvette Young builds it in altered tunings (<a href="https://musicradar.com/news/yvette-young-guitar-tapping-lesson">MusicRadar</a>) and bases her picking hand around the 12th fret, mixing tapping with fingerpicking and chords (<a href="https://guitarworld.com/features/yvette-young-guitar-journey">Guitar World</a>). Stanley Jordan's touch technique plays melody and chords at once (<a href="https://en.wikipedia.org/wiki/Stanley_Jordan">Wikipedia</a>), in all-fourths tuning (<a href="https://www.guitarplayer.com/players/stanley-jordan-state-of-nature">Guitar Player</a>). Tim Henson taps a single note or two inside a riff rather than long runs (<a href="https://www.guitarworld.com/lessons/tim-henson-polyphia-5-techniques">Guitar World</a>). Sarah Longfield taps melodies with several fingers over held fretting-hand chords (<a href="https://www.premierguitar.com/articles/28588-sarah-longfield-tappers-delight">Premier Guitar</a>).</p></div>
+   </div>
+   <div class="ex" data-ex="texture"></div>
+   <p class="drill"><b>Drill</b>Fretting hand alone, alone, then the picking-hand pair together: 3+3+2. Premier Guitar's lesson starts with the hands apart because it needs less coordination; count out loud before speeding up.</p>
+  </section>
+
+  <section class="tsec" id="songs">
+   <h2>Songs and players to study</h2>
+   <div class="tabw"><table class="songs"><thead><tr><th>Song or player</th><th>What to listen for</th><th>Source</th></tr></thead><tbody>
+    <tr><td>Van Halen, "Eruption"</td><td>One-string tap, pull-off, hammer-on triplets</td><td><a href="https://www.guitarworld.com/lessons/how-to-two-hand-tap-like-eddie-van-halen">Guitar World</a><span class="tag mid">magazine</span></td></tr>
+    <tr><td>Joe Satriani, "Midnight"</td><td>Two-hand broken chords; no picked notes</td><td><a href="https://www.guitarplayer.com/lessons/joe-satriani-10-things-you-gotta-do-to-play-like-the-shred-legend">Guitar Player</a><span class="tag mid">magazine</span></td></tr>
+    <tr><td>Symphony X, "Sea of Lies" (Michael Romeo)</td><td>A wide tapped arpeggio with legato and string skipping</td><td><a href="https://guitargearfinder.com/lessons/tapping-songs/">Guitar Gear Finder</a><span class="tag mid">lesson site</span> · <a href="https://forum.troygrady.com/t/michael-romeo-shredding-in-1994/2677">forum</a><span class="tag lo">low</span></td></tr>
+    <tr><td>Animals as Leaders, "CAFO" (Tosin Abasi)</td><td>Octave tapping on one string, 12 frets apart</td><td><a href="https://guitarmessenger.com/?p=5382">Guitar Messenger masterclass</a><span class="tag hi">artist</span></td></tr>
+    <tr><td>Extreme, "Get the Funk Out" (Nuno Bettencourt)</td><td>String-skipped tapping licks</td><td><a href="https://pocketmags.com/guitar-techniques-magazine/september-2023/articles/finger-tapping">Guitar Techniques</a><span class="tag mid">magazine</span></td></tr>
+    <tr><td>Andy Timmons, "Electric Gypsy"</td><td>Tapped harmonics</td><td><a href="https://www.pressreader.com/uk/guitar-world/20210907/281612423501501">Guitar World</a><span class="tag mid">magazine</span></td></tr>
+    <tr><td>Covet (Yvette Young)</td><td>Piano-like two-hand tapping in altered tunings</td><td><a href="https://musicradar.com/news/yvette-young-guitar-tapping-lesson">MusicRadar</a><span class="tag mid">magazine</span></td></tr>
+    <tr><td>Polyphia (Tim Henson)</td><td>Single tapped notes inside riffs</td><td><a href="https://www.guitarworld.com/lessons/tim-henson-polyphia-5-techniques">Guitar World</a><span class="tag mid">magazine</span></td></tr>
+    <tr><td>Greg Howe</td><td>Linear tapping through three-notes-per-string runs</td><td><a href="https://www.premierguitar.com/lessons/master-ultra-fast-runs-with-linear-tapping">Premier Guitar</a><span class="tag hi">artist</span></td></tr>
+    <tr><td>Dave Martone</td><td>Low–high–low–mid–high–mid; tapped diagonal arpeggios over several octaves</td><td><a href="https://guitarmessenger.com/?p=1288">Guitar Messenger</a> · <a href="https://guitarnine.com/node/6609">Guitar Nine</a><span class="tag hi">artist</span></td></tr>
+    <tr><td>Michael Angelo Batio</td><td>Taps above sweep arpeggios</td><td><a href="https://www.guitarworld.com/lessons/time-burn-michael-angelo-batio-using-tapping-extend-sweep-arpeggios">Guitar World</a><span class="tag hi">artist</span></td></tr>
+    <tr><td>Guthrie Govan</td><td>String skipping for multi-octave tapped arpeggios</td><td><a href="https://www.guitarworld.com/lessons/using-string-skipping-to-create-multi-octave-tapped-arpeggios">Guitar World</a><span class="tag hi">artist</span></td></tr>
+    <tr><td>Tony MacAlpine</td><td>Sweeps and taps chained over four octaves</td><td><a href="https://www.guitarworld.com/lessons/5-soloing-ideas-to-learn-from-tony-macalpine">Guitar World</a><span class="tag mid">magazine</span></td></tr>
+    <tr><td>Sarah Longfield</td><td>Multi-finger tapped melodies over held chords; sweep-tap arpeggios</td><td><a href="https://www.premierguitar.com/articles/28588-sarah-longfield-tappers-delight">Premier Guitar</a><span class="tag hi">artist</span></td></tr>
+    <tr><td>Stanley Jordan</td><td>Touch technique: melody and chords together</td><td><a href="https://www.guitarplayer.com/players/stanley-jordan-state-of-nature">Guitar Player</a><span class="tag hi">artist</span></td></tr>
+   </tbody></table></div>
+   <p class="cap">Tags: artist = the player explaining it (a lesson, column, masterclass or interview); magazine = a writer's lesson or feature; lesson site = a tutorial site; low = forum post.</p>
+  </section>
+
+  <section class="tsec" id="plan">
+   <h2>A 20-minute tapping session</h2>
+   <ol class="plan">
+    <li><b>2 min · finger strength.</b> Work picking-hand fingers 2, 3 and 4, the weak tappers (<a href="https://www.pressreader.com/australia/guitar-techniques/20160706/282759175979674">Guitar Techniques</a>), or T.J. Helmerich's chromatic eight-finger warm-up (<a href="https://www.guitarworld.com/lessons/tj-helmerich-shred-guitar-eight-finger-tapping">Guitar World</a>).</li>
+    <li><b>3 min · card 1</b> through the changes.</li>
+    <li><b>4 min · card 2</b>, A then B, straight 16ths.</li>
+    <li><b>4 min · card 3 or 4</b>, alternating days.</li>
+    <li><b>4 min · card 5 or 8</b>, clean tone.</li>
+    <li><b>3 min · card 6 or 7</b> to finish.</li>
+   </ol>
+   <p class="cap">Raise the tempo only when every note of the exercise is the same volume; tapped notes tend to jump out and pull-offs to disappear.</p>
+  </section>
+ </div>
+</main>
+
+<footer class="wrap foot">
+ <b>Method books and courses</b>
+ <ul>
+  <li>Emmett Chapman, <i>Free Hands: A New Discipline of Fingers on Strings</i>: his tapping lessons in book form, first published in 1976 (<a href="https://en.wikipedia.org/wiki/Free_Hands">overview</a>).</li>
+  <li>Stanley Jordan, "Getting Started with the Touch Technique", an update of his July 1984 Guitar Player article (<a href="https://megatar.squarespace.com/blog/2014/8/24/getting-started-with-the-touch-technique-by-stanley-jordan">excerpt</a>).</li>
+  <li>Chris Brooks and Joseph Alexander, <i>Rock Guitar Tapping Technique</i> (2022), including tapped harmonics, cross-handed tapping and multi-finger lines (<a href="https://www.fundamental-changes.com/book/rock-guitar-tapping-technique/">Fundamental Changes</a>).</li>
+  <li>Shaun Baxter, <i>Legato &amp; Tapping Rock Guitar Etudes</i>: legato combined with right- and left-hand tapping (<a href="https://mitpressbookstore.mit.edu/book/9781789334586">listing</a>).</li>
+  <li>Scott Allen, <i>Tapping A to Z</i>: from Van Halen-style basics to eight-finger pentatonic tapping in the style of Jennifer Batten and Steve Lynch (<a href="https://truefire.com/c1135">TrueFire</a>).</li>
+ </ul>
+</footer>
+
+<script src="js/engine.js"></script>
+<script src="js/arp.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/tapping.js"></script>
+</body>
+</html>

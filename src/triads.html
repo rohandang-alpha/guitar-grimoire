@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triad Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   a guitar teacher's handout: plain, calm, nothing to decode
+   IDEA    the sheet a Berklee teacher draws on staff paper: long three-string strips, every grip boxed, up the whole neck
+   PICTURE four or five stacked strips with the chord's three inversions boxed in red, blue and green
+   COLOUR  warm paper; root red, 3rd ink, 5th hollow; inversion tints red, blue, green; amber for notes outside the key
+   TYPE    Cinzel for the title and chord name, Inter for everything else, JetBrains Mono for spelled notes
+   LAYOUT  laptop: chord picker in a sticky left column, sheet on the right; phone: picker, then the strips standing upright */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe8,#0f0b09);--paper:light-dark(#fffdf9,#17110e);--card:light-dark(#ffffff,#1e1713);--board:light-dark(#fcf8f2,#221a15);
+--ink:light-dark(#1b1411,#efe7db);--mute:light-dark(#675d55,#aa9e92);--line:light-dark(#e1d8cd,#352a22);--acc:light-dark(#b3262a,#ff7d6d);
+--root:#d62828;--amber:light-dark(#d07a00,#ffb347);--str:light-dark(#4b433d,#c7bbae);--fret:light-dark(#d3c9bd,#46392f);
+--b0f:light-dark(#fde2de,#3d1814);--b0s:light-dark(#e79a91,#9a443c);--b0t:light-dark(#b3261e,#ff8f84);
+--b1f:light-dark(#dfe9f8,#14243b);--b1s:light-dark(#9db8de,#456a9a);--b1t:light-dark(#2a5596,#9cbcf2);
+--b2f:light-dark(#dff1e3,#122a1b);--b2s:light-dark(#9bcba7,#418452);--b2t:light-dark(#2b7741,#8fd6a3);
+--k0:light-dark(#9b8f85,#8c8177);--k1:light-dark(#5d85b8,#80a4ce)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:var(--acc)}
+.wrap{max-width:1400px;margin:0 auto;padding-inline:max(12px,3vw)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--k1);outline-offset:2px}
+.cap{font-size:13.5px;color:var(--mute);margin:6px 0}
+.top{padding:18px 0 4px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.top h1{font-size:clamp(30px,4.6vw,46px);margin:2px 0 6px}
+.top .sub{margin:0;color:var(--mute);max-width:74ch;font-size:15.5px}
+.layout{display:grid;gap:14px;padding-block:12px 26px}
+@media(min-width:1100px){.layout{grid-template-columns:340px minmax(0,1fr);align-items:start;gap:22px}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;padding-right:2px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.ctl{display:grid;gap:4px;margin-bottom:10px}
+.ctl>span,.ph{font-family:Inter,system-ui,sans-serif;font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.ph{margin:2px 0 8px;font-size:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:0 10px;font-size:16px;width:100%}
+.segs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.segs button{flex:1;border:0;background:none;min-height:44px;padding:0 8px;cursor:pointer;font-size:14.5px;white-space:nowrap}
+.segs button+button{border-left:1px solid var(--line)}
+.segs button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.segs.sm button{padding:0 4px;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-grid;justify-items:center;align-content:center;min-width:54px;min-height:46px;padding:3px 9px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;line-height:1.15}
+.chip b{font-size:15.5px}
+.chip small{font-size:11.5px;color:var(--mute)}
+.chip.b{border-color:light-dark(#e3b66e,#80602a);border-style:dashed}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper);border-style:solid}
+.chip.on small{color:inherit;opacity:.8}
+.bbox{margin:12px 0 12px;border-top:1px solid var(--line);padding-top:4px}
+.bbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;list-style:none}
+.bbox summary::-webkit-details-marker{display:none}
+.bbox summary::before{content:"▸";display:inline-block;transition:transform .15s}
+.bbox[open] summary::before{transform:rotate(90deg)}
+.bbox .n{font-size:12px;font-weight:700;background:light-dark(#fff0d4,#3a2a0d);color:light-dark(#8a5300,#ffc766);border-radius:999px;padding:1px 8px}
+.bg{margin:6px 0 10px}
+.bgh{margin:0 0 5px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.bgh span{color:var(--mute);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12.5px}
+.anyrow{display:grid;gap:8px}
+.main{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px clamp(8px,2vw,22px) 16px}
+.chord{display:grid;gap:6px;margin-bottom:8px}
+.chead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+#cName{font-size:clamp(34px,5vw,48px)}
+#cWhat{margin:0;color:var(--mute);font-size:15px}
+.cnotes{display:flex;gap:6px;flex-wrap:wrap}
+.cn{display:inline-grid;justify-items:center;min-width:48px;padding:3px 8px;border-radius:10px;border:1.5px solid var(--ink);line-height:1.2}
+.cn b{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:16px}
+.cn i{font-style:normal;font-size:12px;color:var(--mute)}
+.cn.r0{background:var(--root);border-color:var(--root);color:#fff}.cn.r0 i{color:#ffe1dd}
+.cn.r1{background:var(--ink);color:var(--paper)}.cn.r1 i{color:inherit;opacity:.75}
+.cn.out{box-shadow:0 0 0 3px var(--amber)}
+.cout{margin:0;font-size:15px}
+.vbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.tabs button small{margin-left:6px;opacity:.7;font-size:12px;font-weight:500}
+.setrow{margin:0 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:6px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:10.5px;font-weight:700;line-height:1}
+.lg.r0{background:var(--root);color:#fff}
+.lg.r1{background:var(--ink);color:var(--paper)}
+.lg.r2{background:var(--paper);color:var(--ink);border:1.8px solid var(--ink)}
+.lg.ring{border:2.2px dashed var(--amber)}
+.sw{display:inline-block;width:22px;height:14px;border-radius:5px;border:1.5px solid}
+.sw.b0{background:var(--b0f);border-color:var(--b0s)}.sw.b1{background:var(--b1f);border-color:var(--b1s)}.sw.b2{background:var(--b2f);border-color:var(--b2s)}
+.lnsw{display:inline-block;width:24px;height:4px;border-radius:2px;background:var(--k1);opacity:.75}
+.lnsw.t{background:var(--root)}
+.lnsw.sel{height:7px;border-radius:4px;opacity:.9}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.sheet .sv{width:100%}
+.sheet.v .sv{margin:0 auto}
+.sheet svg{display:block;width:100%;height:auto}
+.sheetsvg text{font-family:Inter,system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}
+.sheetsvg .bd{fill:var(--board);stroke:var(--line)}
+.sheetsvg .fw{stroke:var(--fret);stroke-width:1.2}
+.sheetsvg .nut{stroke:var(--ink);stroke-width:4}
+.sheetsvg .st{stroke:var(--str);stroke-width:1.2}
+.sheetsvg .st0{stroke-width:1.9}.sheetsvg .st1{stroke-width:1.55}
+.sheetsvg .sn{font-size:11.5px;font-weight:700;fill:var(--mute)}
+.sheetsvg .sn.h{text-anchor:end}
+.sheetsvg .gcap{font-size:12.5px;font-weight:700}
+.sheetsvg .gcap.s{text-anchor:start}
+.sheetsvg .gsub{font-weight:500;fill:var(--mute)}
+.sheetsvg .fn{font-size:10.5px;fill:var(--mute)}
+.sheetsvg .fn.mk{font-weight:700;fill:var(--ink);font-size:11.5px}
+.sheetsvg .bx{stroke-width:1.5;cursor:pointer}
+.sheetsvg .bx.b0{fill:var(--b0f);stroke:var(--b0s)}.sheetsvg .bx.b1{fill:var(--b1f);stroke:var(--b1s)}.sheetsvg .bx.b2{fill:var(--b2f);stroke:var(--b2s)}
+.sheetsvg .bx:hover{stroke-width:2.6}
+.sheetsvg .bl{font-size:11px;font-weight:700}
+.sheetsvg .bl.b0{fill:var(--b0t)}.sheetsvg .bl.b1{fill:var(--b1t)}.sheetsvg .bl.b2{fill:var(--b2t)}
+.sheetsvg .nl{font-size:12.5px;font-weight:700}
+.sheetsvg .nl.t{fill:var(--root)}
+.sheetsvg .nl.vl{text-anchor:start;font-size:11.5px}
+.sheetsvg .nn{font-size:11px;fill:var(--mute)}
+.sheetsvg .ln{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.sheetsvg .ln.k0{stroke:var(--k0)}.sheetsvg .ln.k1{stroke:var(--k1)}.sheetsvg .ln.t{stroke:var(--root);opacity:.6}
+.sheetsvg .ln.sel{stroke-width:7;opacity:.85}.sheetsvg .ln.sel:not(.t){stroke:var(--k1)}
+.sheetsvg .nl.sel:not(.t){fill:var(--k1)}
+.sheetsvg .ln.i0{stroke:var(--b0s);opacity:.95}.sheetsvg .ln.i1{stroke:var(--b1s);opacity:.95}.sheetsvg .ln.i2{stroke:var(--b2s);opacity:.95}
+.sheetsvg .hit{fill:transparent;cursor:pointer}
+.sheetsvg .dt{cursor:pointer}
+.sheetsvg .dt circle{stroke-width:1.6}
+.sheetsvg .dt.r0 circle{fill:var(--root);stroke:var(--root)}.sheetsvg .dt.r0 text{fill:#fff}
+.sheetsvg .dt.r1 circle{fill:var(--ink);stroke:var(--ink)}.sheetsvg .dt.r1 text{fill:var(--paper)}
+.sheetsvg .dt.r2 circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}
+.sheetsvg .dt text{font-weight:700;pointer-events:none}
+.sheetsvg .dt circle.oring{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-dasharray:3 2.2}
+.sheetsvg .dt:hover circle:not(.oring){filter:brightness(1.15)}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;font-size:14.5px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.practice{padding-block:6px 8px}
+.practice h2{font-size:clamp(22px,3vw,28px);margin:4px 0 10px}
+.practice ol{margin:0;padding-left:22px;display:grid;gap:8px;max-width:82ch}
+.foot{padding-block:16px 40px;color:var(--mute);font-size:14px}
+.foot ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+@media(max-width:599px){.main{padding:12px 8px}.tabs button{padding:0 11px;font-size:13.5px}.card{padding:12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <p class="eyebrow">Guitar grimoire · Volume II</p>
+ <h1>Triad Map</h1>
+ <p class="sub">Three strings at a time, up the whole neck, the way a teacher draws it on staff paper. Pick a chord; each tinted box on the sheet is one grip. Modes and theory are in <a href="https://claude.ai/artifact/KSzRSNjyQAvThLVq5A1k5U">Volume I</a>; sweep shapes are in <a href="https://claude.ai/artifact/6q18vzFwyEKDobywjdxDBz">Sweep Arpeggios</a>; tapping is in <a href="https://claude.ai/artifact/1g7nxSiv4jqtFNRiNCGJMW">Volume III</a>.</p>
+</div></header>
+
+<main class="wrap layout">
+ <aside class="side" aria-label="Key, guitar and chord">
+  <section class="card" aria-label="Key and guitar">
+   <div class="row2">
+    <label class="ctl"><span>Key</span><select id="key"></select></label>
+    <label class="ctl"><span>Mode</span><select id="mode"></select></label>
+   </div>
+   <label class="ctl"><span>Tuning</span><select id="tuning"></select></label>
+   <div class="row2">
+    <div class="ctl"><span>Guitar</span><div class="segs" id="inst" role="group" aria-label="Guitar"></div></div>
+    <div class="ctl"><span>Dots show</span><div class="segs" id="lab" role="group" aria-label="What the dots show"></div></div>
+   </div>
+  </section>
+  <section class="card" aria-label="Choose a triad">
+   <h2 class="ph" id="inKeyH">In the key</h2>
+   <div class="chips" id="inKey"></div>
+   <details class="bbox" id="borrowBox">
+    <summary>Borrow: one note outside the key <span class="n" id="borrowN"></span></summary>
+    <p class="cap">Grouped by the mode each one comes from, with the note that mode changes.</p>
+    <div id="borrow"></div>
+   </details>
+   <h2 class="ph">Any triad</h2>
+   <div class="anyrow"><select id="anyRoot" aria-label="Root of the triad"></select><div class="segs sm" id="anyQ" role="group" aria-label="Triad quality"></div></div>
+  </section>
+ </aside>
+
+ <section class="main" aria-label="Triad sheet">
+  <div class="chord">
+   <div class="chead"><h2 id="cName"></h2><p id="cWhat"></p></div>
+   <div class="cnotes" id="cNotes"></div>
+   <p class="cout" id="cOut"></p>
+  </div>
+  <div class="vbar"><div class="tabs" id="views" role="group" aria-label="View"></div><div class="tabs" id="range" role="group" aria-label="How much of the neck"></div></div>
+  <div class="setrow" id="setRow" hidden><div class="tabs" id="setChips" role="group" aria-label="String set"></div></div>
+  <div class="legend" id="legend"></div>
+  <div class="scroll"><div class="sheet" id="sheet"></div></div>
+  <div class="btns"><button type="button" class="btn pri" id="playUp">▶ Play</button><button type="button" class="btn" id="stop">■ Stop</button></div>
+  <p class="cap" id="note"></p>
+  <p class="cap">Tap a box to strum that grip, or a dot to hear one note. On an iPhone, sound needs the silent switch off.</p>
+ </section>
+</main>
+
+<section class="wrap practice" aria-labelledby="pr">
+ <h2 id="pr">How to practise the sheet</h2>
+ <ol>
+  <li><b>One set, up and back.</b> Play root position, 1st inversion, 2nd inversion and root position again up the neck, then back down, naming the top note of each grip. Then move to the next set.</li>
+  <li><b>One spot, every set.</b> Pick a four-fret area, say frets 5 to 8, and find the chord on every set without moving your hand.</li>
+  <li><b>Top note first.</b> The highest note is what the ear hears as the melody, so choose the grip by which chord tone you want on top.</li>
+  <li><b>Walk the key.</b> In the second view, play every chord of the key in one inversion up a set, then the next inversion.</li>
+  <li><b>Riffs from borrowed triads.</b> Rock between the home triad and a borrowed one on the same set, moving the fewest frets. The note that changes is the colour.</li>
+ </ol>
+</section>
+
+<footer class="wrap foot">
+ <b>Where the layout comes from</b>
+ <ul>
+  <li>Berklee Online, Rick Peckham: <a href="https://online.berklee.edu/takenote/guitar-chords-101-triad-inversions-up-the-fretboard/">Guitar Chords 101: Triad Inversions Up the Fretboard</a></li>
+  <li>Premier Guitar: <a href="https://www.premierguitar.com/lessons/beginner/how-to-map-triads">How to Map Triads</a></li>
+  <li>Guitar World, Andy Aledort: <a href="https://www.guitarworld.com/lessons/learning-major-triads-all-over-neck">Learning Major Triads All Over the Neck</a></li>
+  <li>Premier Guitar: <a href="https://www.premierguitar.com/fretboard-workshop-why-triads-are-essential">Fretboard Workshop: Why Triads Are Essential</a></li>
+  <li>Premier Guitar: <a href="https://www.premierguitar.com/articles/20840-future-rock-shredding-triads">Future Rock: Shredding Triads</a></li>
+ </ul>
+</footer>
+
+<script>
+/*ENGINE*/
+</script>
+<script>
+/*TRIAD*/
+</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>
