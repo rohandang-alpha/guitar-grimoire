@@ -160,3 +160,47 @@ ok(GR.chordsOf(GR.MODE['harmonic-major'], R('C')).map(c => c.q7).join(' ') === '
 [['dorian-b5', 'm7♭5'], ['phrygian-b4', 'm7'], ['lydian-b3', 'm(maj7)'], ['mixolydian-b2', '7'], ['lydian-aug-s2', 'maj7♯5'], ['locrian-bb7', '°7']].forEach(([m, q]) => ok(GR.chordsOf(GR.MODE[m], R('C'))[0].q7 === q, `${m} tonic 7th ${GR.chordsOf(GR.MODE[m], R('C'))[0].q7} != ${q}`));
 GR.MODES.filter(m => m.fam === 'hx').forEach(m => { const base = GR.MODE[m.posBase]; ok(!!base, m.id + ' has a box base'); [3, 9].forEach(pos => { const nb = GR.npsBox(m, R('B'), GR.TUN.b7.strings, 1, 3); ok(nb.length === 21 && nb.every(n => n.f >= 0 && n.f <= 24), m.id + ' 3NPS on B standard'); }); });
 console.log(fails ? `${fails} FAILURES` : 'ALL PASS (with harmonic major)');
+
+// pentatonics and CAGED (added Dec 6, the 16:06 request)
+{
+  const fr = (nb, s) => nb.filter(n => n.s === s).map(n => n.f).sort((a, b) => a - b).join('-');
+  const rows = nb => [5, 4, 3, 2, 1, 0].map(s => fr(nb, s)).join(' ');
+  // the five A minor pentatonic boxes on E standard, low E to high E, and their CAGED names
+  const want = [['5-8 5-7 5-7 5-7 5-8 5-8', 'E'], ['8-10 7-10 7-10 7-9 8-10 8-10', 'D'], ['10-12 10-12 10-12 9-12 10-13 10-12', 'C'], ['0-3 0-3 0-2 0-2 1-3 0-3', 'A'], ['3-5 3-5 2-5 2-5 3-5 3-5', 'G']];
+  want.forEach(([w, k], i) => {
+    const nb = GR.npsBox(GR.PENT.minor, R('A'), E6, i + 1, 2), got = [0, 1, 2, 3, 4, 5].map(s => fr(nb, s)).join(' ');
+    ok(got === w, `A minor pent box ${i + 1}: ${got} != ${w}`);
+    ok(GR.cagedOf(nb, 9, E6) === k, `A minor pent box ${i + 1} is the ${k} shape, got ${GR.cagedOf(nb, 9, E6)}`);
+  });
+  // a scale = the pentatonic + two notes (Premier Guitar's Fretboard Workshop; Guitar World's Metal for Life)
+  const sk = id => { const s = GR.pentSkeleton(GR.MODE[id]); return s.pent + ' +' + s.add.join(',') + (s.change.length ? ' ' + s.change.map(c => c.from + '>' + c.to).join(',') : ''); };
+  [['aeolian', 'minor +2,b6'], ['dorian', 'minor +2,6'], ['phrygian', 'minor +b2,b6'], ['locrian', 'minor +b2,b6 5>b5'], ['ionian', 'major +4,7'], ['lydian', 'major +#4,7'], ['mixolydian', 'major +4,b7'],
+   ['harmonic-minor', 'minor +2,b6 b7>7'], ['phrygian-dominant', 'minor +b2,b6 b3>3'], ['harmonic-major', 'major +4,7 6>b6'], ['altered', 'minor +b2,b6 4>b4,5>b5'], ['melodic-minor', 'minor +2,6 b7>7']]
+    .forEach(([id, w]) => ok(sk(id) === w, `${id} skeleton ${sk(id)} != ${w}`));
+  GR.MODES.forEach(m => { const s = GR.pentSkeleton(m); ok(s.role.length === m.deg.length && s.keep.length + s.change.length + s.drop.length === 5, m.id + ' skeleton accounts for all five pentatonic notes'); });
+  // the box grown from the pentatonic is the standard position fingering
+  [['aeolian', 'A', 1, '5-7-8 5-7-8 5-7 4-5-7 5-6-8 5-7-8'], ['dorian', 'A', 1, '5-7-8 5-7 4-5-7 4-5-7 5-7-8 5-7-8'], ['phrygian', 'A', 1, '5-6-8 5-7-8 5-7-8 5-7 5-6-8 5-6-8'],
+   ['harmonic-minor', 'A', 1, '5-7-8 5-7-8 6-7 4-5-7 5-6-9 5-7-8'], ['phrygian-dominant', 'E', 1, '0-1-4 0-2-3 0-2-3 1-2 0-1-3 0-1-4']].forEach(([id, r, pos, w]) => {
+    const nb = GR.pentScaleBox(GR.MODE[id], R(r), E6, pos, 2), got = [0, 1, 2, 3, 4, 5].map(s => fr(nb, s)).join(' ');
+    ok(got === w, `${r} ${id} from pentatonic box ${pos}: ${got} != ${w}`);
+  });
+  // every scale note between the box's lowest and highest note is there once, for every scale, box and tuning
+  ['e6', 'd6', 'dd6', 'dc6', 'db6', 'b7', 'a7'].forEach(t => GR.MODES.forEach(m => [1, 2, 3, 4, 5].forEach(pos => {
+    const tun = GR.TUN[t].strings, nb = GR.pentScaleBox(m, R('F♯'), tun, pos, 2), mids = nb.map(n => n.midi), set = {};
+    GR.sems(m).forEach(x => set[(6 + x) % 12] = 1);
+    let gap = 0; for (let x = Math.min(...mids); x <= Math.max(...mids); x++) if (set[x % 12] && mids.indexOf(x) < 0) gap++;
+    ok(nb.length > 0 && new Set(mids).size === mids.length && gap === 0 && nb.every(n => n.f >= 0 && n.f <= 24 && tun[n.s] + n.f === n.midi), `${m.id} box ${pos} on ${t}: complete, no doubles`);
+  })));
+  // pentatonics hiding inside a mode, and the one that carries its tell (Guitar Player, "Pentatonic Substitutions")
+  const inside = (id, r) => GR.pentsInside(GR.MODE[id], R(r)).map(p => p.name + (p.k === 'minor' ? 'm' : '') + (p.tells.length ? '*' : '')).join(' ');
+  [['dorian', 'E', 'Em F♯m* Bm'], ['phrygian', 'E', 'Em Dm* Am'], ['aeolian', 'E', 'Em Am* Bm'], ['lydian', 'C', 'C D* G'], ['mixolydian', 'G', 'G F* C'], ['harmonic-minor', 'A', '']]
+    .forEach(([id, r, w]) => ok(inside(id, r) === w, `pentatonics inside ${r} ${id}: ${inside(id, r)} != ${w}`));
+  // octave shapes and CAGED regions
+  const os = t => GR.octaveShapes(GR.TUN[t].strings).map(o => `${GR.TUN[t].strings.length - o.lo}>${GR.TUN[t].strings.length - o.hi}:${o.frets}${o.oct > 1 ? 'x2' : ''}`).join(' ');
+  ok(os('e6') === '6>4:2 6>3:-3 6>1:0x2 5>3:2 5>2:-2 4>2:3 4>1:-2 3>1:3', 'octave shapes, E standard: ' + os('e6'));
+  ok(os('dd6').startsWith('6>4:0 '), 'Drop D: the low octave is the same fret');
+  ok(os('b7').startsWith('7>5:2 7>4:-3 7>2:0x2'), '7-string: the low B behaves like a low E: ' + os('b7'));
+  ok(GR.cagedRegions(0, E6).map(r => r.k + r.lo + '-' + r.hi).join(' ') === 'C0-3 A3-5 G5-8 E8-10 D10-13', 'CAGED regions of C');
+  ok(GR.MODES.length === 34, 'pentatonics stay out of the 34-scale list');
+}
+console.log(fails ? `${fails} FAILURES` : 'ALL PASS (with pentatonics)');

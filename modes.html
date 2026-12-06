@@ -47,7 +47,7 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
 .gg-nav{background:#1b1411;color:#f4efe8;border-bottom:1px solid #352a22;font:600 14px/1 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .gg-nav .gg-in{max-width:1400px;margin:0 auto;padding:0 max(8px,3vw);display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
 .gg-nav .gg-in::-webkit-scrollbar{display:none}
-.gg-nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;border-bottom:3px solid transparent}
+.gg-nav a{flex:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;border-bottom:3px solid transparent}
 .gg-nav a:hover{color:#ffb4a8}
 .gg-nav a[aria-current=page]{border-bottom-color:#ff7d6d}
 .gg-nav .gg-brand{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:15px;margin-right:6px;letter-spacing:.02em}
@@ -57,7 +57,7 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c7 0 12 3 12 8 0 7-7 15-12 20C11 25 4 17 4 10c0-5 5-8 12-8z' fill='%23b3262a'/%3E%3C/svg%3E">
 </head>
 <body>
-<nav class="gg-nav" aria-label="Guitar Grimoire"><div class="gg-in"><a class="gg-brand" href="index.html">Grimoire</a><a href="modes.html" aria-current="page">I · Modes</a><a href="triads.html">II · Triads</a><a href="sweeps.html">II · Sweeps</a><a href="tapping.html">III · Tapping</a></div></nav>
+<nav class="gg-nav" aria-label="Guitar Grimoire"><div class="gg-in"><a class="gg-brand" href="index.html">Grimoire</a><a href="pentatonics.html">0 · Pentatonics</a><a href="modes.html" aria-current="page">I · Modes</a><a href="triads.html">II · Triads</a><a href="sweeps.html">II · Sweeps</a><a href="tapping.html">III · Tapping</a><a href="progressions.html">Auditioner</a></div></nav>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rosewood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d241a"/><stop offset=".55" stop-color="#2c1912"/><stop offset="1" stop-color="#20120d"/></linearGradient></defs></svg>
 
@@ -130,8 +130,9 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
     <div class="ctl"><span>Show</span><div class="segs" id="setShow" role="group" aria-label="Which instrument"></div></div>
     <div class="ctl"><span>Labels</span><div class="segs" id="setLab" role="group" aria-label="Dot labels"></div></div>
     <div class="ctl"><span>Sound</span><div class="segs" id="setTone" role="group" aria-label="Sound"></div></div>
+    <div id="backing" style="display:contents"></div>
    </div>
-   <p class="hint">Settings drive every diagram on the page. Tap any dot or chord to hear it; on an iPhone, sound needs the silent switch off.</p>
+   <p class="hint">Settings drive every diagram on the page. "Play over" sets what the ▶ buttons play on top of: nothing, a drone, or the home chord of the scale being played (pick another root or chord type to hear the same notes against it). Tap any dot or chord to hear it; on an iPhone, sound needs the silent switch off.</p>
   </div>
   <div class="axis">
    <div class="axisfig"><div class="fig" id="heroFig"></div><p class="figcap" id="heroInst"></p></div>
@@ -141,7 +142,7 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
     <p id="rungMeta"></p>
     <div class="ladderctl"><button type="button" class="btn" data-act="brighter" aria-label="Brighter">◀</button><input type="range" id="rung" min="0" max="6" step="1" value="4" aria-label="Brightness ladder"><button type="button" class="btn" data-act="darker" aria-label="Darker">▶</button></div>
     <div id="rungTicks"><button type="button" data-rung="0">Lyd</button><button type="button" data-rung="1">Ion</button><button type="button" data-rung="2">Mix</button><button type="button" data-rung="3">Dor</button><button type="button" data-rung="4">Aeo</button><button type="button" data-rung="5">Phr</button><button type="button" data-rung="6">Loc</button></div>
-    <div class="btns"><button type="button" class="btn pri" data-act="heroScale">▶ Scale over drone</button><button type="button" class="btn" data-act="walk">▶ Walk the ladder</button><button type="button" class="btn" data-act="stop">■ Stop</button></div>
+    <div class="btns"><button type="button" class="btn pri" data-act="heroScale">▶ Play the scale</button><button type="button" class="btn" data-act="walk">▶ Walk the ladder</button><button type="button" class="btn" data-act="stop">■ Stop</button></div>
     <p class="hint">Hold one root, move one note one fret: that is every step of pitch axis. The gold ring is the note that just moved; the dashed ring is where it was.</p>
    </div>
   </div>
@@ -316,7 +317,7 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
    <div class="tabs small" id="viewTabs" role="group" aria-label="Box type"></div>
    <div class="tabs small" id="posStep" role="group" aria-label="Position"></div>
    <div id="atlasFigs"></div>
-   <div class="btns"><button type="button" class="btn pri" data-act="modeScale">▶ Scale over drone</button><button type="button" class="btn" data-act="stop">■ Stop</button></div>
+   <div class="btns"><button type="button" class="btn pri" data-act="modeScale">▶ Play the scale</button><button type="button" class="btn" data-act="stop">■ Stop</button></div>
   </div>
   <div>
    <p id="mSound"></p>
@@ -430,7 +431,7 @@ h3.grp{margin-top:26px}
  <div class="pills" id="pairPills"></div>
  <p class="cap" id="pairNote"></p>
  <div id="pairFigs"></div>
- <div class="btns"><button type="button" class="btn pri" data-act="pairPlay">▶ Pair over drone</button><button type="button" class="btn" data-act="stop">■ Stop</button></div>
+ <div class="btns"><button type="button" class="btn pri" data-act="pairPlay">▶ Play the pair</button><button type="button" class="btn" data-act="stop">■ Stop</button></div>
  <div class="scroll" id="pairTable"></div>
  <div class="callout"><b class="h">The six-note "super Locrian" you kept seeing</b><p>Over A7, E♭ and F triads give A, B♭, C, E♭, F, G: the altered scale minus C♯, the chord's own 3rd. E♭ and F are IV and V of both B♭ major and B♭ melodic minor, so the pair leaves out exactly the note that decides between them (D or D♭), and the A7 underneath supplies it. Muse reports a Per Nilsson reel voicing these triads; I couldn't verify the post itself, but the mechanism holds either way.</p><p style="margin:0">The "Abasi sequence" (E G♯ B C♯ F♯ A) is E + F♯m: E major without its 7th, the Ionian/Mixolydian hexatonic. It can't come from E Lydian ♯2 plus E Phrygian dominant (F♯ is in neither), and G♯–A is a half step, so "no half-step adjacency" is false too.</p></div>
 </div></section>
@@ -745,12 +746,16 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px sol
   <li><time>13:28</time><blockquote>Yeah in general this should all be in one tool rather than many separate tools and my goal would be for you to once were satisfied write it to my GitHub as a page […]. For now let’s build the tapping arpeggio and drill guide, this will probably be a lot less robust, and I’m pretty comfortable wit trapping but wondering as we’ve approached more modern guitar playing if there’s more multi string tapping and tapping as an add on to arpeggios or as an add on to scale runs. Basically want a breakdown of modern applications and exercises for tapping based on high quality internet content, formal guitar pedagogy, cool songs like sea of lies etc</blockquote><span class="ans">Volume III: <a href="tapping.html">Tapping</a>. The merge into one site is on the roadmap.</span></li>
   <li><time>14:04</time><blockquote>Yes please go ahead and publish and also make sure we have a doc that summarizes everything we worked on and why (based on my prompts) so that you can pick up in another thread or so another llm reviewer will understand in detail what we’re doing here</blockquote><span class="ans">The one site on GitHub Pages; HANDOFF.md in the repo (copy in the project docs).</span></li>
   <li><time>15:48</time><blockquote>You can’t turn on GitHub pages for me?  Why don’t you look at the Berklee metal syllabus, add harmonic major to the tool, and let me know any other general gaps that I might find useful whether for this tool or just generally for life.  I have fretboard biology but only did level 1 units 1&amp;2 so far which reminded me why I never really fully got into the former college style study of guitar and keep kind of staying where I’m at, being ear and finger and pattern focused and learn by looking at songs and through experimentation (it’s boring)… but I do have a much more thorough understanding of music than you’d expect based on that description from years of learning and learned the most from my old teachers who gave me guitar specific and tab and box and chord diagram focused tools for me to work with rather than having. Looking at fretboard biology once inside the course is what got me thinking that I should just build a tool like this that lets me get to what I want to use and apply faster. But there may be things I’m not thinking about here.  Like maybe we could build some kind of chord progression auditioning tool, that builds off the rest of the tool.   But you also surf these curricula especially the metal one or also just online content focused on more advanced players and let me know if there’s other exercises shapes boxes techniques etc we should consider adding</blockquote><span class="ans">Harmonic major and its seven modes added to every volume as a fourth family; the Berklee metal syllabus compared with the tool; a list of gaps and the progression-auditioner idea.</span></li>
+  <li><time>16:06</time><blockquote>Add the pentatonics. Probably also have a tab or chapter or section which explains how the other scales and modes emerge from or are built on the pentatonics and the caged octave shapes. I don’t need rhythm or ear training work right now. I might want to develop a tool down the road to hear the feel rather than academic count of different and more complex time signatures. One thing I learned at Berklee is that karnatic counting with syllables makes irregular groupings much easier. But yeah for now I would start with the pentatonics and caged octave shapes as a base reference but not to take away from the stuff I asked you about how to apply things in context of the music I like. And then two auditioners. Simple first, to hear scales modes inversions arpeggios etc over a chord instead of over a drone. And then a more full progression auditioner where I can set up a custom progression to audition maybe starting with the suggested chords within a key or mode but be able to add other ones in, and either hear the chords alone or hear the other stuff over top</blockquote><span class="ans">Volume 0, Pentatonics &amp; CAGED: octave shapes and the five CAGED frames, the five pentatonic boxes, every scale as a pentatonic box plus two notes, and the pentatonics hiding in each scale. “Play over: Nothing · Drone · Chord” on every ▶ across the site. The Progression Auditioner. The odd-meter feel tool (Karnatic syllables) is on the roadmap, not built.</span></li>
  </ol>
  <h3>The grimoire roadmap</h3>
  <div class="vols">
   <div class="now"><b>Volume I · Modal harmony</b><p>This page: the ladder, 28 modes (major, harmonic minor, melodic minor, harmonic major) plus 6 exotic and symmetric scales in four box types, chord grips, triad pairs, the solo toolkit, the genre map.</p></div>
   <div class="now"><b>Volume II · Triads and arpeggios</b><p>Built: the <a href="triads.html">Triad Map</a> (three-string strips up the neck) and <a href="sweeps.html">Sweep Arpeggios</a> (3- to 7-string shapes with tab and drills), on the same engine, for both instruments.</p></div>
   <div class="now"><b>Volume III · Tapping</b><p>Built: <a href="tapping.html">Tapping</a>: one-string triplets through the changes, taps inside scale runs and on top of sweeps, string-skipping and two-hand arpeggios, octave and harmonic tapping, clean two-hand textures, each generated in any key, scale and tuning, with sources.</p></div>
+  <div class="now"><b>Volume 0 · Pentatonics &amp; CAGED</b><p>Built (16:06): <a href="pentatonics.html">the base</a> the other volumes stand on. Octave shapes and the five CAGED frames in any tuning, the five pentatonic boxes (2 or 3 notes per string, with the blue note), each of the 34 scales drawn as a pentatonic box plus two notes, and the pentatonics hiding inside each scale.</p></div>
+  <div class="now"><b>The Auditioner</b><p>Built (16:06): <a href="progressions.html">a custom progression</a> from the key's chords, the Triad Map's moves, borrowed or any chord; strum, pad, palm-muted power chords or arpeggio; a line on top from the key's scale, each chord's own scale, its pentatonic, arpeggios or voice-led triads. Every ▶ on the site also plays over a chord or a drone, your choice.</p></div>
+  <div><b>Later, when you ask</b><p>Odd meters by feel, not by count: grouping drills spoken in Karnatic syllables (ta-ka, ta-ki-ta, ta-ka-di-mi) over a click, for 5s, 7s and 9s (your 16:06 idea). Also queued: built modal pentatonics (root, 3rd, tell and two more), 7th arpeggios as position shapes, scale sequences, a reverse lookup from notes to scales.</p></div>
   <div class="now"><b>One site</b><p>All volumes in one tool, with one navigation bar and shared settings (key, scale, guitar, tuning): <a href="https://rohandang-alpha.github.io/guitar-grimoire/">rohandang-alpha.github.io/guitar-grimoire</a>. Source and the full handoff: <a href="https://github.com/rohandang-alpha/guitar-grimoire">GitHub</a>.</p></div>
  </div>
  <h3>Handoff for other LLMs</h3>
@@ -804,7 +809,7 @@ OPEN THREADS
 - Per Nilsson's posts: verify.
 
 ROADMAP
-Vol II, built: Triad Map (three-string strips; exotic scales as home keys) and Sweep Arpeggios (3- to 7-string sweep shapes, tab, drills; arpeggios inside any scale). Vol III, built: Tapping (one-string triplets through the changes, linear 3NPS tapping, sweep + tap, string-skipping tapped triads and 7ths, two-hand broken chords, octave mirror, tapped harmonics, 3+3+2 two-hand texture; generated in any key, scale, tuning). One site (Dec 6): https://rohandang-alpha.github.io/guitar-grimoire/ · repo https://github.com/rohandang-alpha/guitar-grimoire (HANDOFF.md there has every prompt, decision and the code map). Same engine, both instruments, playable.</pre>
+Vol II, built: Triad Map (three-string strips; exotic scales as home keys) and Sweep Arpeggios (3- to 7-string sweep shapes, tab, drills; arpeggios inside any scale). Vol III, built: Tapping (one-string triplets through the changes, linear 3NPS tapping, sweep + tap, string-skipping tapped triads and 7ths, two-hand broken chords, octave mirror, tapped harmonics, 3+3+2 two-hand texture; generated in any key, scale, tuning). Vol 0, built (16:06): Pentatonics & CAGED (octave shapes, CAGED frames, the five boxes in 2 or 3 notes per string with the blue note, every scale as a pentatonic box plus two notes, pentatonic substitutions). The Auditioner, built (16:06): custom progressions with backing styles and a line on top; every play button on the site plays over nothing, a drone or a chord. Later, not built: an odd-meter feel trainer using Karnatic syllables. One site (Dec 6): https://rohandang-alpha.github.io/guitar-grimoire/ · repo https://github.com/rohandang-alpha/guitar-grimoire (HANDOFF.md there has every prompt, decision and the code map). Same engine, both instruments, playable.</pre>
  <h3>Sources</h3>
  <ul class="srcs">
   <li>Checked for this guide: <a href="https://en.wikipedia.org/wiki/Pitch_axis_theory">Pitch axis theory</a> ("Not of This Earth" chords and modes); <a href="https://en.wikipedia.org/wiki/Hexatonic_scale">Hexatonic scale</a> (mode-based hexatonic table); <a href="https://en.wikipedia.org/wiki/Animals_as_Leaders_(album)">Animals as Leaders (album)</a> (2009 release).</li>
@@ -813,6 +818,7 @@ Vol II, built: Triad Map (three-string strips; exotic scales as home keys) and S
 </div></section>
 <footer><div class="wrap">Modal Harmony Grimoire · Volume I · built Dec 6, 2026 from the Dec 6 theory thread; exotic and symmetric scales added the same day. Diagrams and sound are generated in the page; nothing loads from outside except the fonts.</div></footer>
 <script src="js/engine.js"></script>
+<script src="js/backing.js"></script>
 <script src="js/shared.js"></script>
 <script src="js/modes.js"></script>
 </body>

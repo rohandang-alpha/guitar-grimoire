@@ -153,7 +153,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .gg-nav{background:#1b1411;color:#f4efe8;border-bottom:1px solid #352a22;font:600 14px/1 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .gg-nav .gg-in{max-width:1400px;margin:0 auto;padding:0 max(8px,3vw);display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
 .gg-nav .gg-in::-webkit-scrollbar{display:none}
-.gg-nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;border-bottom:3px solid transparent}
+.gg-nav a{flex:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;border-bottom:3px solid transparent}
 .gg-nav a:hover{color:#ffb4a8}
 .gg-nav a[aria-current=page]{border-bottom-color:#ff7d6d}
 .gg-nav .gg-brand{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:15px;margin-right:6px;letter-spacing:.02em}
@@ -163,12 +163,12 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c7 0 12 3 12 8 0 7-7 15-12 20C11 25 4 17 4 10c0-5 5-8 12-8z' fill='%23b3262a'/%3E%3C/svg%3E">
 </head>
 <body>
-<nav class="gg-nav" aria-label="Guitar Grimoire"><div class="gg-in"><a class="gg-brand" href="index.html">Grimoire</a><a href="modes.html">I · Modes</a><a href="triads.html" aria-current="page">II · Triads</a><a href="sweeps.html">II · Sweeps</a><a href="tapping.html">III · Tapping</a></div></nav>
+<nav class="gg-nav" aria-label="Guitar Grimoire"><div class="gg-in"><a class="gg-brand" href="index.html">Grimoire</a><a href="pentatonics.html">0 · Pentatonics</a><a href="modes.html">I · Modes</a><a href="triads.html" aria-current="page">II · Triads</a><a href="sweeps.html">II · Sweeps</a><a href="tapping.html">III · Tapping</a><a href="progressions.html">Auditioner</a></div></nav>
 
 <header class="top"><div class="wrap">
  <p class="eyebrow">Guitar grimoire · Volume II</p>
  <h1>Triad Map</h1>
- <p class="sub">Three strings at a time, up the whole neck, the way a teacher draws it on staff paper. Pick a chord; each tinted box on the sheet is one grip. Modes and theory are in <a href="modes.html">Volume I</a>; sweep shapes are in <a href="sweeps.html">Sweep Arpeggios</a>; tapping is in <a href="tapping.html">Volume III</a>.</p>
+ <p class="sub">Three strings at a time, up the whole neck, the way a teacher draws it on staff paper. Pick a chord; each tinted box on the sheet is one grip. Modes and theory are in <a href="modes.html">Volume I</a>; sweep shapes are in <a href="sweeps.html">Sweep Arpeggios</a>; tapping is in <a href="tapping.html">Volume III</a>; the pentatonic boxes and CAGED frames are in <a href="pentatonics.html">Volume 0</a>; to loop chords and hear lines over them, use the <a href="progressions.html">Progression Auditioner</a>.</p>
 </div></header>
 
 <main class="wrap layout">
@@ -183,6 +183,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
     <div class="ctl"><span>Guitar</span><div class="segs" id="inst" role="group" aria-label="Guitar"></div></div>
     <div class="ctl"><span>Dots show</span><div class="segs" id="lab" role="group" aria-label="What the dots show"></div></div>
    </div>
+   <div id="backing"></div>
   </section>
   <section class="card" aria-label="Choose a triad">
    <h2 class="ph" id="inKeyH">In the key</h2>
@@ -237,6 +238,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 
 <script src="js/engine.js"></script>
 <script src="js/triad.js"></script>
+<script src="js/backing.js"></script>
 <script src="js/shared.js"></script>
 <script src="js/triad-map.js"></script>
 </body>

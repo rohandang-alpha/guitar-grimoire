@@ -4,6 +4,8 @@
   Triad Map    every scale as the home key: in-key chips, a borrow list, a drawn sheet
   Sweeps       every scale on the "Arpeggios inside a scale" card: chips listed
   Tapping      every scale: all exercises drawn (tests/test_tapping_all.py goes through every key and tuning)
+  Pentatonics  every scale x every tuning: five boxes grown from the pentatonic, the formula, the hiding pentatonics
+  Auditioner   every scale as the key: each in-key chord gets a scale; in the four families, the key's own notes
 
   python3 build.py && python3 tests/test_all_scales.py
 Needs Playwright for Python and Chrome or Chromium (CHROME=/path/to/chrome).
@@ -97,6 +99,49 @@ async def main():
               return bad;
             }''')
             check(not r, f'{w}px tapping: {r[:5]}')
+
+            # Pentatonics: every scale on every tuning
+            await pg.goto(url('pentatonics.html')); await pg.wait_for_timeout(500)
+            r = await pg.evaluate('''async () => {
+              const G = window.GR, bad = [];
+              const md = document.querySelector('#mode'), tn = document.querySelector('#tuning');
+              for (const inst of ['six', 'seven']) {
+                document.querySelector(`#inst button[data-v="${inst}"]`).click(); await new Promise(r => setTimeout(r, 0));
+                for (const t of [...document.querySelectorAll('#tuning option')].map(o => o.value)) {
+                  const tn2 = document.querySelector('#tuning'); tn2.value = t; tn2.dispatchEvent(new Event('change')); await new Promise(r => setTimeout(r, 0));
+                  for (const m of G.MODES) {
+                    const md2 = document.querySelector('#mode'); md2.value = m.id; md2.dispatchEvent(new Event('change'));
+                    await new Promise(r => setTimeout(r, 0));
+                    const cards = document.querySelectorAll('#growCards .bx').length, dots = [...document.querySelectorAll('#growCards .bx svg')].map(x => x.querySelectorAll('.dt').length);
+                    const pills = document.querySelectorAll('#formula .pill').length, subs = document.querySelectorAll('#subs .sbx').length + document.querySelectorAll('#subs .cap').length;
+                    const boxes = document.querySelectorAll('#pentCards .bx').length, roots = document.querySelectorAll('#rootNeck .dt.r').length;
+                    if (cards !== 5 || dots.some(n => n < 10) || pills !== m.deg.length || !subs || boxes !== 5 || roots < 6) bad.push(`${t}/${m.id}: cards ${cards} dots ${dots} pills ${pills} subs ${subs} boxes ${boxes} roots ${roots}`);
+                  }
+                }
+              }
+              return bad;
+            }''')
+            check(not r, f'{w}px pentatonics: {r[:3]}')
+
+            # Auditioner: every scale as the key; each in-key chord gets a scale, with no changes in the four families
+            await pg.goto(url('progressions.html')); await pg.wait_for_timeout(500)
+            r = await pg.evaluate('''async () => {
+              const G = window.GR, bad = [];
+              for (const m of G.MODES) {
+                const md = document.querySelector('#mode'); md.value = m.id; md.dispatchEvent(new Event('change'));
+                await new Promise(r => setTimeout(r, 0));
+                const clr = document.querySelector('#presets [data-preset="clear"]'); if (clr) clr.click();
+                const chips = [...document.querySelectorAll('#inKey button')];
+                chips.forEach(c => c.click());
+                const cs = [...document.querySelectorAll('#prog .slot .cs')];
+                if (!chips.length || cs.length !== chips.length) { bad.push(`${m.id}: ${chips.length} chips, ${cs.length} slots`); continue; }
+                cs.forEach((x, i) => {
+                  if (m.fam !== 'ex' && (x.textContent === 'no single scale' || x.querySelector('b'))) bad.push(`${m.id} chord ${i + 1}: ${x.textContent}`);
+                });
+              }
+              return bad;
+            }''')
+            check(not r, f'{w}px auditioner: {r[:4]}')
             real = [e for e in errs if 'net::' not in e]
             check(not real, f'{w}px script errors: {real[:3]}')
             await ctx.close()

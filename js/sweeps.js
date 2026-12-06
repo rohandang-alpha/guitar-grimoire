@@ -84,13 +84,15 @@
       srcs.push(s); s.onended = () => { const k = srcs.indexOf(s); if (k >= 0) srcs.splice(k, 1); };
     }
     function seq(items, dur) {
-      stop(); if (!init()) return;
+      stop(); if (!init()) return 0;
       const t0 = ctx.currentTime + 0.08;
       items.forEach((it, i) => note(it.p, t0 + i * dur, dur * (it.mark === 'h' || it.mark === 'p' ? 1.1 : 1.05), it.mark === 'h' || it.mark === 'p' ? 0.22 : 0.3));
+      return t0;
     }
     function one(m) { if (!init()) return; note(m, ctx.currentTime + 0.03, 0.9, 0.35); }
-    function stop() { srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; }
-    return { seq, one, stop, init };
+    function stop() { srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; if (window.GRB) window.GRB.stop(); }
+    const io = () => (ctx ? { ctx, out } : null);
+    return { seq, one, stop, init, io };
   })();
   const PLAY = {};   // id -> items
 
@@ -185,7 +187,16 @@
   }
 
   /* ---------------- drills ---------------- */
-  const segOf = (label, x) => ({ label, items: A.cycle(x).map(c => ({ s: c.n.s, f: c.n.f, p: c.n.p, ext: c.n.ext, mark: c.mark })) });
+  const segOf = (label, x, ch) => ({ label, c: ch, items: A.cycle(x).map(c => ({ s: c.n.s, f: c.n.f, p: c.n.p, ext: c.n.ext, mark: c.mark })) });
+  /* the backing chord for a sweep (js/backing.js); a drill through changes carries one per segment */
+  const bk = (pc, q) => window.GRB ? window.GRB.chord(pc, A.AQ[q].iv, chord(pc, q).name) : null;
+  /* played as items + items again without the first note: one backing segment per chord, both times round */
+  function plan(segs, dur) {
+    const out = []; let t = 0;
+    [0, 1].forEach(pass => segs.forEach((sg, i) => { const n = sg.n - (pass && i === 0 ? 1 : 0); if (n > 0) { out.push({ t, d: n * dur, c: sg.c }); t += n * dur; } }));
+    if (out.length) out[out.length - 1].d += 0.8;
+    return out;
+  }
   const near = (list, target) => list.slice().sort((a, b) => Math.abs(a.lo - target) - Math.abs(b.lo - target) || a.lo - b.lo)[0];
   function changes(pc, q) {
     const c = (d, qq) => ({ pc: G.mod(pc + d, 12), q: qq });
@@ -221,14 +232,14 @@
       const cc = chord(c.pc, c.q), list = A.pick(c.pc, c.q, g.S).flatMap(x => A.copies(x)).filter(z => z.max <= to);
       if (!list.length) return;
       const x = pr.climb ? (list.filter(z => z.lo >= prev + (i ? 1 : 0)).sort((a, b) => a.lo - b.lo)[0] || near(list, prev)) : near(list, prev);
-      prev = x.lo; segs.push(segOf(cc.name, x));
+      prev = x.lo; segs.push(segOf(cc.name, x, bk(c.pc, c.q)));
     });
     const sroot = G.ROOTS[S.sKey], smode = G.MODE[S.sMode], segs4 = [];
     let prev4 = near(shapes, 7).lo;
     G.chordsOf(smode, sroot).filter(c => A.AQ[c.q3]).forEach(c => {
       const list = A.pick(c.rootPc, c.q3, g.S).flatMap(x => A.copies(x)).filter(z => z.max <= to);
       if (!list.length) return;
-      const x = near(list, prev4); prev4 = x.lo; segs4.push(segOf(chord(c.rootPc, c.q3).name, x));
+      const x = near(list, prev4); prev4 = x.lo; segs4.push(segOf(chord(c.rootPc, c.q3).name, x, bk(c.rootPc, c.q3)));
     });
     if (segs4.length > 1) out.push({ id: 'd4', title: `Through ${sroot.n} ${smode.name}`, text: `Every triad built on the scale (set it under "Arpeggios inside a scale"), in order, each shape nearest the last.${smode.down ? ' This is the rising form; the falling form uses the natural-minor chords.' : ''}`, segs: segs4, names: g.names });
     out.push({ id: 'd3', title: pr.climb ? 'Move the shape' : 'Changes in one spot', text: pr.climb ? `${pr.txt}.` : `${pr.txt}. Each chord takes the shape nearest the last one, so the hand barely moves.`, segs, names: g.names });
@@ -283,7 +294,7 @@
     $('#neck').className = 'neckwrap' + (v ? ' v' : '');
     $('#cards').innerHTML = shapes.map((x, k) => {
       const cyc = A.cycle(x), id = 's' + k, items = cyc.map(c => ({ p: c.n.p, mark: c.mark }));
-      PLAY[id] = items;
+      PLAY[id] = { items, segs: [{ n: items.length, c: bk(pc, S.q) }] };
       const per = x.per.map((c, s) => c === 2 ? N - (g.lo + s) : null).filter(Boolean);
       const low = x.notes.find(m => m.r === 0), lowStr = low ? N - (g.lo + low.s) : null;
       const bits = [`starts on ${ROLE[x.start]}`, lowStr ? `lowest root on string ${lowStr}` : 'no root in the shape', per.length ? `two notes on string${per.length > 1 ? 's' : ''} ${per.length > 1 ? per.slice(0, -1).join(', ') + ' and ' + per[per.length - 1] : per[0]}` : 'one note per string'];
@@ -301,16 +312,16 @@
       if (d.groups) {
         const items = [];
         tab = d.groups.map(sg => { const s1 = segOf(`Strings ${sg.g.label}`, sg.x); items.push(...s1.items); return `<div class="tabw">${tabSVG([s1], sg.g.names).svg}</div>`; }).join('');
-        PLAY[d.id] = items;
+        PLAY[d.id] = { items, segs: [{ n: items.length, c: bk(pc, S.q) }] };
       } else {
-        PLAY[d.id] = d.segs.flatMap(s1 => s1.items);
+        PLAY[d.id] = { items: d.segs.flatMap(s1 => s1.items), segs: d.segs.map(s1 => ({ n: s1.items.length, c: s1.c || bk(pc, S.q) })) };
         tab = `<div class="tabw">${tabSVG(d.segs, d.names).svg}</div>`;
       }
       return `<article class="drill"><header class="sch"><h3>${esc(d.title)}</h3><button type="button" class="btn sm" data-play="${d.id}">▶ Play</button></header><p class="meta">${esc(d.text)}</p>${tab}</article>`;
     }).join('');
     $('#note').textContent = t.drop && g.lo === 0 ? `${t.name}: this group includes the dropped string, a 5th below its neighbour instead of a 4th, so these shapes differ from the standard-tuning ones.` : '';
   }
-  function render() { renderControls(); renderMain(); }
+  function render() { renderControls(); renderMain(); if (window.GRB) window.GRB.refresh(); }
 
   document.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -319,7 +330,12 @@
       if (b.dataset.n) { const k = +b.dataset.n; if (S.n !== k) { S.n = k; S.grp = 0; save(); renderMain(); } return; }
       if (b.dataset.g) { const k = +b.dataset.g; if (S.grp !== k) { S.grp = k; save(); renderMain(); } return; }
       if (b.dataset.range) { if (S.range !== b.dataset.range) { S.range = b.dataset.range; save(); renderMain(); } return; }
-      if (b.dataset.play) { const it = PLAY[b.dataset.play]; if (it) AU.seq(it.concat(it.slice(1)), DUR[S.speed]); return; }
+      if (b.dataset.play) {
+        const x = PLAY[b.dataset.play]; if (!x) return;
+        const t0 = AU.seq(x.items.concat(x.items.slice(1)), DUR[S.speed]);
+        if (t0 && window.GRB) window.GRB.under(t0, 0, plan(x.segs, DUR[S.speed]), AU.io());
+        return;
+      }
       if (b.id === 'stop') AU.stop();
       return;
     }
@@ -329,5 +345,6 @@
   const onMq = () => renderMain();
   if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
     const sbx = $('#scaleBox'); if (sbx && !narrow()) sbx.open = true;
+  if (window.GRB) window.GRB.mount($('#backing'), () => bk(G.ROOTS[S.root].pc, S.q));
   render();
 }

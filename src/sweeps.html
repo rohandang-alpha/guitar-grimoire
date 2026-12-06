@@ -141,7 +141,7 @@ svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
 <header class="top"><div class="wrap">
  <p class="eyebrow">Guitar grimoire · Volume II, part 2</p>
  <h1>Sweep Arpeggios</h1>
- <p class="sub">Sweep shapes on 3, 4, 5, 6 and 7 strings, on every string group, low and middle ones included. Pick a chord and a group: each card is one shape with its tab and pick strokes, ready to loop. The <a href="https://claude.ai/artifact/SV2s3axwZsrR8SiRsSHLcQ">Triad Map</a> has the three-string chord grips; <a href="https://claude.ai/artifact/KSzRSNjyQAvThLVq5A1k5U">Volume I</a> has the modes; <a href="https://claude.ai/artifact/1g7nxSiv4jqtFNRiNCGJMW">Volume III</a> adds taps to these shapes.</p>
+ <p class="sub">Sweep shapes on 3, 4, 5, 6 and 7 strings, on every string group, low and middle ones included. Pick a chord and a group: each card is one shape with its tab and pick strokes, ready to loop. The <a href="https://claude.ai/artifact/SV2s3axwZsrR8SiRsSHLcQ">Triad Map</a> has the three-string chord grips; <a href="https://claude.ai/artifact/KSzRSNjyQAvThLVq5A1k5U">Volume I</a> has the modes; <a href="https://claude.ai/artifact/1g7nxSiv4jqtFNRiNCGJMW">Volume III</a> adds taps to these shapes; the <a href="https://claude.ai/artifact/1j4YZtPKEViJAbNhfqvUxA">Progression Auditioner</a> plays arpeggios over your own chord loop.</p>
 </div></header>
 
 <main class="wrap layout">
@@ -163,6 +163,7 @@ svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
    <label class="ctl"><span>Tuning</span><select id="tuning"></select></label>
    <div class="ctl"><span>Guitar</span><div class="segs" id="inst" role="group" aria-label="Guitar"></div></div>
    <div class="ctl"><span>Dots show</span><div class="segs" id="lab" role="group" aria-label="What the dots show"></div></div>
+   <div id="backing"></div>
    <div class="ctl"><span>Playback speed</span><div class="segs" id="speed" role="group" aria-label="Playback speed"></div></div>
    <button type="button" class="btn" id="stop">■ Stop sound</button>
   </section>
@@ -216,6 +217,9 @@ svg .tlab{text-anchor:start;font-size:11px;font-weight:700}
 </script>
 <script>
 /*ARP*/
+</script>
+<script>
+/*BACKING*/
 </script>
 <script>
 /*APP*/

@@ -107,8 +107,9 @@
     }
     const now = () => { init(); return ctx ? ctx.currentTime + 0.05 : 0; };
     function strum(ms, t) { ms.forEach((m, i) => pluck(m, t + i * 0.028, 0.27)); }
-    function stop() { srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; }
-    return { init, pluck, strum, now, stop };
+    function stop() { srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; if (window.GRB) window.GRB.stop(); }
+    const io = () => (ctx ? { ctx, out } : null);
+    return { init, pluck, strum, now, stop, io };
   })();
 
   /* ---------------- grips ---------------- */
@@ -326,7 +327,9 @@
     $('#playUp').dataset.seq = seq.map(m => m.join(',')).join('|');
     $('#note').textContent = tuningNote(t);
   }
-  function render() { setHome(); renderControls(); renderSheet(); }
+  /* the key's home chord: what the ▶ Play strips sound over (js/backing.js), unless the player picks another */
+  const homeChord = () => window.GRB ? window.GRB.fromMode(G, H.mode, H.root, false) : null;
+  function render() { setHome(); renderControls(); renderSheet(); if (window.GRB) window.GRB.refresh(); }
 
   document.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -338,7 +341,9 @@
       if (b.id === 'playUp') {
         AU.stop(); AU.init();
         const seq = (b.dataset.seq || '').split('|').filter(Boolean).map(x => x.split(',').map(Number)), t0 = AU.now() + 0.08;
-        seq.concat(seq.slice(0, -1).reverse()).forEach((m, i) => AU.strum(m, t0 + i * 0.62));
+        const all = seq.concat(seq.slice(0, -1).reverse());
+        all.forEach((m, i) => AU.strum(m, t0 + i * 0.62));
+        if (window.GRB && all.length) window.GRB.under(t0, all.length * 0.62 + 1.2, homeChord(), AU.io());
         return;
       }
       if (b.id === 'stop') AU.stop();
@@ -354,5 +359,6 @@
 
   setHome(); S.d = 0; S.q = H.tonic.q;
   const bb = $('#borrowBox'); if (bb && !narrow()) bb.open = true;
+  if (window.GRB) window.GRB.mount($('#backing'), homeChord);
   render();
 }

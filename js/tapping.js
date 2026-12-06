@@ -267,7 +267,7 @@
       o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5); srcs.push(o);
     }
     function seq(items, dur) {
-      stop(); if (!init()) return;
+      stop(); if (!init()) return 0;
       const t0 = ctx.currentTime + 0.08;
       items.forEach((it, i) => {
         const t = t0 + i * dur;
@@ -275,9 +275,11 @@
         else if (it.harm) bell(it.p, t, 0.22);
         else note(it.p, t, it.ring ? dur * 3.5 : dur * 1.08, it.mark === 'T' ? 0.32 : it.mark === 'p' || it.mark === 'h' || it.mark === 'L' ? 0.24 : 0.3);
       });
+      return t0;
     }
-    function stop() { srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; }
-    return { seq, stop, init };
+    function stop() { srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; if (window.GRB) window.GRB.stop(); }
+    const io = () => (ctx ? { ctx, out } : null);
+    return { seq, stop, init, io };
   })();
 
   /* ---------------- render ---------------- */
@@ -301,8 +303,16 @@
     tn.onchange = () => { S[S.inst] = tn.value; save(); render(); };
     seg('#speed', 'speed', [['slow', 'Slow'], ['med', 'Medium'], ['fast', 'Fast']]);
   }
+  /* the backing chord for a tab segment (js/backing.js): the chord in its label, or the home chord for scale runs */
+  function chordFor(label, ch) {
+    if (!window.GRB || !ch.length) return null;
+    const L = String(label || ''), c = ch.find(x => L === x.name || L === x.sev || L.indexOf(x.name + ':') === 0) || ch[0], sev = L === c.sev && c.pcs7;
+    const pcs = sev ? c.pcs7 : c.pcs;
+    return window.GRB.chord(c.pc, pcs.map(p => G.mod(p - c.pc, 12)).sort((a, b) => a - b), sev ? c.sev : c.name);
+  }
   function render() {
     renderControls();
+    if (window.GRB) window.GRB.refresh();
     const t = tun(), ch = changes();
     $('#changes').innerHTML = `${esc(ROOT().n)} ${esc(MODE().name)} · the exercises run through <b>${ch.map(c => esc(c.name)).join(' – ')}</b> (${ch.map(c => esc(c.num)).join(' – ')}) on ${esc(t.inst)} ${esc(t.name)}.`;
     Object.keys(EX).forEach(id => {
@@ -311,15 +321,26 @@
       try { segs = EX[id](); } catch (e) { segs = []; }
       if (!segs.length) { el.innerHTML = '<p class="cap">This exercise does not fit this key and tuning; try another root.</p>'; PLAY[id] = null; return; }
       const r = tabSVG(segs, t.names);
-      PLAY[id] = segs.flatMap(sg => sg.items);
+      PLAY[id] = { items: segs.flatMap(sg => sg.items), segs: segs.map(sg => ({ n: sg.items.length, c: chordFor(sg.label, ch) })) };
       el.innerHTML = `<div class="tabw"><div class="tabin" style="min-width:${Math.round(r.W * 0.85)}px;max-width:${Math.round(r.W)}px">${r.svg}</div></div><div class="btns"><button type="button" class="btn sm" data-play="${id}">▶ Play</button></div>`;
     });
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.play) { const it = PLAY[b.dataset.play]; if (it) AU.seq(it.concat(it), DUR[S.speed]); return; }
+    if (b.dataset.play) {
+      const x = PLAY[b.dataset.play]; if (!x) return;
+      const dur = DUR[S.speed], t0 = AU.seq(x.items.concat(x.items), dur);
+      if (t0 && window.GRB) {
+        const plan = []; let t = 0;
+        [0, 1].forEach(() => x.segs.forEach(sg => { plan.push({ t, d: sg.n * dur, c: sg.c }); t += sg.n * dur; }));
+        plan[plan.length - 1].d += 1;
+        window.GRB.under(t0, 0, plan, AU.io());
+      }
+      return;
+    }
     if (b.id === 'stop') AU.stop();
   });
+  if (window.GRB) window.GRB.mount($('#backing'), () => ({ follow: true, short: 'follows', text: 'Follows the chords of each exercise; scale runs play over the home chord.' }));
   render();
 }

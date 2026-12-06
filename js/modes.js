@@ -109,12 +109,16 @@
       droneN = { g: g, os: os };
     }
     function stopDrone() { if (!droneN || !ctx) return; const d = droneN; droneN = null; d.g.gain.setTargetAtTime(0, ctx.currentTime, 0.12); setTimeout(() => d.os.forEach(o => { try { o.stop(); } catch (e) {} }), 900); }
-    function stop() { timers.forEach(clearTimeout); timers = []; srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; stopDrone(); document.dispatchEvent(new Event('au-stop')); }
+    function stop() { timers.forEach(clearTimeout); timers = []; srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; stopDrone(); if (window.GRB) window.GRB.stop(); document.dispatchEvent(new Event('au-stop')); }
     const at = (ms, fn) => timers.push(setTimeout(fn, Math.max(0, ms)));
     function strum(ms, t, vel, gap) { ms.forEach((m, i) => pluck(m, t + i * (gap || 0.024), 1.9, vel || 0.2)); }
-    return { init, tone, pluck, now, drone, stopDrone, stop, at, strum };
+    const io = () => (ctx ? { ctx, out } : null);
+    return { init, tone, pluck, now, drone, stopDrone, stop, at, strum, io };
   })();
   const mel = root => 50 + G.mod(root.pc - 2, 12);
+  /* what the ▶ buttons play over (js/backing.js): nothing, a drone, or the home chord of the scale being played */
+  const home = (mode, root) => window.GRB ? window.GRB.fromMode(G, mode, root, false) : null;
+  function backing(t0, dur, auto) { if (window.GRB) window.GRB.under(t0, dur, auto, AU.io()); }
   function scaleSeq(mode, base) {
     const up = G.sems(mode).map(x => base + x).concat([base + 12]);
     const down = (mode.down ? mode.down.map(d => G.SEMI[d]) : G.sems(mode)).map(x => base + x).reverse();
@@ -122,10 +126,10 @@
   }
   function playScale(mode, root) {
     AU.stop(); if (!AU.init()) return;
-    const base = mel(root); AU.drone(base - 12);
+    const base = mel(root);
     const t = AU.now() + 0.35, step = 0.26, seq = scaleSeq(mode, base);
     seq.forEach((m, i) => AU.pluck(m, t + i * step, 0.5, 0.33));
-    AU.at((0.4 + seq.length * step + 1.1) * 1000, AU.stopDrone);
+    backing(t - 0.3, seq.length * step + 1.4, home(mode, root));
   }
   function strumChord(pcs, bassPc, t, dur, vel) {
     const bass = 40 + G.mod(bassPc - 4, 12), top = 52 + G.mod(pcs[0] - 4, 12);
@@ -180,13 +184,13 @@
   function setRung(k) { k = Math.max(0, Math.min(6, k)); if (k === S.rung) return; S.prev = S.rung; S.rung = k; renderHero(); }
   function walkLadder() {
     AU.stop(); if (!AU.init()) return;
-    const root = ROOT(), base = mel(root); AU.drone(base - 12);
+    const root = ROOT(), base = mel(root);
     const lead = 0.3, step = 0.19, per = 15 * step + 0.55, t0 = AU.now() + lead;
+    backing(t0 - 0.25, 7 * per + 0.8, G.LADDER.map((id, k) => ({ t: k * per, d: per + (k === 6 ? 1 : 0), c: home(G.MODE[id], root) })));
     G.LADDER.forEach((id, k) => {
       scaleSeq(G.MODE[id], base).forEach((m, i) => AU.pluck(m, t0 + k * per + i * step, 0.38, 0.32));
       AU.at((lead + k * per) * 1000, () => { S.prev = S.rung; S.rung = k; renderHero(); });
     });
-    AU.at((lead + 7 * per + 0.6) * 1000, AU.stopDrone);
   }
 
   /* ---------------- chapter II ---------------- */
@@ -476,12 +480,11 @@
   function playPair() {
     AU.stop(); if (!AU.init()) return;
     const p = G.PAIRS.find(x => x.id === S.pair), root = ROOT(), info = G.pairInfo(p, root), base = mel(root);
-    AU.drone(base - 12);
     const up = pcs => { const r = base + G.mod(pcs[0] - root.pc, 12); return [r, r + G.mod(pcs[1] - pcs[0], 12), r + G.mod(pcs[2] - pcs[0], 12), r + 12]; };
     const seq = [].concat(up(info.A), up(info.B), up(info.A).reverse(), up(info.B).reverse(), up(info.A), up(info.B));
     const t = AU.now() + 0.35;
     seq.forEach((m, i) => AU.pluck(m, t + i * 0.2, 0.36, 0.32));
-    AU.at((0.4 + seq.length * 0.2 + 1) * 1000, AU.stopDrone);
+    if (window.GRB) backing(t - 0.3, seq.length * 0.2 + 1.3, window.GRB.chord(root.pc, p.ctx === 'minor' ? [0, 3, 7] : p.ctx === 'dom' ? [0, 4, 7, 10] : [0, 4, 7], root.n + (p.ctx === 'minor' ? 'm' : p.ctx === 'dom' ? '7' : '')));
   }
 
   /* ---------------- chapter VII: Passer ---------------- */
@@ -572,4 +575,5 @@
   renderSettings();
   renderAll();
   labelStacks();
+  if (window.GRB) window.GRB.mount($('#backing'), () => ({ follow: true, short: 'home chord', unit: 'scale', text: 'Under every ▶: the home chord of the scale it plays.' }));
 }

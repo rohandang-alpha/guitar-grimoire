@@ -416,6 +416,119 @@ var GR = (function () {
     return out;
   }
 
+  /* ---------- pentatonics: the base every other scale is drawn from ----------
+     Kept apart from MODES so the 34-scale lists on the other pages do not change. */
+  var PENT = {
+    minor: { id: 'minor-pent', name: 'Minor pentatonic', fam: 'pent', deg: ['1', 'b3', '4', '5', 'b7'], tell: [], rub: [], sig: [] },
+    major: { id: 'major-pent', name: 'Major pentatonic', fam: 'pent', deg: ['1', '2', '3', '5', '6'], tell: [], rub: [], sig: [] },
+    blues: { id: 'blues', name: 'Blues scale', fam: 'pent', deg: ['1', 'b3', '4', 'b5', '5', 'b7'], tell: ['b5'], rub: [], sig: [] },
+    'major-blues': { id: 'major-blues', name: 'Major blues', fam: 'pent', deg: ['1', '2', 'b3', '3', '5', '6'], tell: ['b3'], rub: [], sig: [] }
+  };
+  /* A scale as "a pentatonic + two notes": the minor or major pentatonic on the same root that keeps the most notes
+     (same pitch and same degree number; ties go to the scale's own 3rd), each missing pentatonic note moved one fret
+     to the scale note beside it (same degree number first), and the rest added. role[i] for each scale degree: pent, move or add. */
+  function pentSkeleton(mode) {
+    var deg = mode.deg, s = sems(mode), at = {};
+    s.forEach(function (x, i) { at[x] = i; });
+    var hasMaj3 = deg.indexOf('3') >= 0;
+    function keeps(P) { return P.deg.filter(function (d) { var i = at[SEMI[d]]; return i !== undefined && dn(deg[i]) === dn(d); }).length; }
+    var k = keeps(PENT.major) > keeps(PENT.minor) || (keeps(PENT.major) === keeps(PENT.minor) && hasMaj3) ? 'major' : 'minor';
+    var P = PENT[k], role = deg.map(function () { return 'add'; }), used = {}, keep = [], change = [], drop = [];
+    P.deg.forEach(function (d) { var i = at[SEMI[d]]; if (i !== undefined && dn(deg[i]) === dn(d)) { role[i] = 'pent'; used[i] = 1; keep.push(deg[i]); } });
+    P.deg.forEach(function (d) {
+      var i0 = at[SEMI[d]]; if (i0 !== undefined && dn(deg[i0]) === dn(d)) return;
+      var c = [-1, 1].map(function (dd) { return { dd: dd, i: at[mod(SEMI[d] + dd, 12)] }; })
+        .filter(function (o) { return o.i !== undefined && !used[o.i]; })
+        .sort(function (a, b) { return (dn(deg[b.i]) === dn(d) ? 1 : 0) - (dn(deg[a.i]) === dn(d) ? 1 : 0) || a.dd - b.dd; });
+      if (!c.length) { drop.push(d); return; }
+      used[c[0].i] = 1; role[c[0].i] = 'move';
+      change.push({ from: d, to: deg[c[0].i], dir: c[0].dd });
+    });
+    return { pent: k, P: P, keep: keep, change: change, add: deg.filter(function (d, i) { return role[i] === 'add'; }), drop: drop, role: role };
+  }
+  /* Every complete minor or major pentatonic inside the scale. Named the way the scale leans (major-3rd scales by their
+     major pentatonic, the rest by the minor), with the relative name as alt; tells = the scale's tell notes it carries. */
+  function pentsInside(mode, root) {
+    var deg = mode.deg, s = sems(mode), at = {};
+    s.forEach(function (x, i) { at[x] = i; });
+    var maj = deg.indexOf('3') >= 0 && deg.indexOf('b3') < 0, out = [];
+    for (var r = 0; r < 12; r++) {
+      var pcs = [0, 3, 5, 7, 10].map(function (x) { return mod(r + x, 12); });
+      if (!pcs.every(function (x) { return at[x] !== undefined; })) continue;
+      var rm = mod(r + 3, 12), rel = maj ? rm : r, altRel = maj ? r : rm;
+      out.push({ k: maj ? 'major' : 'minor', rel: rel, d: deg[at[rel]], name: spell(root, deg[at[rel]]),
+        alt: { k: maj ? 'minor' : 'major', rel: altRel, d: deg[at[altRel]], name: spell(root, deg[at[altRel]]) },
+        pcs: pcs.map(function (x) { return mod(root.pc + x, 12); }), rels: pcs,
+        tells: (mode.tell || []).filter(function (d) { return pcs.indexOf(SEMI[d]) >= 0; }),
+        omit: deg.filter(function (d) { return pcs.indexOf(SEMI[d]) < 0; }) });
+    }
+    out.sort(function (a, b) { return (b.rel === 0) - (a.rel === 0) || b.tells.length - a.tells.length || a.rel - b.rel; });
+    return out;
+  }
+  /* Octave shapes for any tuning: string pairs where the octave (or two) lands within three frets. */
+  function octaveShapes(tun) {
+    var out = [];
+    for (var a = 0; a < tun.length; a++) for (var b = a + 1; b < tun.length; b++) {
+      [12, 24].forEach(function (k) { var f = k - (tun[b] - tun[a]); if (Math.abs(f) <= 3) out.push({ lo: a, hi: b, frets: f, oct: k / 12 }); });
+    }
+    return out;
+  }
+  /* The five CAGED regions of a root, from the top five strings (in standard relation in every tuning here):
+     the fret span each open-chord shape covers when its root is this note. In neck order from the C shape. */
+  function cagedRegions(rootPc, tun) {
+    var fA = mod(rootPc - tun[tun.length - 5], 12), fE = mod(fA + 5, 12);
+    return [{ k: 'C', lo: fA - 3, hi: fA }, { k: 'A', lo: fA, hi: fA + 2 }, { k: 'G', lo: fE - 3, hi: fE }, { k: 'E', lo: fE, hi: fE + 2 }, { k: 'D', lo: fE + 2, hi: fE + 5 }]
+      .map(function (r) { if (r.lo < 0) { r.lo += 12; r.hi += 12; } return r; });
+  }
+  /* Which CAGED shape a box is, from the strings its roots sit on among the top five (guitar numbering 5..1). */
+  function cagedOf(notes, rootPc, tun) {
+    var n = tun.length, g = {};
+    notes.forEach(function (x) { if (mod(x.midi - rootPc, 12) === 0 && x.s >= n - 5) g[n - x.s] = 1; });
+    return { '14': 'E', '24': 'D', '25': 'C', '35': 'A', '13': 'G' }[Object.keys(g).sort().join('')] || '';
+  }
+  /* A scale grown from a pentatonic box: the box's notes (kept, or moved a fret on the same string), then every other
+     scale note under the hand: inside the box's fret span on each string, else the one-fret stretch nearest it
+     (ties go to the higher string, the usual first-finger reach). pos 1..5 = the box starting on that pentatonic note. */
+  function pentScaleBox(mode, root, tun, pos, per) {
+    var sk = pentSkeleton(mode), box = npsBox(sk.P, root, tun, pos, per || 2), s = sems(mode), at = {};
+    s.forEach(function (x, i) { at[x] = i; });
+    var mv = {}; sk.change.forEach(function (c) { mv[SEMI[c.from]] = c; });
+    /* an open-position box whose moved note would fall behind the nut is drawn an octave up */
+    if (box.some(function (x) { var c = mv[mod(x.midi - root.pc, 12)]; return c && x.f + c.dir < 0; }) && Math.max.apply(null, box.map(function (x) { return x.f; })) <= 12)
+      box = box.map(function (x) { return Object.assign({}, x, { f: x.f + 12, midi: x.midi + 12 }); });
+    var dropS = tun[1] - tun[0] === 7 ? 0 : -1;   // a dropped low string: its frets sit two higher than in standard
+    var std = box.filter(function (x) { return x.s !== dropS; });
+    var lo = Math.min.apply(null, std.map(function (x) { return x.f; })), hi = Math.max.apply(null, std.map(function (x) { return x.f; }));
+    var sh = function (si) { return si === dropS ? 2 : 0; };
+    var out = [], have = {};
+    function put(o) { if (have[o.midi]) return; have[o.midi] = 1; out.push(o); }
+    box.forEach(function (x) {
+      var r = mod(x.midi - root.pc, 12), i = at[r];
+      if (i !== undefined && dn(mode.deg[i]) === dn(sk.P.deg[x.idx])) { put({ s: x.s, f: x.f, midi: x.midi, idx: i, d: mode.deg[i], role: 'pent' }); return; }
+      var c = mv[r];
+      if (c) { var j = at[mod(r + c.dir, 12)]; put({ s: x.s, f: x.f + c.dir, midi: x.midi + c.dir, idx: j, d: mode.deg[j], role: 'move', from: x.f }); }
+    });
+    if (!out.length) return out;
+    var bot = Math.min.apply(null, out.map(function (x) { return x.midi; })), top = Math.max.apply(null, out.map(function (x) { return x.midi; }));
+    for (var si = 0; si < tun.length; si++) for (var f = Math.max(0, lo + sh(si)); f <= hi + sh(si); f++) {
+      var m = tun[si] + f, i = at[mod(m - root.pc, 12)];
+      if (i !== undefined && m > bot && m < top && sk.role[i] === 'add') put({ s: si, f: f, midi: m, idx: i, d: mode.deg[i], role: 'add' });
+    }
+    out.sort(function (a, b) { return a.midi - b.midi; });
+    for (var m2 = bot + 1; m2 < top; m2++) {
+      var i2 = at[mod(m2 - root.pc, 12)];
+      if (i2 === undefined || have[m2] || sk.role[i2] !== 'add') continue;
+      var below = out.filter(function (x) { return x.midi < m2; }).pop(), above = out.filter(function (x) { return x.midi > m2; })[0];
+      var opts = [below && { s: below.s, f: below.f + (m2 - below.midi) }, above && { s: above.s, f: above.f - (above.midi - m2) }]
+        .filter(function (o) { return o && o.f >= 0; })
+        .map(function (o) { var a = lo + sh(o.s), z = hi + sh(o.s); o.out = o.f < a ? a - o.f : o.f > z ? o.f - z : 0; return o; })
+        .sort(function (a, b) { return a.out - b.out || b.s - a.s; });
+      if (opts.length) { put({ s: opts[0].s, f: opts[0].f, midi: m2, idx: i2, d: mode.deg[i2], role: 'add' }); out.sort(function (a, b) { return a.midi - b.midi; }); }
+    }
+    out.window = [lo, hi]; out.caged = cagedOf(box, root.pc, tun); out.pentBox = box;
+    return out;
+  }
+
   /* ---------- chord shapes: per-string interval labels on the top six strings (6th to 1st) ---------- */
   var SHAPES = [
     { id: 'p5', name: '5', grp: 'drone', rs: 0, lab: ['R', '5', 'R', null, null, null], note: 'Power chord.' },
@@ -601,7 +714,8 @@ var GR = (function () {
 
   return { SEMI: SEMI, LSEMI: LSEMI, ROOTS: ROOTS, PCN: PCN, TUN: TUN, MODES: MODES, MODE: MODE, FAM: FAM, LADDER: LADDER, SHAPES: SHAPES, SHAPE: SHAPE, PAIRS: PAIRS,
     mod: mod, dn: dn, pretty: pretty, esc: esc, spell: spell, pcName: pcName, sems: sems, parentName: parentName, diff: diff, chordsOf: chordsOf, chordsIn: chordsIn, tokens: tokens, tetra: tetra, QIV: QIV, S3: S3,
-    npsBox: npsBox, posBox: posBox, posWindows: posWindows, cellBox: cellBox, neckNotes: neckNotes, realize: realize, triadVoicing: triadVoicing,
+    npsBox: npsBox, posBox: posBox, posWindows: posWindows, cellBox: cellBox, neckNotes: neckNotes, realize: realize, triadVoicing: triadVoicing, Q7IV: Q7IV,
+    PENT: PENT, pentSkeleton: pentSkeleton, pentsInside: pentsInside, pentScaleBox: pentScaleBox, octaveShapes: octaveShapes, cagedRegions: cagedRegions, cagedOf: cagedOf,
     pairInfo: pairInfo, relName: relName, parseChord: parseChord, fretboardSVG: fretboardSVG, chordSVG: chordSVG };
 })();
 if (typeof module !== 'undefined') module.exports = GR;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Guitar Grimoire.
 
-  python3 build.py            site pages at the repo root (index, modes, triads, sweeps, tapping);
+  python3 build.py            site pages at the repo root (index, pentatonics, modes, triads, sweeps, tapping, progressions);
                               they load the shared scripts from js/ and share one nav bar and one set of settings
   python3 build.py --inline   dist/*.html: one self-contained file per volume (the form published as claude.ai artifacts)
 
@@ -16,10 +16,12 @@ REPO = 'rohandang-alpha/guitar-grimoire'
 # out file, template, nav label, placeholder -> script, in page order
 PAGES = [
     ('index.html',   'src/home.html',    'Home',          [('ENGINE', 'engine.js'), ('APP', 'home.js')]),
-    ('modes.html',   'src/modes.html',   'I · Modes',     [('ENGINE', 'engine.js'), ('APP', 'modes.js')]),
-    ('triads.html',  'src/triads.html',  'II · Triads',   [('ENGINE', 'engine.js'), ('TRIAD', 'triad.js'), ('APP', 'triad-map.js')]),
-    ('sweeps.html',  'src/sweeps.html',  'II · Sweeps',   [('ENGINE', 'engine.js'), ('ARP', 'arp.js'), ('APP', 'sweeps.js')]),
-    ('tapping.html', 'src/tapping.html', 'III · Tapping', [('ENGINE', 'engine.js'), ('ARP', 'arp.js'), ('APP', 'tapping.js')]),
+    ('pentatonics.html', 'src/pentatonics.html', '0 · Pentatonics', [('ENGINE', 'engine.js'), ('BACKING', 'backing.js'), ('APP', 'pentatonics.js')]),
+    ('modes.html',   'src/modes.html',   'I · Modes',     [('ENGINE', 'engine.js'), ('BACKING', 'backing.js'), ('APP', 'modes.js')]),
+    ('triads.html',  'src/triads.html',  'II · Triads',   [('ENGINE', 'engine.js'), ('TRIAD', 'triad.js'), ('BACKING', 'backing.js'), ('APP', 'triad-map.js')]),
+    ('sweeps.html',  'src/sweeps.html',  'II · Sweeps',   [('ENGINE', 'engine.js'), ('ARP', 'arp.js'), ('BACKING', 'backing.js'), ('APP', 'sweeps.js')]),
+    ('tapping.html', 'src/tapping.html', 'III · Tapping', [('ENGINE', 'engine.js'), ('ARP', 'arp.js'), ('BACKING', 'backing.js'), ('APP', 'tapping.js')]),
+    ('progressions.html', 'src/progressions.html', 'Auditioner', [('ENGINE', 'engine.js'), ('TRIAD', 'triad.js'), ('BACKING', 'backing.js'), ('APP', 'progressions.js')]),
 ]
 # the same volumes as published claude.ai artifacts; on the site these links become relative
 ARTIFACTS = {
@@ -27,13 +29,15 @@ ARTIFACTS = {
     'https://claude.ai/artifact/SV2s3axwZsrR8SiRsSHLcQ': 'triads.html',
     'https://claude.ai/artifact/6q18vzFwyEKDobywjdxDBz': 'sweeps.html',
     'https://claude.ai/artifact/1g7nxSiv4jqtFNRiNCGJMW': 'tapping.html',
+    'https://claude.ai/artifact/XnmfrcthK6PbYi2nhUiXT7': 'pentatonics.html',
+    'https://claude.ai/artifact/1j4YZtPKEViJAbNhfqvUxA': 'progressions.html',
 }
 NAV_CSS = """<style>
 /* site nav, shared by every page */
 .gg-nav{background:#1b1411;color:#f4efe8;border-bottom:1px solid #352a22;font:600 14px/1 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .gg-nav .gg-in{max-width:1400px;margin:0 auto;padding:0 max(8px,3vw);display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
 .gg-nav .gg-in::-webkit-scrollbar{display:none}
-.gg-nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;border-bottom:3px solid transparent}
+.gg-nav a{flex:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;border-bottom:3px solid transparent}
 .gg-nav a:hover{color:#ffb4a8}
 .gg-nav a[aria-current=page]{border-bottom-color:#ff7d6d}
 .gg-nav .gg-brand{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:15px;margin-right:6px;letter-spacing:.02em}
