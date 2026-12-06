@@ -1,6 +1,6 @@
 # Guitar Grimoire
 
-An interactive, playable guitar reference for 6- and 7-string: modes, triads, sweep arpeggios and tapping, generated in any key, any of 27 scales and seven tunings, drawn the way a teacher would. Built with Claude, one volume at a time.
+An interactive, playable guitar reference for 6- and 7-string: modes, triads, sweep arpeggios and tapping, generated in any key, any of 34 scales and seven tunings, drawn the way a teacher would. Built with Claude, one volume at a time.
 
 **Open it:** https://rohandang-alpha.github.io/guitar-grimoire/
 

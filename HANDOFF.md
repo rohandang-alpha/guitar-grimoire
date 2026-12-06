@@ -4,11 +4,11 @@ Read this first if you are picking the project up in a new thread, or reviewing 
 
 - **Live site:** https://rohandang-alpha.github.io/guitar-grimoire/
 - **Repo:** https://github.com/rohandang-alpha/guitar-grimoire (this file is `HANDOFF.md`; a copy lives in the claude.ai "Music" project as `theory/guitar-grimoire-handoff.md`)
-- **Built:** Sunday Dec 6, 2026, in one long claude.ai thread (prompts from 06:25 to 14:04, US Eastern).
+- **Built:** Sunday Dec 6, 2026, in one long claude.ai thread (prompts from 06:25 to 15:48, US Eastern).
 
 ## 1. What this is
 
-Rohan's "practical guitar grimoire for all things Rohan" (his words, 09:19): an interactive, playable reference built with Claude, one volume at a time. It started as a conversation about why certain albums sound the way they do, became a modal-harmony guide, then grew a triad map, sweep-arpeggio shapes and a tapping volume. At 13:28 he asked for everything to become one tool on his GitHub; at 14:04 he asked for it to be published along with this handoff.
+Rohan's "practical guitar grimoire for all things Rohan" (his words, 09:19): an interactive, playable reference built with Claude, one volume at a time. It started as a conversation about why certain albums sound the way they do, became a modal-harmony guide, then grew a triad map, sweep-arpeggio shapes and a tapping volume. At 13:28 he asked for everything to become one tool on his GitHub; at 14:04 he asked for it to be published along with this handoff; at 15:48 he asked for harmonic major and a gap review against Berklee's metal syllabus.
 
 | Page | What it is | claude.ai artifact (private to Rohan) |
 |---|---|---|
@@ -30,7 +30,7 @@ The site and the artifacts are built from the same sources (section 6).
 3. Every explanation in two layers: the theory, then the same idea in rock/metal guitarist terms on the fretboard (08:52).
 4. Displays simple and intuitive, the way a guitar teacher draws them (11:39 feedback on the first Triad Map). When in doubt, cut.
 5. 6- and 7-string versions of every box and grip (09:19). No 8-string material.
-6. Every module covers the exotic and symmetric scales, including classical melodic minor's different notes going up and coming down (13:02, 13:04).
+6. Every module covers all 34 scales: the major, harmonic-minor, melodic-minor and harmonic-major modes plus the exotic and symmetric scales, including classical melodic minor's different notes going up and coming down (13:02, 13:04, 15:48).
 7. No album assignments in theory guides (don't tell him which of his songs should use what). No trivia about where bands are from.
 8. New chord analyses and song claims: search and cite, don't guess. Label source authority: the artist explaining it > a magazine lesson > a lesson site > forums, chord sites and GearStrings (low).
 9. Song-style exercises are patterns in the player's style, not transcriptions.
@@ -102,15 +102,19 @@ Prompts are verbatim (typos included), in order. "→" is what was built or answ
 **14:04** Yes please go ahead and publish and also make sure we have a doc that summarizes everything we worked on and why (based on my prompts) so that you can pick up in another thread or so another llm reviewer will understand in detail what we're doing here
 → This site (one tool: shared nav and settings), the repo, and this handoff.
 
+**15:48** You can't turn on GitHub pages for me?  Why don't you look at the Berklee metal syllabus, add harmonic major to the tool, and let me know any other general gaps that I might find useful whether for this tool or just generally for life.  I have fretboard biology but only did level 1 units 1&2 so far which reminded me why I never really fully got into the former college style study of guitar and keep kind of staying where I'm at, being ear and finger and pattern focused and learn by looking at songs and through experimentation (it's boring)… but I do have a much more thorough understanding of music than you'd expect based on that description from years of learning and learned the most from my old teachers who gave me guitar specific and tab and box and chord diagram focused tools for me to work with rather than having. Looking at fretboard biology once inside the course is what got me thinking that I should just build a tool like this that lets me get to what I want to use and apply faster. But there may be things I'm not thinking about here.  Like maybe we could build some kind of chord progression auditioning tool, that builds off the rest of the tool.   But you also surf these curricula especially the metal one or also just online content focused on more advanced players and let me know if there's other exercises shapes boxes techniques etc we should consider adding
+→ Harmonic major and its seven modes added as a fourth family in the engine and on every page (Volume I atlas, nudge list and chord-to-scale table; Triad Map home keys and borrowing; the sweep page's scale card; tapping). The Berklee Online Metal Guitar syllabus was compared with the tool; the gaps and proposals, including the progression auditioner he suggested, are in section 8. GitHub Pages can't be switched on from a Claude session (that API path is blocked), so he turns it on in the repo's Settings → Pages.
+
 ## 4. The volumes
 
 ### Volume I · Modal harmony (`modes.html`)
-Chapters: Read me (two layers, four words) · II The brightness ladder · III Mode atlas: 27 scales on your instruments · III+ Outside the three families (symmetric and exotic) · IV Chord lab (grips with the interval under every string) · V The hexatonic engine (two triads, one missing note) · VI Prog-metal solo toolkit · VII Katatonia "Passer" (a harmonic-minor read) · VIII Guthrie Govan's harmonic habits · IX Genre map (the same tools in six accents) · X Audit of Muse's two drafts · XI Prompts, roadmap and an LLM handoff (copy button).
+Chapters: Read me (two layers, four words) · II The brightness ladder · III Mode atlas: 34 scales on your instruments · III+ Outside the four families (symmetric and exotic) · IV Chord lab (grips with the interval under every string) · V The hexatonic engine (two triads, one missing note) · VI Prog-metal solo toolkit · VII Katatonia "Passer" (a harmonic-minor read) · VIII Guthrie Govan's harmonic habits · IX Genre map (the same tools in six accents) · X Audit of Muse's two drafts · XI Prompts, roadmap and an LLM handoff (copy button).
 
 Framework, in short:
 - **Brightness ladder** on a fixed root: Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian. Each step flattens one note (♯4, 7, 3, 6, 2, 5).
 - **Words:** *tell* = the note that separates a mode from its ladder neighbour; *rub* = a scale tone a half step above a tonic-chord tone (Ionian/Mixolydian 4; Aeolian ♭6; Phrygian ♭2, ♭6; Locrian ♭2; none in Lydian, Dorian, melodic minor, Lydian dominant); *exit* = a note outside the mode (not an avoid note). Roman numerals are measured against the major scale on the same root.
-- The 14 harmonic- and melodic-minor modes are each a ladder mode with one note moved a fret.
+- The 21 modes of harmonic minor, melodic minor and harmonic major are each one note moved a fret from a scale you know: 19 from a ladder mode, Ultralocrian from Altered, Lydian augmented ♯2 from Lydian ♯2.
+- **Harmonic major** (added 15:48): Ionian with a ♭6. Modes: Dorian ♭5, Phrygian ♭4, Lydian ♭3, Mixolydian ♭2, Lydian augmented ♯2, Locrian ♭♭7. Chords: I, ii°, iii, iv, V, ♭VI+, vii°7. Uses: the minor iv in a major key; V7♭9 to a major I (Mixolydian ♭2); a 7♯9 with both 3rds (Phrygian ♭4); vii°7 to a major I (Locrian ♭♭7).
 - **Hexatonics:** two ladder neighbours minus the note they disagree on. **Triad pairs:** two triads a whole step apart give six notes (two majors = IV + V of some key, missing that key's 3rd): one device behind Celtic hexatonics, the F + G over Dm7 lesson, Per Nilsson's six-note altered sound (E♭ + F over A7) and the "Abasi" E + F♯m set.
 - **Boxes:** traditional five positions (CAGED windows), 3-notes-per-string (one per scale degree), 4-notes-per-string as two-string octave cells. A 7-string box = the 6-string box plus the low string.
 - Up/down lines for classical melodic minor; the chord beats the direction (V keeps the raised 7, iv keeps the ♭6).
@@ -120,7 +124,7 @@ Corrections to Muse's drafts (chapter X has details): "avoid notes" were really 
 ### Volume II · Triad Map (`triads.html`)
 - One long three-string strip per adjacent string set (3-2-1, 4-3-2, 5-4-3, 6-5-4, and 7-6-5 on 7-string), every grip boxed and labelled root position / 1st / 2nd inversion. Frets 0–15 by default (always holds all three inversions) or 0–24.
 - Second view: every triad of the key up one string set.
-- Chord picker: key + any of the 27 scales; in-key triads; **Borrow** (every triad with exactly one note outside the key, grouped by the scale it comes from and what that scale changes, the answer to the 11:07 "unusual triads I could borrow" ask); **Any triad** (maj, min, dim, aug, sus2, sus4).
+- Chord picker: key + any of the 34 scales; in-key triads; **Borrow** (every triad with exactly one note outside the key, grouped by the scale it comes from and what that scale changes, the answer to the 11:07 "unusual triads I could borrow" ask); **Any triad** (maj, min, dim, aug, sus2, sus4).
 - Laptop: strips run horizontally like tab. Phone: strips stand upright like chord charts.
 - Teaching sources the layout follows: Berklee Online (Rick Peckham, Guitar Chords 101), Premier Guitar "How to Map Triads", Guitar World (Andy Aledort) major triads all over the neck, Premier Guitar "Future Rock: Shredding Triads".
 - v1 (removed): 60-cell finder table, filters, voice-leading readouts, recipes, grip catalogue.
@@ -166,7 +170,7 @@ tests/            engine, triad and site tests
 
 Engine facts worth knowing:
 - Notes are MIDI numbers; pitch classes 0–11 (C = 0). Strings are indexed from the lowest (0) up. Tunings: `d6` D standard, `e6` E standard, `dd6` Drop D, `dc6` Drop C, `db6` Drop B, `b7` B standard (7), `a7` Drop A (7).
-- `GR.MODES` (27): families `maj` (major-scale modes), `hm` (harmonic minor), `mm` (melodic minor), `ex` (exotic and symmetric: `whole-tone`, `dim-wh`, `dim-hw`, `hungarian-minor`, `byzantine`, `melodic-classical`). Exotic entries carry `tq`/`ct` (tonic chord), `parent`, optional explicit `chords`, and for classical melodic minor `down` and `alt`.
+- `GR.MODES` (34): families `maj` (major-scale modes), `hm` (harmonic minor), `mm` (melodic minor), `hx` (harmonic major: `harmonic-major`, `dorian-b5`, `phrygian-b4`, `lydian-b3`, `mixolydian-b2`, `lydian-aug-s2`, `locrian-bb7`), `ex` (exotic and symmetric: `whole-tone`, `dim-wh`, `dim-hw`, `hungarian-minor`, `byzantine`, `melodic-classical`). Exotic entries carry `tq`/`ct` (tonic chord), `parent`, optional explicit `chords`, and for classical melodic minor `down` and `alt`.
 - Main calls: `chordsOf(mode, root, which)` (n-note scales; `'down'` for the descending form), `chordsIn`, `tokens(mode)`, `npsBox`, `posBox`, `posWindows`, `cellBox`, `tetra`, `triadVoicing(pcs, tuning, target)`, `fretboardSVG`, `chordSVG`.
 - Each page keeps its own state in `localStorage` (`mhg-v1`, `grimoire-triad-sheet-v2`, `grimoire-sweeps-v1`, `grimoire-tapping-v1`) plus the shared key.
 
@@ -178,13 +182,14 @@ python3 build.py --inline        # dist/modes.html etc., one self-contained file
 node tests/test_engine.js        # spelling, boxes, chords, exotic scales
 node tests/test_triad.js         # triad shapes, string sets, borrowing
 python3 tests/test_site.py       # every page loads, nav, phone width, settings carry across pages
-python3 tests/test_tapping_all.py   # every key x 27 scales x 7 tunings on the tapping page (a few minutes)
+python3 tests/test_all_scales.py    # all 34 scales on every page, laptop and phone widths
+python3 tests/test_tapping_all.py   # every key x 34 scales x 7 tunings on the tapping page (a few minutes)
 ```
 The browser tests need Playwright for Python and Chrome or Chromium (`CHROME=/path/to/chrome`).
 
 - **Site:** push to `main`; GitHub Pages serves the repo root (`.nojekyll` is set).
 - **claude.ai artifacts:** run `build.py --inline` and publish `dist/<page>.html` as `index.html` to the artifact slug in section 1. Those pages link to each other by artifact URL; the site build turns the same links into relative ones.
-- Checks run during the build thread, beyond the repo tests: Triad Map 5,700 renders per screen size plus 1,248 clicks through the exotic home keys; Sweep Arpeggios all 8,640 tuning × group × root × chord combinations give 2–4 shapes that obey the rules, plus 741 + 588 clicks; Volume I every scale, view and position at laptop and phone widths; Tapping all 2,268 key × scale × tuning combinations.
+- Checks run during the build thread, beyond the repo tests: Triad Map 5,700 renders per screen size plus 1,248 clicks through the exotic home keys; Sweep Arpeggios all 8,640 tuning × group × root × chord combinations give 2–4 shapes that obey the rules, plus 741 + 588 clicks; Volume I every scale, view and position at laptop and phone widths; Tapping all 2,856 key × scale × tuning combinations (after harmonic major).
 
 ## 7. Decisions, and why
 
@@ -200,6 +205,14 @@ The browser tests need Playwright for Python and Chrome or Chromium (`CHROME=/pa
 - **Formatting feedback.** At 11:07 he said he would have formatting feedback and requests for simpler displays; none has come in yet. Ask before large redesigns.
 - **Volume I open threads:** "Passer" (confirm the tuning and the intro solo's notes against the audio, whether the D of A harmonic minor is played, the B5 section); early In Flames (his hunch: 6/8 and Dorian; needs specific songs and transcriptions); Per Nilsson's posts (verify).
 - **Possible additions if he asks:** diagonal dim7 and maj7 sweeps; arpeggios with added 9ths; economy-picked scale sequences; selective picking (Tosin Abasi); tapped slides; eight-finger patterns; 7th-chord versions of the two-hand tapping cards; song examples for the exotic scales (research and cite).
+- **Proposed next (from the 15:48 review; not built yet; ask which first):**
+  1. *Progression auditioner* (his idea): pick chords from the key, the borrow list and the Triad Map moves; loop them with strum, arpeggio or palm-muted patterns at a tempo; show 6/7-string grips with the nearest voice leading and the scale (and its tell) over each chord.
+  2. *Pentatonic and two-notes-per-string systems*: the five pentatonic boxes, modal pentatonics, two-note-per-string patterns (Berklee Metal Guitar lessons 1, 2, 7, 9).
+  3. *Rhythm*: odd groupings over 4/4 (e.g. 3-3-2, 5-5-6, 7-7-2), polymeters and metric modulation, with a click (lesson 5; Premier Guitar polymeters lesson).
+  4. *Arpeggio additions*: 7th arpeggios in inversions as position shapes, picked string-skipping 7ths, open (spread) triads and octave displacement (lessons 6, 10, 11).
+  5. *Scale sequences*: groups of 3, 4 and 6 and interval sequences in any box, with tab and playback.
+  6. *Reverse lookup*: tap the notes of a riff or solo, see which of the 34 scales and which chords fit.
+  7. *Picking mechanics*: notes linking exercises to Cracking the Code's escape-motion ideas.
 - **If the repo is renamed:** update `REPO` in `build.py` and the links in `src/modes.html`.
 
 ## 9. Picking this up

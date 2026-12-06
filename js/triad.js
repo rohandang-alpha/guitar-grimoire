@@ -114,7 +114,7 @@
         src.push({ id: m.id, name: m.name, fam: m.fam, dist: dist, tok: di >= 0 ? tk[di] : null });
       }
     });
-    var FO = { maj: 0, hm: 1, mm: 2, ex: 3 };
+    var FO = { maj: 0, hm: 1, mm: 2, hx: 3, ex: 4 };
     src.sort(function (a, b) { return a.dist - b.dist || FO[a.fam] - FO[b.fam]; });
     var bright = 0;
     out.forEach(function (p) { var tk = DT[mod(p - H.root.pc, 12)], n = G.dn(tk), hd = H.mode.deg.filter(function (x) { return G.dn(x) === n; })[0]; if (hd) { var df = G.SEMI[tk] - G.SEMI[hd]; if (df > 0) bright++; else if (df < 0) bright--; } });

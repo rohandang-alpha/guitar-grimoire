@@ -199,10 +199,11 @@
     });
     $('#ladderTable').innerHTML = h + '</tbody></table>';
     const nb = [['harmonic-minor', 'aeolian'], ['phrygian-dominant', 'phrygian'], ['dorian-s4', 'dorian'], ['lydian-s2', 'lydian'], ['locrian-n6', 'locrian'], ['ionian-s5', 'ionian'], ['ultralocrian', 'altered'],
-      ['melodic-minor', 'dorian'], ['lydian-dominant', 'mixolydian'], ['mixolydian-b6', 'aeolian'], ['altered', 'locrian'], ['dorian-b2', 'dorian'], ['lydian-aug', 'lydian'], ['locrian-n2', 'locrian']];
+      ['melodic-minor', 'dorian'], ['lydian-dominant', 'mixolydian'], ['mixolydian-b6', 'aeolian'], ['altered', 'locrian'], ['dorian-b2', 'dorian'], ['lydian-aug', 'lydian'], ['locrian-n2', 'locrian'],
+      ['harmonic-major', 'ionian'], ['dorian-b5', 'dorian'], ['phrygian-b4', 'phrygian'], ['lydian-b3', 'lydian'], ['mixolydian-b2', 'mixolydian'], ['lydian-aug-s2', 'lydian-s2'], ['locrian-bb7', 'locrian']];
     $('#nudges').innerHTML = nb.map(([id, base]) => {
       const m = G.MODE[id], b = G.MODE[base], i = G.diff(m, b)[0], up = G.SEMI[m.deg[i]] > G.SEMI[b.deg[i]];
-      return `<li><button type="button" class="nlink" data-mode="${id}">${m.name}</button><span class="eq">= ${b.name} with <b>${G.pretty(b.deg[i])} → ${G.pretty(m.deg[i])}</b> (one fret ${up ? 'up' : 'down'})</span><span class="fam">${G.FAM[m.fam].replace(' modes', '')}${base === 'altered' ? ' · from the Altered scale' : ''}</span></li>`;
+      return `<li><button type="button" class="nlink" data-mode="${id}">${m.name}</button><span class="eq">= ${b.name} with <b>${G.pretty(b.deg[i])} → ${G.pretty(m.deg[i])}</b> (one fret ${up ? 'up' : 'down'})</span><span class="fam">${G.FAM[m.fam].replace(' modes', '')}${G.LADDER.indexOf(base) < 0 ? ' · from ' + b.name : ''}</span></li>`;
     }).join('');
     let hx = '<table class="hexa stack"><thead><tr><th>Neighbours</th><th>They disagree on</th><th>Six-note scale</th><th>In ' + esc(root.n) + '</th></tr></thead><tbody>';
     for (let k = 1; k < 7; k++) {
@@ -322,7 +323,7 @@
     $('#mMove').innerHTML = sh;
     $('#mMovePlay').dataset.prog = [tonic].concat(sigs).concat([tonic]).map(c => c.tri.replace('°', 'dim').replace('+', 'aug') + '/' + root.n.replace('♯', '#').replace('♭', 'b')).join(' ');
     const TAGS = { v: 'verified', t: 'thread research', l: 'low-authority source', x: 'correction', n: 'new read' };
-    $('#mEx').innerHTML = m.ex.length ? m.ex.map(e => `<li><span class="tag ${e[1]}">${TAGS[e[1]]}</span> ${esc(e[0])}</li>`).join('') : m.fam === 'ex' ? '<li>Added after the thread, on request; no song examples researched for it yet.</li>' : '<li>No song examples came up for this mode in the thread.</li>';
+    $('#mEx').innerHTML = m.ex.length ? m.ex.map(e => `<li><span class="tag ${e[1]}">${TAGS[e[1]]}</span> ${esc(e[0])}</li>`).join('') : m.fam === 'ex' || m.fam === 'hx' ? '<li>Added after the thread, on request; no song examples researched for it yet.</li>' : '<li>No song examples came up for this mode in the thread.</li>';
   }
   function renderQuick() {
     const root = ROOT();
@@ -336,7 +337,7 @@
   }
 
 
-  /* ---------------- chapter III+: outside the three families ---------------- */
+  /* ---------------- chapter III+: outside the four families ---------------- */
   const UD = [
     { id: 'scale', title: 'The scale itself', why: 'Up with the 6 and 7 raised, down through natural minor.', off: [0, 2, 3, 5, 7, 9, 11, 12, 10, 8, 7, 5, 3, 2, 0], ch: r => [r.n + 'm'] },
     { id: 'v-up', title: 'Over V, climbing into the root', why: 'The raised 6 and 7 lead up a half step into the root.', off: [7, 9, 11, 12], ch: r => [G.spell(r, '5') + '7', r.n + 'm'] },

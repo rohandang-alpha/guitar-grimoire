@@ -185,6 +185,49 @@ var GR = (function () {
       use:'One bar over V7, then land on a chord tone of i.',
       ex:[['Per Nilsson reel (as reported in the thread): A7 voiced from B♭ melodic minor, with E♭ and F triads as its IV and V. Chapter V shows why that pair leaves out exactly one note.','t']] },
     /* ---------- outside the three families: symmetric and exotic scales ---------- */
+    /* harmonic major and its modes: the fourth family (added Dec 6, 15:48 request; Berklee Online's Metal Guitar course teaches it as a scale system) */
+    { id:'harmonic-major', name:'Harmonic major', aka:'Ionian ♭6', fam:'hx', posBase:'ionian', deg:['1','2','3','4','5','b6','7'], tell:['b6'], rub:['4','b6'], sig:['4'], pdeg:'1',
+      nudge:'Ionian with the 6 lowered a fret',
+      sound:'Major with a dark shadow: a minor iv and a full diminished 7th inside a major key.',
+      theory:'Mode 1 of harmonic major. The ♭6 turns IV into iv minor, vi into ♭VI augmented and ii into ii°, and vii7 becomes a full diminished 7th (vii°7) that pulls to a major I. Between ♭6 and 7 sits an augmented 2nd, the same three-semitone gap as harmonic minor. Rubs: the 4 over the 3rd, the ♭6 over the 5th.',
+      guitar:'Your major box with every 6 dropped a fret, so it sits right above the 5th. Same three-fret ♭6-to-7 gap as harmonic minor, now in a major key.',
+      use:'A major-key section that borrows the minor iv (IV–iv–I) or resolves vii°7 to I: the major-key twin of harmonic minor.', ex:[] },
+    { id:'dorian-b5', name:'Dorian ♭5', aka:'harmonic major from 2', fam:'hx', posBase:'dorian', deg:['1','2','b3','4','b5','6','b7'], tell:['b5'], rub:[], sig:['4'], pdeg:'b7',
+      nudge:'Dorian with the 5 lowered a fret',
+      sound:'Half-diminished, but with Dorian\'s bright 2 and 6.',
+      theory:'Mode 2 of harmonic major. The tonic is m7♭5, like Locrian, but the 2 and 6 are natural, so nothing rubs and IV stays major. Locrian ♮2 has the same tonic chord with a ♭6; this mode has the ♮6.',
+      guitar:'Dorian with the 5th lowered a fret. Over a m7♭5 chord it is the brightest choice: the 2 and the major 6 are both safe.',
+      use:'A m7♭5 (iiø7) chord when you want it brighter than Locrian or Locrian ♮2.', ex:[] },
+    { id:'phrygian-b4', name:'Phrygian ♭4', aka:'Superphrygian, harmonic major from 3', fam:'hx', posBase:'phrygian', deg:['1','b2','b3','b4','5','b6','b7'], tell:['b4'], rub:['b2','b4','b6'], sig:['b2'], pdeg:'b6',
+      nudge:'Phrygian with the 4 lowered a fret',
+      sound:'Phrygian with both 3rds: dark minor, or a dominant with ♭9, ♯9 and ♭13.',
+      theory:'Mode 3 of harmonic major. Stacked in thirds its tonic is minor (m7), but the ♭4 is enharmonically a major 3rd, so it also works as a dominant: 1, ♭4 (= 3), 5, ♭7 with ♭2 (♭9), ♭3 (♯9) and ♭6 (♭13). That is Phrygian dominant with the 4 swapped for a ♯9.',
+      guitar:'Phrygian with the 4th pulled down a fret onto the major 3rd, so both 3rds sit on neighbouring frets. Or: Phrygian dominant with the 4 dropped to the minor 3rd.',
+      use:'A 7♯9 or 7♭9 dominant in minor, or a low-string riff that wants both the minor and the major 3rd.', ex:[] },
+    { id:'lydian-b3', name:'Lydian ♭3', aka:'Lydian diminished, melodic minor ♯4, harmonic major from 4', fam:'hx', posBase:'lydian', deg:['1','2','b3','#4','5','6','7'], tell:['b3'], rub:[], sig:['2'], pdeg:'5',
+      nudge:'Lydian with the 3 lowered a fret',
+      sound:'Minor with a Lydian lift: m(maj7) with a ♯11 on top.',
+      theory:'Mode 4 of harmonic major. The tonic is minor with a major 7th, m(maj7); the ♯4 makes II major, as in Dorian ♯4. It is melodic minor with the 4 raised, and nothing rubs.',
+      guitar:'Your Lydian box with the 3rd dropped a fret; or melodic minor with the 4 pushed up a fret.',
+      use:'A m(maj7) chord or a minor-tonic vamp with a II major chord: a brighter, stranger minor.', ex:[] },
+    { id:'mixolydian-b2', name:'Mixolydian ♭2', aka:'harmonic major from 5', fam:'hx', posBase:'mixolydian', deg:['1','b2','3','4','5','6','b7'], tell:['b2'], rub:['b2','4'], sig:['b7'], pdeg:'4',
+      nudge:'Mixolydian with the 2 lowered a fret',
+      sound:'A dominant 7♭9 with a bright 13: Phrygian dominant without the ♭6.',
+      theory:'Mode 5 of harmonic major: the V7♭9 of a major key. Compared with Phrygian dominant (the V of harmonic minor) the 6 is natural, so the 13 is bright instead of ♭13. Mixolydian\'s ♭VII major becomes ♭vii minor.',
+      guitar:'Mixolydian with the 2nd dropped a fret, right next to the root. Or: Phrygian dominant with the ♭6 raised a fret.',
+      use:'V7♭9 resolving to a major I; a brighter alternative to Phrygian dominant over a 7♭9.', ex:[] },
+    { id:'lydian-aug-s2', name:'Lydian augmented ♯2', aka:'harmonic major from ♭6', fam:'hx', posBase:'lydian', deg:['1','#2','3','#4','#5','6','7'], tell:['#2','#5'], rub:['6'], sig:['7'], pdeg:'3',
+      nudge:'Lydian ♯2 with the 5 raised a fret',
+      sound:'Augmented and floating, with an extra ♯2 sting.',
+      theory:'Mode 6 of harmonic major. The tonic is augmented, maj7♯5. It is the one harmonic-major mode two notes off the ladder (Lydian with the 2 and the 5 raised); it is one change from Lydian augmented (the ♯2) or from Lydian ♯2 (the ♯5). Rub: the 6, a half step above the ♯5.',
+      guitar:'Lydian ♯2 with the 5th raised a fret. The ♯2 and the 3 sit on neighbouring frets.',
+      use:'A colour over maj7♯5 or an augmented chord; rare, mostly a passing sound.', ex:[] },
+    { id:'locrian-bb7', name:'Locrian ♭♭7', aka:'Locrian diminished 7, harmonic major from 7', fam:'hx', posBase:'locrian', deg:['1','b2','b3','4','b5','b6','bb7'], tell:['bb7'], rub:['b2'], sig:['b2'], pdeg:'b2',
+      nudge:'Locrian with the ♭7 lowered a fret',
+      sound:'A full diminished 7th with a natural 4: dark, unstable, wants to resolve.',
+      theory:'Mode 7 of harmonic major: the vii°7 of a major key. The tonic chord is °7 (1 ♭3 ♭5 ♭♭7), and the other three notes (♭2, 4, ♭6) spell the major triad it resolves to. Ultralocrian (harmonic minor from 7) has the same tonic chord with a ♭4 instead.',
+      guitar:'Locrian with the ♭7 dropped a fret. The four chord tones are three frets apart, so the shape repeats every three frets.',
+      use:'Over vii°7 resolving to a major I instead of a minor i.', ex:[] },
     { id:'whole-tone', name:'Whole tone', aka:'six-note symmetric scale', fam:'ex', posBase:'ionian', deg:['1','2','3','#4','#5','b7'], tell:['#5'], rub:[], sig:['2'], tq:'aug', ct:['1','3','#5','b7'],
       parent:'symmetric: whole steps only, so the scale repeats every 2 frets and only two different whole-tone scales exist',
       nudge:'Lydian dominant with the 5 and 6 replaced by a ♯5',
@@ -231,8 +274,8 @@ var GR = (function () {
       use:'Bach-style and neoclassical lines; any minor run that climbs into the root over V–i.', ex:[] }
   ];
   var MODE = {}; MODES.forEach(function (m) { MODE[m.id] = m; });
-  var FAM = { maj: 'Major-scale modes', hm: 'Harmonic-minor modes', mm: 'Melodic-minor modes', ex: 'Exotic and symmetric' };
-  var PARENT = { maj: 'major', hm: 'harmonic minor', mm: 'melodic minor', ex: '' };
+  var FAM = { maj: 'Major-scale modes', hm: 'Harmonic-minor modes', mm: 'Melodic-minor modes', hx: 'Harmonic-major modes', ex: 'Exotic and symmetric' };
+  var PARENT = { maj: 'major', hm: 'harmonic minor', mm: 'melodic minor', hx: 'harmonic major', ex: '' };
   var LADDER = ['lydian', 'ionian', 'mixolydian', 'dorian', 'aeolian', 'phrygian', 'locrian'];
   var DIA = { ionian: 0, dorian: 10, phrygian: 8, lydian: 7, mixolydian: 5, aeolian: 3, locrian: 1 };
 

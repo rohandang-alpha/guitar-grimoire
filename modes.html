@@ -165,7 +165,7 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
 <section class="band" id="summary"><div class="wrap">
  <h2>What changed from Muse's version</h2>
  <div class="sum">
-  <div><b>One map, not 21 boxes</b><p>Every mode sits on a brightness ladder or one fret off it, so the whole system reduces to your Aeolian box plus a short list of one-fret moves.</p></div>
+  <div><b>One map, not 28 boxes</b><p>Every mode sits on a brightness ladder or one fret off it, so the whole system reduces to your Aeolian box plus a short list of one-fret moves.</p></div>
   <div><b>Drawn, not typed</b><p>Traditional five-position boxes, 3NPS, 4NPS cells and the full neck, each on your 6-string and 7-string, in any key, with chord grips that show the interval under every string.</p></div>
   <div><b>Sixteen corrections</b><p>The avoid-note definition was backwards, the "Benighted" Dorian is a minor 9, two hexatonic formulas were wrong, and the augmented-triad, "Abasi sequence" and Passer-mode claims fail the arithmetic. Chapter X lists all of it.</p></div>
   <div><b>New tools</b><p>A triad-pair engine (one device behind four of the thread's topics), tetrachord cells for 4NPS, a chord lab, and a harmonic-minor read of "Passer" built from your base vocabulary.</p></div>
@@ -252,8 +252,8 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
  </div>
  <div class="scroll" id="ladderTable"></div>
  <p class="cap">Gold cells: the one note that moved from the row above. Teal: each mode's tell. Note names follow the key you set at the top.</p>
- <h3>The branches: harmonic and melodic minor are one more fret</h3>
- <p>All fourteen harmonic- and melodic-minor modes are a ladder mode with one note nudged a fret (Ultralocrian is one nudge from the Altered scale). You don't need 21 shapes; you need the ladder and this list. Tap a name to open it in the atlas.</p>
+ <h3>The branches: harmonic minor, melodic minor and harmonic major are one more fret</h3>
+ <p>All 21 modes of harmonic minor, melodic minor and harmonic major are one note nudged a fret from a scale you already know: 19 from a ladder mode, Ultralocrian from the Altered scale, Lydian augmented ♯2 from Lydian ♯2. You don't need 28 shapes; you need the ladder and this list. Tap a name to open it in the atlas.</p>
  <ul class="nudges" id="nudges"></ul>
  <h3>Hexatonics fall out for free</h3>
  <div class="duo">
@@ -306,8 +306,8 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
 .quick{min-width:880px}.quick td{font-size:14.5px}
 </style>
 <section class="band alt" id="atlas"><div class="wrap">
- <h2>III · Mode atlas: 27 scales on your instruments</h2>
- <p class="lede">Pick a mode or scale. Boxes redraw in your key and tunings. Positions are the five traditional boxes; 3NPS starts once from every scale note; 4NPS shows the two-string octave cell and its chain; the full neck lights one position against every note. The fourth family holds the symmetric and exotic scales (chapter III+).</p>
+ <h2>III · Mode atlas: 34 scales on your instruments</h2>
+ <p class="lede">Pick a mode or scale. Boxes redraw in your key and tunings. Positions are the five traditional boxes; 3NPS starts once from every scale note; 4NPS shows the two-string octave cell and its chain; the full neck lights one position against every note. Harmonic major and its modes are the fourth family; the fifth holds the symmetric and exotic scales (chapter III+).</p>
  <div class="tabs" id="famTabs" role="group" aria-label="Scale family"></div>
  <div class="tabs" id="modeChips" role="group" aria-label="Mode"></div>
  <div class="plate">
@@ -335,7 +335,7 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
  <p class="cap">Hold the root on the lowest string and play the triads on the top three: the two-guitar way to imply the mode over a riff. Tap a grip to hear it.</p>
  <div id="mMove"></div>
  <div class="btns"><button type="button" class="btn pri" id="mMovePlay" data-prog="" data-bpm="84" data-beats="4" data-reps="1">▶ Tonic, signature, tonic</button><button type="button" class="btn" data-act="stop">■ Stop</button></div>
- <h3>Quick reference: all 27</h3>
+ <h3>Quick reference: all 34</h3>
  <div class="scroll" id="quickTable"></div>
 </div></section>
 
@@ -360,7 +360,7 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
 .udgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
 </style>
 <section class="band" id="exotic"><div class="wrap">
- <h2>III+ · Outside the three families: symmetric and exotic scales</h2>
+ <h2>III+ · Outside the four families: symmetric and exotic scales</h2>
  <p class="lede">Six more scales, now in the atlas above under "Exotic and symmetric", with every box on your 6- and 7-string. Two from your list were already there: half-diminished is Locrian ♮2 (melodic-minor family, with plain Locrian beside it) and Super Locrian is Altered.</p>
  <h3>Which scale over which chord</h3>
  <div class="scroll"><table class="quick c2s stack"><thead><tr><th>Chord</th><th>Scale</th><th>Why it fits</th><th>On the neck</th></tr></thead><tbody>
@@ -371,6 +371,11 @@ thead th{font-size:13px;color:var(--mute);font-weight:600}
   <tr><td>m7♭5 (half-diminished)</td><td><button type="button" class="nlink" data-mode="locrian-n2">Locrian ♮2</button> or <button type="button" class="nlink" data-mode="locrian">Locrian</button></td><td>Locrian ♮2 has a 9 where Locrian has a ♭9 that rubs the root.</td><td>Aeolian with the 5 dropped a fret.</td></tr>
   <tr><td>m(maj7), minor with a leading tone</td><td><button type="button" class="nlink" data-mode="melodic-minor">Melodic minor</button>; <button type="button" class="nlink" data-mode="hungarian-minor">Hungarian minor</button> for more darkness</td><td>Both keep the 7 under the root; Hungarian adds a ♯4 under the 5.</td><td>Harmonic-minor box with the 6 raised (melodic) or the 4 raised (Hungarian).</td></tr>
   <tr><td>Major with a ♭2 colour, the I–♭II vamp</td><td><button type="button" class="nlink" data-mode="byzantine">Byzantine</button> (maj7) or <button type="button" class="nlink" data-mode="phrygian-dominant">Phrygian dominant</button> (7♭9)</td><td>Same bite; Byzantine has a leading tone, Phrygian dominant a ♭7.</td><td>Phrygian-dominant box with the ♭7 raised a fret.</td></tr>
+  <tr><td>iv minor in a major key (IV–iv–I)</td><td><button type="button" class="nlink" data-mode="harmonic-major">Harmonic major</button></td><td>The ♭6 is the iv chord's 3rd; everything else is your major scale.</td><td>Major box with every 6 dropped a fret.</td></tr>
+  <tr><td>V7♭9 resolving to a major I</td><td><button type="button" class="nlink" data-mode="mixolydian-b2">Mixolydian ♭2</button></td><td>The ♭9 without Phrygian dominant's ♭13, so it lands on major cleanly.</td><td>Mixolydian box with the 2nd dropped a fret.</td></tr>
+  <tr><td>7♯9 or 7♭9 with both 3rds</td><td><button type="button" class="nlink" data-mode="phrygian-b4">Phrygian ♭4</button></td><td>♭9, ♯9 and ♭13 over a perfect 5th: Phrygian dominant with a ♯9 where the 4 was.</td><td>Phrygian box with the 4 dropped onto the major 3rd.</td></tr>
+  <tr><td>m(maj7), minor with a II major chord</td><td><button type="button" class="nlink" data-mode="lydian-b3">Lydian ♭3</button></td><td>Melodic minor with a ♯4: nothing rubs the tonic chord.</td><td>Lydian box with the 3rd dropped a fret.</td></tr>
+  <tr><td>°7 resolving to a major I</td><td><button type="button" class="nlink" data-mode="locrian-bb7">Locrian ♭♭7</button></td><td>The dim7 chord plus the three notes of the major triad it resolves to.</td><td>Locrian box with the ♭7 dropped a fret.</td></tr>
  </tbody></table></div>
  <h3>Symmetry: the shapes that move</h3>
  <div class="symm">
@@ -739,10 +744,11 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px sol
   <li><time>13:04</time><blockquote>Edit all the modules to include that stuff</blockquote><span class="ans">III, III+, the Triad Map and the sweep page.</span></li>
   <li><time>13:28</time><blockquote>Yeah in general this should all be in one tool rather than many separate tools and my goal would be for you to once were satisfied write it to my GitHub as a page […]. For now let’s build the tapping arpeggio and drill guide, this will probably be a lot less robust, and I’m pretty comfortable wit trapping but wondering as we’ve approached more modern guitar playing if there’s more multi string tapping and tapping as an add on to arpeggios or as an add on to scale runs. Basically want a breakdown of modern applications and exercises for tapping based on high quality internet content, formal guitar pedagogy, cool songs like sea of lies etc</blockquote><span class="ans">Volume III: <a href="tapping.html">Tapping</a>. The merge into one site is on the roadmap.</span></li>
   <li><time>14:04</time><blockquote>Yes please go ahead and publish and also make sure we have a doc that summarizes everything we worked on and why (based on my prompts) so that you can pick up in another thread or so another llm reviewer will understand in detail what we’re doing here</blockquote><span class="ans">The one site on GitHub Pages; HANDOFF.md in the repo (copy in the project docs).</span></li>
+  <li><time>15:48</time><blockquote>You can’t turn on GitHub pages for me?  Why don’t you look at the Berklee metal syllabus, add harmonic major to the tool, and let me know any other general gaps that I might find useful whether for this tool or just generally for life.  I have fretboard biology but only did level 1 units 1&amp;2 so far which reminded me why I never really fully got into the former college style study of guitar and keep kind of staying where I’m at, being ear and finger and pattern focused and learn by looking at songs and through experimentation (it’s boring)… but I do have a much more thorough understanding of music than you’d expect based on that description from years of learning and learned the most from my old teachers who gave me guitar specific and tab and box and chord diagram focused tools for me to work with rather than having. Looking at fretboard biology once inside the course is what got me thinking that I should just build a tool like this that lets me get to what I want to use and apply faster. But there may be things I’m not thinking about here.  Like maybe we could build some kind of chord progression auditioning tool, that builds off the rest of the tool.   But you also surf these curricula especially the metal one or also just online content focused on more advanced players and let me know if there’s other exercises shapes boxes techniques etc we should consider adding</blockquote><span class="ans">Harmonic major and its seven modes added to every volume as a fourth family; the Berklee metal syllabus compared with the tool; a list of gaps and the progression-auditioner idea.</span></li>
  </ol>
  <h3>The grimoire roadmap</h3>
  <div class="vols">
-  <div class="now"><b>Volume I · Modal harmony</b><p>This page: the ladder, 21 modes plus 6 exotic and symmetric scales in four box types, chord grips, triad pairs, the solo toolkit, the genre map.</p></div>
+  <div class="now"><b>Volume I · Modal harmony</b><p>This page: the ladder, 28 modes (major, harmonic minor, melodic minor, harmonic major) plus 6 exotic and symmetric scales in four box types, chord grips, triad pairs, the solo toolkit, the genre map.</p></div>
   <div class="now"><b>Volume II · Triads and arpeggios</b><p>Built: the <a href="triads.html">Triad Map</a> (three-string strips up the neck) and <a href="sweeps.html">Sweep Arpeggios</a> (3- to 7-string shapes with tab and drills), on the same engine, for both instruments.</p></div>
   <div class="now"><b>Volume III · Tapping</b><p>Built: <a href="tapping.html">Tapping</a>: one-string triplets through the changes, taps inside scale runs and on top of sweeps, string-skipping and two-hand arpeggios, octave and harmonic tapping, clean two-hand textures, each generated in any key, scale and tuning, with sources.</p></div>
   <div class="now"><b>One site</b><p>All volumes in one tool, with one navigation bar and shared settings (key, scale, guitar, tuning): <a href="https://rohandang-alpha.github.io/guitar-grimoire/">rohandang-alpha.github.io/guitar-grimoire</a>. Source and the full handoff: <a href="https://github.com/rohandang-alpha/guitar-grimoire">GitHub</a>.</p></div>
@@ -765,7 +771,7 @@ CONVENTIONS
 
 FRAMEWORK
 - Brightness ladder on a fixed root: Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian. Each step flattens one note, in the order #4, 7, 3, 6, 2, 5.
-- All 14 harmonic/melodic-minor modes = a ladder mode with one note nudged a fret (Ultralocrian = Altered with b7 lowered).
+- All 21 harmonic-minor, melodic-minor and harmonic-major modes = one note nudged a fret from a known scale (19 from the ladder; Ultralocrian = Altered with b7 lowered; Lydian augmented #2 = Lydian #2 with the 5 raised). Harmonic major added at the 15:48 request (Berklee Online's Metal Guitar course teaches it as a scale system).
 - Hexatonic of two ladder neighbours = omit the one note they disagree on.
 - Triad pairs: two triads a whole step apart = 6 notes. Two majors = IV + V of some key, missing that key's 3rd. One device behind Celtic hexatonics, Premier Guitar's F + G over Dm7, Per Nilsson's six-note altered sound (Eb + F over A7) and the GearStrings "Abasi" set (E + F#m).
 - Boxes: traditional 5 positions (CAGED windows, 5-fret span, 2-3 notes per string), 3NPS (7 per mode), 4NPS as two-string octave cells (two tetrachords). A 7-string box = the 6-string box on the top six strings plus the 7th string.

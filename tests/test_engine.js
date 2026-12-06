@@ -148,3 +148,15 @@ GR.MODES.filter(m => m.fam === 'ex').forEach(m => { const c = GR.chordsOf(m, R('
 ['dim-wh', 'dim-hw'].forEach(id => { const nb = GR.npsBox(GR.MODE[id], R('G'), E6, 1, 4), byS = {}; nb.forEach(n => (byS[n.s] = byS[n.s] || []).push(n.f)); console.log(id, '4NPS from G:', Object.keys(byS).map(s => byS[s].join('-')).join(' / ')); });
 { const nb = GR.npsBox(GR.MODE['whole-tone'], R('C'), E6, 1, 3), byS = {}; nb.forEach(n => (byS[n.s] = byS[n.s] || []).push(n.f)); console.log('whole tone 3NPS from C:', Object.keys(byS).map(s => byS[s].join('-')).join(' / ')); }
 console.log(fails ? `${fails} FAILURES` : 'ALL PASS (with exotic scales)');
+
+// harmonic major and its modes (fourth family, added Dec 6)
+const hx = [['harmonic-major', 'C', 'C D E F G A♭ B'], ['dorian-b5', 'D', 'D E F G A♭ B C'], ['phrygian-b4', 'E', 'E F G A♭ B C D'],
+  ['lydian-b3', 'F', 'F G A♭ B C D E'], ['mixolydian-b2', 'G', 'G A♭ B C D E F'], ['lydian-aug-s2', 'A♭', 'A♭ B C D E F G'], ['locrian-bb7', 'B', 'B C D E F G A♭']];
+hx.forEach(([m, r, want]) => { const got = scale(m, r); ok(got === want, `spell ${r} ${m}: ${got} != ${want}`); });
+ok(GR.MODES.filter(m => m.fam === 'hx').length === 7 && GR.MODES.length === 34, 'seven harmonic-major modes, 34 scales');
+hx.forEach(([m, r]) => ok(GR.parentName(GR.MODE[m], R(r)) === 'C harmonic major', `${r} ${m} parent: ${GR.parentName(GR.MODE[m], R(r))}`));
+ok(GR.chordsOf(GR.MODE['harmonic-major'], R('C')).map(c => c.tri).join(' ') === 'C D° Em Fm G A♭+ B°', 'C harmonic major triads: ' + GR.chordsOf(GR.MODE['harmonic-major'], R('C')).map(c => c.tri).join(' '));
+ok(GR.chordsOf(GR.MODE['harmonic-major'], R('C')).map(c => c.q7).join(' ') === 'maj7 m7♭5 m7 m(maj7) 7 maj7♯5 °7', 'C harmonic major 7ths: ' + GR.chordsOf(GR.MODE['harmonic-major'], R('C')).map(c => c.q7).join(' '));
+[['dorian-b5', 'm7♭5'], ['phrygian-b4', 'm7'], ['lydian-b3', 'm(maj7)'], ['mixolydian-b2', '7'], ['lydian-aug-s2', 'maj7♯5'], ['locrian-bb7', '°7']].forEach(([m, q]) => ok(GR.chordsOf(GR.MODE[m], R('C'))[0].q7 === q, `${m} tonic 7th ${GR.chordsOf(GR.MODE[m], R('C'))[0].q7} != ${q}`));
+GR.MODES.filter(m => m.fam === 'hx').forEach(m => { const base = GR.MODE[m.posBase]; ok(!!base, m.id + ' has a box base'); [3, 9].forEach(pos => { const nb = GR.npsBox(m, R('B'), GR.TUN.b7.strings, 1, 3); ok(nb.length === 21 && nb.every(n => n.f >= 0 && n.f <= 24), m.id + ' 3NPS on B standard'); }); });
+console.log(fails ? `${fails} FAILURES` : 'ALL PASS (with harmonic major)');
