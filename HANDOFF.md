@@ -157,7 +157,7 @@ No framework and no dependencies: plain HTML, CSS and JavaScript, drawn as SVG f
 
 ```
 index.html modes.html triads.html sweeps.html tapping.html   built pages (served by GitHub Pages)
-js/engine.js      GR: tunings, the 27 scales and their metadata, spelling, chords, boxes, voicings, SVG drawing
+js/engine.js      GR: tunings, the 34 scales and their metadata, spelling, chords, boxes, voicings, SVG drawing
 js/triad.js       GR.T: triad shapes, string sets, home-key analysis, borrowing
 js/arp.js         GR.A: sweep-shape search, ranking, placement, fingering, pick-stroke cycles
 js/modes.js       Volume I page script        js/triad-map.js   Triad Map page script
@@ -196,7 +196,7 @@ The browser tests need Playwright for Python and Chrome or Chromium (`CHROME=/pa
 - **Hand-built pages, one engine.** Each volume had to work as a single self-contained claude.ai artifact, so no framework; the shared engine keeps spelling and shapes identical across volumes.
 - **Generated, not drawn.** Every diagram comes from the engine for the chosen key, scale and tuning, so 6- and 7-string versions and drop tunings come free (09:19, 11:07).
 - **Simple beats complete** (11:39). The Triad Map lost its finder table and readouts; later volumes start from what a teacher would draw on staff paper.
-- **Exotic scales as a fourth family**, with explicit chords where stacking thirds fails (the diminished scales) and two forms for classical melodic minor (13:04).
+- **Exotic scales as their own family**, with explicit chords where stacking thirds fails (the diminished scales) and two forms for classical melodic minor (13:04). Harmonic major joined later as a fourth family of seven modes (15:48), because Berklee's metal course teaches it as a scale system alongside major, harmonic minor and melodic minor.
 - **Tapping from sources, not transcriptions** (13:28): each card names the players and lessons it draws on, tagged by authority.
 - **Multi-page site, shared settings** (13:28, 14:04): the fastest safe way to one tool without rewriting four tested pages. A single-screen app is possible later if he wants it.
 
