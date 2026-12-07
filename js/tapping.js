@@ -279,6 +279,7 @@ GG.section('tapping', function (root, app) {
     }
     function stop() { srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; if (window.GRB) window.GRB.stop(); }
     const io = () => (ctx ? { ctx, out } : null);
+    if (window.GRB && window.GRB.onStop) window.GRB.onStop(stop);
     return { seq, stop, init, io };
   })();
 

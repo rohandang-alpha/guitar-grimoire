@@ -14,7 +14,7 @@ from cssscope import scope_css
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = 'rohandang-alpha/guitar-grimoire'
-LIBS = ['engine.js', 'triad.js', 'arp.js', 'arpsys.js', 'seq.js', 'backing.js', 'app.js']
+LIBS = ['engine.js', 'triad.js', 'arp.js', 'arpsys.js', 'seq.js', 'backing.js', 'loop.js', 'app.js']
 # id, tab label, template, script
 SECTIONS = [
     ('start', 'Start', 'src/start.html', 'start.js'),
@@ -25,6 +25,7 @@ SECTIONS = [
     ('sequences', 'Sequences', 'src/sequences.html', 'sequences.js'),
     ('tapping', 'Tapping', 'src/tapping.html', 'tapping.js'),
     ('auditioner', 'Auditioner', 'src/progressions.html', 'progressions.js'),
+    ('studies', 'Studies', 'src/studies.html', 'studies.js'),
     ('about', 'About', 'src/about.html', 'about.js'),
 ]
 # links written as the old claude.ai artifacts become links to their section
@@ -65,7 +66,7 @@ def build(inline):
     ids = re.findall(r'\sid="([^"]+)"', '\n'.join(html) + app)
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup:
-        print('duplicate ids:', ', '.join(dup))
+        sys.exit('duplicate ids: ' + ', '.join(dup))
     tabs = ''.join(f'<a href="#{sid}" data-tab="{sid}">{label}</a>' for sid, label, tpl, js in SECTIONS)
     scripts = []
     for js in LIBS + [x[3] for x in SECTIONS]:

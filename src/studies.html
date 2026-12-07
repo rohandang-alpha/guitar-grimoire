@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studies</title>
+<style>
+/* VOICE   a listening notebook: styles, artists and songs taken apart, kept apart from the tools
+   IDEA    one study at a time, chosen from an index that filters as you type
+   PICTURE an index on the left like a book's contents; the open study on the right in short, foldable sections
+   COLOUR  same paper as the rest; status chips say how well each claim is sourced
+   TYPE    Cinzel for titles, Inter for text
+   LAYOUT  laptop: index and study side by side; phone: a folded index above the study */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe8,#0f0b09);--paper:light-dark(#fffdf9,#17110e);--card:light-dark(#ffffff,#1e1713);
+--ink:light-dark(#1b1411,#efe7db);--mute:light-dark(#675d55,#aa9e92);--line:light-dark(#e1d8cd,#352a22);--acc:light-dark(#b3262a,#ff7d6d);
+--tell:light-dark(#0a776c,#58d6c7);--gold:light-dark(#a86a00,#f0c35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;margin:0;letter-spacing:-.01em}
+a{color:var(--acc)}
+.wrap{max-width:1400px;margin:0 auto;padding-inline:max(12px,3vw)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tell);outline-offset:2px}
+.cap{font-size:13.5px;color:var(--mute);margin:6px 0}
+.top{padding:18px 0 4px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.top h1{font-size:clamp(30px,4.6vw,46px);margin:2px 0 6px}
+.top .sub{margin:0;color:var(--mute);max-width:84ch;font-size:15.5px}
+.stlayout{display:grid;gap:16px;padding-block:12px 26px}
+@media(min-width:960px){.stlayout{grid-template-columns:300px minmax(0,1fr);align-items:start;gap:24px}.stnav{position:sticky;top:58px;max-height:calc(100vh - 70px);overflow:auto;scrollbar-width:thin}}
+.stnav{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stnav input[type=search]{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:15px}
+.kinds{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.kinds button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:32px;padding:0 11px;font-size:13px;font-weight:600;cursor:pointer}
+.kinds button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stgroup{margin:10px 0 2px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.stlist{display:grid;gap:2px}
+.stlist button{display:grid;gap:1px;text-align:left;border:0;background:none;border-radius:10px;padding:7px 10px;cursor:pointer;border-left:3px solid transparent}
+.stlist button:hover{background:var(--card)}
+.stlist button[aria-current=true]{background:var(--card);border-left-color:var(--acc)}
+.stlist b{font-size:14.5px}
+.stlist small{font-size:12px;color:var(--mute)}
+.stfold>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+.stfold>summary::-webkit-details-marker{display:none}
+.stfold>summary::before{content:"▸";transition:transform .15s}.stfold[open]>summary::before{transform:rotate(90deg)}
+@media(min-width:960px){.stfold>summary{display:none}}
+.empty{color:var(--mute);font-size:14px;padding:8px 4px}
+.stview{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,2.4vw,28px)}
+.sthead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;justify-content:space-between}
+.sthead h2{font-size:clamp(24px,3vw,32px)}
+.kind{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.tags span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--card)}
+.lead{font-size:17px;margin:10px 0 6px;max-width:80ch}
+.stnavrow{display:flex;gap:6px}
+.stnavrow button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer}
+.part{border-top:1px solid var(--line);margin-top:10px}
+.part>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:18px}
+.part>summary::-webkit-details-marker{display:none}
+.part>summary::before{content:"▸";font-family:Inter,system-ui,sans-serif;font-size:14px;transition:transform .15s}.part[open]>summary::before{transform:rotate(90deg)}
+.part p,.part li{max-width:82ch;font-size:15.5px}
+.part ul{margin:4px 0 10px;padding-left:20px;display:grid;gap:7px}
+.ex b{font-weight:700}
+.st{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;border:1px solid;border-radius:999px;padding:0 7px;vertical-align:1px;white-space:nowrap}
+.st.ok{color:var(--tell)}.st.src{color:var(--tell)}.st.un{color:var(--mute)}.st.lo{color:var(--gold)}
+.dev{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:6px 0 10px}
+.dev article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dev h3{margin:0 0 4px;font-size:15.5px}
+.dev p{margin:0 0 6px;font-size:14.5px}
+.dev p b{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.btn{min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;font-size:14.5px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.songs{min-width:620px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid;border-radius:999px;padding:0 7px;margin-left:4px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.pill{display:inline-grid;justify-items:center;min-width:40px;padding:2px 7px;border-radius:9px;border:1.5px solid var(--line);background:var(--card)}
+.pill b{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:14px}
+.pill.sh{border-color:var(--tell);color:var(--tell)}
+.pill.mv{border-color:var(--gold);color:var(--gold)}
+.foot{padding-block:10px 40px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <p class="eyebrow">In practice</p>
+ <h1>Studies</h1>
+ <p class="sub">Styles, artists and songs taken apart: what you hear, the device behind it, and how to play it. Each example carries a label for how well it is sourced. The other tabs are general tools and don't depend on anything here.</p>
+</div></header>
+<main class="wrap stlayout">
+ <nav class="stnav" aria-label="Studies">
+  <details class="stfold" id="stFold" open><summary>Browse the studies <span id="stCount"></span></summary>
+   <input type="search" id="stSearch" placeholder="Filter: artist, song, device…" aria-label="Filter the studies">
+   <div class="kinds" id="stKinds" role="group" aria-label="Kind of study"></div>
+   <div id="stList"></div>
+  </details>
+ </nav>
+ <article class="stview" id="stView" aria-live="polite"></article>
+</main>
+<footer class="wrap foot">
+ <p class="cap">Labels: <b>verified</b> = checked against a score, transcription or the recording for this tool; <b>scholarship</b> = a published analysis; <b>publisher</b> or <b>community tab</b> = a transcription; <b>unverified</b> = from earlier research, not yet checked against a source; <b>low authority</b> = chord sites and forums. Play buttons voice the chords simply over a bass note; <b>Open in the Auditioner</b> loads them as your loop.</p>
+</footer>
+</body>
+</html>

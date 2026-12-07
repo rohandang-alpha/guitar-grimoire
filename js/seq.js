@@ -22,7 +22,7 @@
     });
     return out;
   }
-  /* The boxes to run a sequence through: 'pent' = the scale's pentatonic, five boxes, two notes a string;
+  /* The boxes to run a sequence through: 'pent' = the scale's own five-note subset, five boxes, two notes a string;
      'caged' = the whole scale in the five CAGED positions (each pentatonic box plus the scale's other notes);
      'nps' = three notes a string, one box from each scale note. */
   function boxes(mode, root, tun, system) {
@@ -31,8 +31,12 @@
       var n = G.sems(mode).length;
       for (p = 1; p <= n; p++) out.push({ pos: p, notes: clean(G.npsBox(mode, root, tun, p, 3)) });
     } else if (system === 'pent') {
-      var sk = G.pentSkeleton(mode);
-      for (p = 1; p <= 5; p++) out.push({ pos: p, notes: clean(G.npsBox(sk.P, root, tun, p, 2)), pent: sk.P });
+      /* the scale's own five notes: its pentatonic with any moved note taken from the scale (A harmonic minor gives
+         A C D E G♯), so every note in the box belongs to the scale */
+      var sk = G.pentSkeleton(mode), moved = (sk.change || []).map(function (c) { return G.pretty ? G.pretty(c.to) : c.to; });
+      var five = { id: mode.id + '-five', name: sk.P.name + (moved.length ? ' with ' + moved.join(', ') : ''), fam: 'pent',
+        deg: mode.deg.filter(function (d, i) { return sk.role[i] !== 'add'; }), tell: [], rub: [], sig: [] };
+      for (p = 1; p <= 5; p++) out.push({ pos: p, notes: clean(G.npsBox(five, root, tun, p, 2)), pent: five, parent: sk.P });
     } else {
       for (p = 1; p <= 5; p++) { var b = G.pentScaleBox(mode, root, tun, p); out.push({ pos: p, notes: clean(b), caged: b.caged }); }
     }

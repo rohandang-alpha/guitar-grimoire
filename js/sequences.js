@@ -66,6 +66,8 @@ GG.section('sequences', function (root, app) {
     return rows.join('');
   }
 
+  /* in a five-note box, "3rds" counted in box steps skip one box note and make mostly 4ths, so they are named for what they do */
+  const patName = x => S.system === 'pent' && x.kind === 'int' ? `Skip ${x.k - 1}` : x.name;
   /* ---------------- controls ---------------- */
   function seg(sel, key, opts) {
     const el = $(sel);
@@ -79,26 +81,32 @@ GG.section('sequences', function (root, app) {
     app.load(S, SHARE);
     const m = MODE(), r = ROOT(), t = TUN(), p = SQ.PAT[S.pat];
     BX = SQ.boxes(m, r, t.strings, S.system);
+    /* classical melodic minor comes down through its natural-minor notes */
+    const md = m.down ? Object.assign({}, m, { id: m.id + '-down', deg: m.down.slice(), down: null, alt: null }) : null;
+    const BXD = md ? SQ.boxes(md, r, t.strings, S.system) : null;
     if (S.pos > BX.length) S.pos = 1;
     seg('#system', 'system', SYS);
     seg('#sqPos', 'pos', BX.map(b => [b.pos, S.system === 'caged' && b.caged ? `${b.pos} · ${b.caged}` : String(b.pos)]));
-    seg('#pat', 'pat', SQ.PATS.map(x => [x.id, x.name]));
+    seg('#pat', 'pat', SQ.PATS.map(x => [x.id, patName(x)]));
     seg('#dir', 'dir', DIRS[p.kind]);
     seg('#sqLab', 'lab', [['deg', 'Degrees'], ['note', 'Notes']]);
     const bp = $('#sqBpm'); bp.value = S.bpm; $('#sqBpmVal').textContent = S.bpm + ' bpm';
     bp.oninput = () => { S.bpm = +bp.value; $('#sqBpmVal').textContent = S.bpm + ' bpm'; save(); };
-    const bx = BX[S.pos - 1];
+    const bx = BX[S.pos - 1], bxd = BXD ? BXD[Math.min(S.pos, BXD.length) - 1] : null;
     if (!bx) { $('#box').innerHTML = ''; $('#tab').innerHTML = '<p class="cap">No box for this scale here.</p>'; return; }
-    SEQ = SQ.strokes(SQ.sequence(bx.notes, S.pat, S.dir));
-    const sysName = S.system === 'pent' ? `${r.n} ${bx.pent.name}, the pentatonic inside ${r.n} ${m.name}` : `${r.n} ${m.name}`;
+    const groups = !bxd || S.dir === 'up' || (p.kind === 'int' && S.dir === 'both') ? SQ.sequence(bx.notes, S.pat, S.dir)
+      : S.dir === 'down' ? SQ.sequence(bxd.notes, S.pat, 'down') : SQ.sequence(bx.notes, S.pat, 'up').concat(SQ.sequence(bxd.notes, S.pat, 'down').slice(1));
+    SEQ = SQ.strokes(groups);
+    const sysName = (S.system === 'pent' ? `${r.n} ${bx.pent.name}: five notes of ${r.n} ${m.name}` : `${r.n} ${m.name}`) + (bxd && S.dir !== 'up' ? ', natural minor on the way down' : '');
     const dirName = DIRS[p.kind].find(x => x[0] === S.dir)[1].toLowerCase();
-    $('#what').innerHTML = `<b>${esc(p.name)}</b>${esc(dirName)} · ${esc(sysName)} · position ${bx.pos}${S.system === 'caged' && bx.caged ? ` (${esc(bx.caged)} shape)` : ''}`;
-    const sp = SQ.spans(SQ.sequence(bx.notes, S.pat, S.dir)), feel = p.sub === 3 ? 'triplets' : p.sub === 6 ? 'sextuplets' : '16th notes';
+    $('#what').innerHTML = `<b>${esc(patName(p))}</b>${esc(dirName)} · ${esc(sysName)} · position ${bx.pos}${S.system === 'caged' && bx.caged ? ` (${esc(bx.caged)} shape)` : ''}`;
+    const sp = SQ.spans(groups), feel = p.sub === 3 ? 'triplets' : p.sub === 6 ? 'sextuplets' : '16th notes';
     const ivn = x => ({ 1: 'm2', 2: 'M2', 3: 'm3', 4: 'M3', 5: 'P4', 6: 'tritone', 7: 'P5', 8: 'm6', 9: 'M6', 10: 'm7', 11: 'M7', 12: 'octave' }[x] || x + ' frets');
     $('#whatSub').textContent = `${SEQ.length} groups, ${SEQ.reduce((a, g) => a + g.length, 0)} notes, played as ${feel} at ${S.bpm} bpm on ${t.inst} ${t.name}.` +
       (p.kind === 'int' ? ` The pairs here are ${sp.map(ivn).join(', ')} apart.` : '');
     $('#tellLg').textContent = m.tell.map(G.pretty).join(' ');
-    $('#box').innerHTML = boxSVG(bx.notes, t, `${sysName}, position ${bx.pos}, ${t.name}`);
+    const shown = bxd && S.dir === 'down' ? bxd : bx;
+    $('#box').innerHTML = boxSVG(shown.notes, t, `${sysName}, position ${bx.pos}, ${t.name}`);
     /* as many groups to a row as fit the width, so the tab reads down the page instead of scrolling sideways */
     const gw = (p.kind === 'int' ? 2 : p.n) * 21 + 8, avail = ($('#seqSec').clientWidth || 900) - 40;
     const per = Math.max(1, Math.min(p.kind === 'int' ? 8 : p.n === 3 ? 6 : p.n === 4 ? 4 : 3, Math.floor((avail - 30) / gw)));
@@ -121,10 +129,13 @@ GG.section('sequences', function (root, app) {
     const d = e.target.closest('[data-m]');
     if (d) { const I = B.io(); if (I) B.pluck(+d.dataset.m, I.ctx.currentTime + 0.03, 1, 0.35, I); }
   });
-  /* context from another tab: a box type or position */
+  /* context from another tab: a box type or position, a pattern ({ pattern: 'i6' }) and a direction */
   function open(p) {
     if (!p) return;
-    if (p.system && SYS.some(x => x[0] === p.system)) { S.system = p.system; S.pos = p.pos || 1; save(); render(); }
+    let ch = false;
+    if (p.system && SYS.some(x => x[0] === p.system)) { S.system = p.system; S.pos = p.pos || 1; ch = true; }
+    if (p.pattern && SQ.PAT[p.pattern]) { S.pat = p.pattern; if (p.dir && ['up', 'down', 'both'].indexOf(p.dir) >= 0) S.dir = p.dir; ch = true; }
+    if (ch) { save(); render(); }
   }
   return { render, open, stop: () => B.stop(), auto: homeChord };
 });

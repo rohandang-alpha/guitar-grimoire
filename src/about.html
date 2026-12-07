@@ -47,129 +47,42 @@ pre.handoff{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);b
 </head>
 <body>
 <header class="top"><div class="wrap">
- <p class="eyebrow">About</p>
- <h1>How this grimoire was built</h1>
- <p class="sub">Every prompt behind it, verbatim and in order, with what each one produced; what is built and what is queued; and a handoff any other LLM can pick up from.</p>
+ <p class="eyebrow">Reference</p>
+ <h1>About</h1>
+ <p class="sub">How the tabs work together, what the labels mean, what the tool keeps, and where the documentation lives.</p>
 </div></header>
 <div class="wrap">
  <section class="blk" aria-labelledby="abHowH">
   <h2 id="abHowH">How the tabs fit together</h2>
   <ul class="how">
-   <li><b>The settings bar</b> under the tabs sets the key, the scale, the guitar and its tuning for every tab, and what every ▶ plays over: nothing, a drone, or a chord. ■ Stop silences everything.</li>
-   <li><b>Theory first, then the guitar.</b> Every explanation gives the theory, then what it means under your hands in rock and metal terms.</li>
-   <li><b>Links between tabs</b> carry what you are looking at: a chord from Triads or Arpeggios goes into the Auditioner, a scale in Modes opens its pentatonic, triads, arpeggios and sequences.</li>
-   <li><b>Sources</b> are listed at the foot of each tab, labelled by how far they can be trusted.</li>
+   <li><b>One active scale.</b> The settings bar under the tabs sets the key, the scale, the guitar and its tuning for every tab. The brightness ladder and the mode atlas on the Modes tab change that same scale, and the tab bar shows it once the settings bar has scrolled away.</li>
+   <li><b>Play over.</b> Every ▶ in every tab plays over nothing, a drone, a chord, or <b>My loop</b>: your progression from the Auditioner.</li>
+   <li><b>One transport.</b> Starting any ▶ stops whatever else is playing. A loop keeps going while you look at other tabs; ■ Stop in the tab bar names it and ends it.</li>
+   <li><b>Links carry context.</b> A chord goes from Triads or the Auditioner to Arpeggios with its exact notes (or the link says which 7th chord or triad you'll get); a scale in Modes opens its pentatonic, triads, arpeggios and sequences; a study opens its chords in the Auditioner.</li>
+   <li><b>Two layers.</b> Each explanation gives the theory, then what it means under your hands on the fretboard.</li>
   </ul>
  </section>
- <section class="blk" id="prompts" aria-labelledby="pH">
-  <h2 id="pH">Your prompts</h2>
-  <p class="cap">Verbatim, in order, Dec 6, 2026 (Eastern time). The first twelve come from the Muse thread; the rest from building this tool. Each ends with what it produced.</p>
-  <ol class="prompts">
-  <li><time>06:25</time><blockquote>I don't know if this is something you can help me with but certain albums or songs have kind of a harmonic feel that sticks out from the rest of a bands catalogue. Viva la Vida is an example. Is there any analysis of the music theory of viva la Vida the album that looks at why songs like yes and cemeteries of London and violet hill and so on and so forth have such an interesting "European" feel, they don't feel like a bunch of standard major or natural minor songs and sections</blockquote><span class="ans">Covered in IX (Coldplay).</span></li>
-  <li><time>06:38</time><blockquote>Is this stuff similar to what Radiohead does on songs like airbag, subterranean homesick alien, paranoid android, etc. ok computer has a lot of songs that sound "modal"</blockquote><span class="ans">IX (Radiohead).</span></li>
-  <li><time>06:47</time><blockquote>Decemberists especially peak crane wife and hazards of love era often sound super medieval, and kind of specifically like Medieval British isles music. Not always, but often. Any sense of what they're doing? Or any be looking at English Irish welsh Scottish folk theory and harmony would inform if we cant figure it out from the band. Frank turner england keep my bones captures a similar feel to a lesser extent</blockquote><span class="ans">IX (British Isles folk), II (hexatonics).</span></li>
-  <li><time>06:53</time><blockquote>I think I'm totally making this name up but per Nilsson is always popping up on my YouTube algo being like oh hey here's this 6 tone super Locrian weird mode try it in your solo. You mentioned 5 and 6 tone versions of can you break down what those are in the Celtic tradition and then also which such scales are often used in the Scandinavian/euro metal tratotooks</blockquote><span class="ans">V (the six-note super Locrian), II (hexatonics), III (atlas).</span></li>
-  <li><time>07:01</time><blockquote>How does all of this relate to scandi bands that sound kind of folky or medieval at times like opeth on benighted or I guess even when opeth gets more proggy but not fully proggy like on watershed and ghost reveries. Or on the less proggy more folky sounding end, Katatonia on songs like old heart falls. In flames on jester race there's lots of folky sounding acousting and lead guitar parts on that album</blockquote><span class="ans">IX (Scandinavian folk-metal), IV (open strings).</span></li>
-  <li><time>07:10</time><blockquote>Certain things I already do a lot. Aelion, harmonic minor, Phrygian dominant bc they're so so common in metal. That's the base vocab. In flames early on seems to do some different stuff and maybe there coming from the 6/8 and Dorian stuff. Would have to look at specifics and see. And then obviously in metal and prog we do a lot of accidental stuff , weird rhythms chromatic sus etc. but I was wondering if there are some basic principles I can capture. As starting points. Next talk to me about grunge harmony. What are the common tricks that have the 90s their signature sound</blockquote><span class="ans">II (the ladder as starting point), IX (grunge). Early In Flames is still open.</span></li>
-  <li><time>07:24</time><blockquote>Thrice in major minor and opeth on watershed both talked shout the major minor thing</blockquote><span class="ans">IX (parallel major/minor).</span></li>
-  <li><time>07:28</time><blockquote>Last category, can you deep dive progressive Metal soloing harmonic ideas. I know a lot is borrowed from jazz and fusion but it's not truly jazz and fusion it's still over metal riffs and sometimes implies more interesting harmony over fairly standard looking backing riffs and stuff. Can you deep dive modern progressive metal solo harmony for me</blockquote><span class="ans">VI.</span></li>
-  <li><time>07:36</time><blockquote>Triad/interval group composition was mentioned time at Berklee by guy who wrote exiles gate. He did a performance that even the Berklee prog nerds myself included were like wtf is happening and it kind of lulled us to sleep with harmonic rhythmic and compositional over complexity lol</blockquote><span class="ans">IX (the Gary Thomas caution), VI tool 10.</span></li>
-  <li><time>07:45</time><blockquote>I think pitch axis theory is really going to help my soloing. I think that's what happens on Katatonia passer a relatively straightforward riff with a really exotic sounding solo over top</blockquote><span class="ans">VII.</span></li>
-  <li><time>07:49</time><blockquote>Well I don't think any of these prog guys are literally staying on one power chord for the whole solo. Anyways talk to me more about Guthrie's theory and harmony tics</blockquote><span class="ans">VI (scope), VIII.</span></li>
-  <li><time>08:07</time><blockquote>Can you write out a deep dive guide including guitarist style fretboard mode boxes including 3 and 4 note per string versions and chords that go under each mode. Have a scale and chord and mode reference section guitar grimoire style section, and the genre or subgenre or theme section to explain with song examples and band and artist examples, and include a section that had my prompts and questions bc I may have other LLMs build on it in the future</blockquote><span class="ans">III, IV, IX, XI.</span></li>
-  <li><time>08:52</time><blockquote>I had asked muse some questions about different albums and artists and genres and the underlying harmonic ideas in a way that can be applied to my playing and songwriting and soloing now and in the future. I think it's not as smart or detailed as I like nor does it make really visually appealing outtakes. Somewhere in the docs are my original prompts. Read those. Read its outputs. Do your own analysis. Compare and build on its analysis. Built a really detailed visually appealing theory and harmony guide oriented in a way that a largely ear trained guitarist like me will appreciate… theoretically explanations should be explained but then secondarily broken down into rock and metal guitarist friendly terminology. Scale and chord boxes need to be visually readible in guitar friendly format.</blockquote><span class="ans">This page; X is the comparison.</span></li>
-  <li><time>09:19</time><blockquote>I think include 6 and 7 string versions of the boxes and chord diagrams and also include the traditional scale and mode boxes mkt just 3 and 4 note per string those were the extra asks for me. Don't have to do it now but as a next step in the future I'll ask you to build me triad map and 3-4-5-6 string arpeggio patterns for guitar as well as tapping ones traditional and more cmlkdx multi string ones like satch midnight or Dave martone. Over time we'll build ourn own practical guitar grimoire for all things Rohan. Just sending this to you now for organizational planning</blockquote><span class="ans">Every box and grip in 6- and 7-string versions; traditional positions in III; the roadmap below.</span></li>
-  <li><time>11:07</time><blockquote>I'll need to look through this and will probably have formatting feedback and requests for how to display things in simple and intuitive ways but first glance looks like a good start. Let's start building the triad maps up and down the neck including 7 string including dropped d/drop b tunings for 6 and 7 strings respectively and make it easily filter able by key/mode etc. lots of cool riffs are built on moving unusual triads around so one thing is a view that filters by key is cool but I've got to have some kind of reference view where it's easy to find unusual triads I could borrow from related keys or modes and pull them in</blockquote><span class="ans">Volume II: the <a href="https://claude.ai/artifact/SV2s3axwZsrR8SiRsSHLcQ">Triad Map</a>.</span></li>
-  <li><time>11:39</time><blockquote>That's cool but I think it's somewhat over complicated. Think like a guitarist and a guitar teacher and reference online materials. When I was a student, my teacher at Berklee had drawn out some simple long guitar fret notation and drew the triads 3 strings up and down the whole length or the useful length of the fretboard 3 strings at a time. So there was an easy view and down the fretboard.</blockquote><span class="ans">Triad Map rebuilt as the long three-string strip sheet.</span></li>
-  <li><time>12:44</time><blockquote>Yep make me the 3-4-5-6-7 string arpeggio patterns and some of them can be in the middle strings you know or low strings doesn’t all have to go to the e strings.  I need a reference for the patterns I don’t always use. Focus on patterns guitarists use to actually sweep and play and drill</blockquote><span class="ans">Volume II, part 2: <a href="https://claude.ai/artifact/6q18vzFwyEKDobywjdxDBz">Sweep Arpeggios</a>.</span></li>
-  <li><time>13:02</time><blockquote>Do the modules so far include exotic options like whole tone, diminished, half diminished, super locrian, altered, Hungarian minor, Byzantine, melodic minor and how to ise the variable ascending and descending notes on it</blockquote><span class="ans">Partly then; now III+ and the atlas's "Exotic and symmetric" family.</span></li>
-  <li><time>13:04</time><blockquote>Edit all the modules to include that stuff</blockquote><span class="ans">III, III+, the Triad Map and the sweep page.</span></li>
-  <li><time>13:28</time><blockquote>Yeah in general this should all be in one tool rather than many separate tools and my goal would be for you to once were satisfied write it to my GitHub as a page […]. For now let’s build the tapping arpeggio and drill guide, this will probably be a lot less robust, and I’m pretty comfortable wit trapping but wondering as we’ve approached more modern guitar playing if there’s more multi string tapping and tapping as an add on to arpeggios or as an add on to scale runs. Basically want a breakdown of modern applications and exercises for tapping based on high quality internet content, formal guitar pedagogy, cool songs like sea of lies etc</blockquote><span class="ans">Volume III: <a href="https://claude.ai/artifact/1g7nxSiv4jqtFNRiNCGJMW">Tapping</a>. One tool: done at 17:14.</span></li>
-  <li><time>14:04</time><blockquote>Yes please go ahead and publish and also make sure we have a doc that summarizes everything we worked on and why (based on my prompts) so that you can pick up in another thread or so another llm reviewer will understand in detail what we’re doing here</blockquote><span class="ans">The one site on GitHub Pages; HANDOFF.md in the repo (copy in the project docs).</span></li>
-  <li><time>15:48</time><blockquote>You can’t turn on GitHub pages for me?  Why don’t you look at the Berklee metal syllabus, add harmonic major to the tool, and let me know any other general gaps that I might find useful whether for this tool or just generally for life.  I have fretboard biology but only did level 1 units 1&amp;2 so far which reminded me why I never really fully got into the former college style study of guitar and keep kind of staying where I’m at, being ear and finger and pattern focused and learn by looking at songs and through experimentation (it’s boring)… but I do have a much more thorough understanding of music than you’d expect based on that description from years of learning and learned the most from my old teachers who gave me guitar specific and tab and box and chord diagram focused tools for me to work with rather than having. Looking at fretboard biology once inside the course is what got me thinking that I should just build a tool like this that lets me get to what I want to use and apply faster. But there may be things I’m not thinking about here.  Like maybe we could build some kind of chord progression auditioning tool, that builds off the rest of the tool.   But you also surf these curricula especially the metal one or also just online content focused on more advanced players and let me know if there’s other exercises shapes boxes techniques etc we should consider adding</blockquote><span class="ans">Harmonic major and its seven modes added to every volume as a fourth family; the Berklee metal syllabus compared with the tool; a list of gaps and the progression-auditioner idea.</span></li>
-  <li><time>16:06</time><blockquote>Add the pentatonics. Probably also have a tab or chapter or section which explains how the other scales and modes emerge from or are built on the pentatonics and the caged octave shapes. I don’t need rhythm or ear training work right now. I might want to develop a tool down the road to hear the feel rather than academic count of different and more complex time signatures. One thing I learned at Berklee is that karnatic counting with syllables makes irregular groupings much easier. But yeah for now I would start with the pentatonics and caged octave shapes as a base reference but not to take away from the stuff I asked you about how to apply things in context of the music I like. And then two auditioners. Simple first, to hear scales modes inversions arpeggios etc over a chord instead of over a drone. And then a more full progression auditioner where I can set up a custom progression to audition maybe starting with the suggested chords within a key or mode but be able to add other ones in, and either hear the chords alone or hear the other stuff over top</blockquote><span class="ans">Volume 0, Pentatonics &amp; CAGED: octave shapes and the five CAGED frames, the five pentatonic boxes, every scale as a pentatonic box plus two notes, and the pentatonics hiding in each scale. “Play over: Nothing · Drone · Chord” on every ▶ across the site. The Progression Auditioner. The odd-meter feel tool (Karnatic syllables) is on the roadmap, not built.</span></li>
-  <li><time>17:11</time><blockquote>From your suggestion of things to add, I want you to build arpeggio systems and scale sequences if you can find enough online content to be confident about what it is. But on GitHub, did you publish all of these separately? I wanted to ultimately unify everything into one cohesive comprehensive tool. Or are you pushing multiple pages that link easily between them to achieve the same goal? Answer that question bef for doing anything else</blockquote><span class="ans">Answered first: GitHub had one site of seven linked pages; claude.ai had six separate artifacts. Then the Arpeggios tab (CAGED positions, inversions, string skipping and spread triads next to the sweeps) and the Sequences tab (groups of 3, 4 and 6; 3rds to 6ths; pentatonic, CAGED and three-per-string boxes), with sources.</span></li>
-  <li><time>17:14</time><blockquote>Doesn't need to be visually one single page just want everything to be part of the same unified tool clearly and not just, ok now open the next tool and now open the next tool. If that means A is necessary do A. But within one tool or one app, there can be multiple pages or sections you can tab between</blockquote><span class="ans">One app: Start, Pentatonics, Modes, Triads, Arpeggios, Sequences, Tapping, Auditioner and About as tabs; one settings bar every tab reads; links between tabs carry the chord or scale with them.</span></li>
-  <li><time>17:15</time><blockquote>And all the old pages definitely need to be updated to be as comprehensive and be cohesive with everything that came later without losing their intention or their ability to help me find the sounds and tools I want to work on the stuff I've been promoting about or the stuff needed for the album I've discussed throughout this project</blockquote><span class="ans">Every older volume reads the shared settings (Modes now draws all seven tunings), plays over the same backing and links to the other tabs; the Start tab maps sounds to where they are worked out; colour chords and a tremolo backing in the Auditioner. Nothing removed.</span></li>
- </ol>
+ <section class="blk" aria-labelledby="abListenH">
+  <h2 id="abListenH">The Auditioner's three ways of listening</h2>
+  <ul class="how">
+   <li><b>One mode</b>: the key's scale over every chord. A chord with a note outside it is marked ✕, because the line rubs against it there; a chord that carries the mode's tell says so.</li>
+   <li><b>Follow the chords</b>: each chord gets the scale on its root that holds every chord tone and changes the fewest notes of the key. In-key chords keep the same notes (the card says "same notes"); borrowed chords show exactly which note moves and by how many frets.</li>
+   <li><b>Pitch axis</b>: the key's root held in the bass while the mode over it changes: the major-scale mode that holds each chord, or one you set per chord.</li>
+  </ul>
  </section>
- <section class="blk" id="roadmap" aria-labelledby="rH">
-  <h2 id="rH">The roadmap</h2>
-  <div class="vols">
-  <div class="now"><b>Pentatonics &amp; CAGED</b><p>Volume 0, the base: octave shapes and the five CAGED frames in any tuning, the five pentatonic boxes, each of the 34 scales as a pentatonic box plus two notes, and the pentatonics hiding inside each scale.</p></div>
-  <div class="now"><b>Modes</b><p>Volume I: the brightness ladder, 34 scales in four box types, chord grips, triad pairs and hexatonics, the prog-metal solo toolkit, "Passer", Govan and the genre map. Now in all seven tunings.</p></div>
-  <div class="now"><b>Triads</b><p>Volume II: every triad as three-string strips up the neck; the key's triads, borrowed ones or any triad you name.</p></div>
-  <div class="now"><b>Arpeggios</b><p>Volume II, part 2: sweep shapes on 3 to 7 strings and every string group, and since 17:11 the CAGED positions, inversions up the neck, string-skipping patterns and spread triads.</p></div>
-  <div class="now"><b>Sequences</b><p>Built at 17:11: groups of 3, 4 and 6 and intervals from 3rds to 6ths through pentatonic, CAGED and three-per-string boxes, with tab and pick strokes.</p></div>
-  <div class="now"><b>Tapping</b><p>Volume III: taps in scale runs and on sweeps, string-skipping and two-hand arpeggios, octave and harmonic tapping, clean two-hand textures.</p></div>
-  <div class="now"><b>The Auditioner</b><p>Your own progression from the key's chords, colour chords, moves, borrowed or any chord, looped with a strum, pad, tremolo, arpeggio or power chords, with a line on top.</p></div>
-  <div class="now"><b>One app</b><p>Built at 17:14: these tabs, one settings bar, links that carry context. On GitHub at rohandang-alpha.github.io/guitar-grimoire once GitHub Pages is switched on; source on <a href="https://github.com/rohandang-alpha/guitar-grimoire">GitHub</a>.</p></div>
-  <div><b>Later, when you ask</b><p>Odd meters by feel, not by count: grouping drills spoken in Karnatic syllables (ta-ka, ta-ki-ta, ta-ka-di-mi) over a click, for 5s, 7s and 9s (your 16:06 idea). Also queued: built modal pentatonics (root, 3rd, tell and two more) and a reverse lookup from notes to scales.</p></div>
- </div>
+ <section class="blk" aria-labelledby="abSrcH">
+  <h2 id="abSrcH">Sources and labels</h2>
+  <p>The core tabs are generated from music theory for whatever key, scale and tuning you choose; their lesson sources are listed at the foot of each tab. Song and artist claims live in the Studies tab, each with a label: <b>verified</b> (checked against a score, transcription or recording for this tool), <b>scholarship</b> (a published analysis), <b>publisher</b> or <b>community tab</b> (a transcription), <b>unverified</b> (earlier research not yet checked) and <b>low authority</b> (chord sites and forums).</p>
  </section>
- <section class="blk" id="handoffSec" aria-labelledby="hH">
-  <h2 id="hH">Handoff for other LLMs</h2>
-  <div class="btns"><button type="button" class="btn pri" data-act="copy">Copy handoff</button></div>
-<pre class="handoff" id="handoff">GUITAR GRIMOIRE · HANDOFF (2026-12-06)
-
-THE APP
-One page with tabs: Start · Pentatonics (Vol 0) · Modes (Vol I) · Triads (Vol II) · Arpeggios (Vol II pt 2) · Sequences · Tapping (Vol III) · Auditioner · About.
-One settings bar every tab reads: key, scale (34), guitar (6 or 7 strings), tuning (D, E, Drop D, Drop C, Drop B standard 6-string; B standard, Drop A 7-string), and "Play over" (nothing, a drone or a chord) for every play button. Links between tabs carry a chord or scale with them.
-Source and the full handoff with every prompt and the code map: https://github.com/rohandang-alpha/guitar-grimoire (HANDOFF.md).
-
-VOLUME I (MODES) THEORY HANDOFF
-
-WHO
-Rohan: largely ear-trained guitarist with Berklee-era theory. Wants precise, calibrated, direct answers; no editorialising about artists.
-Instruments: 7-string in B standard / Drop A (rhythm); 6-string PRS in D standard (leads). No 8-string material.
-Base vocab, not to be taught as new: Aeolian, harmonic minor, Phrygian dominant. Teach everything else as one-fret moves from these.
-
-CONVENTIONS
-- Roman numerals measured against the major scale on the same root (E minor: C = bVI, D = bVII).
-- Tell = characteristic note (separates a mode from its ladder neighbour).
-- Rub = avoid note: a scale tone a half step above a tonic-chord tone. Ionian/Mixolydian 4; Aeolian b6; Phrygian b2, b6; Locrian b2; none in Lydian, Dorian, melodic minor, Lydian dominant.
-- Exit = a note outside the mode (the neighbour's tell). Not an avoid note.
-- Every explanation in two layers: theory first, then the fretboard version in rock/metal terms.
-
-FRAMEWORK
-- Brightness ladder on a fixed root: Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian. Each step flattens one note, in the order #4, 7, 3, 6, 2, 5.
-- All 21 harmonic-minor, melodic-minor and harmonic-major modes = one note nudged a fret from a known scale (19 from the ladder; Ultralocrian = Altered with b7 lowered; Lydian augmented #2 = Lydian #2 with the 5 raised). Harmonic major added at the 15:48 request (Berklee Online's Metal Guitar course teaches it as a scale system).
-- Hexatonic of two ladder neighbours = omit the one note they disagree on.
-- Triad pairs: two triads a whole step apart = 6 notes. Two majors = IV + V of some key, missing that key's 3rd. One device behind Celtic hexatonics, Premier Guitar's F + G over Dm7, Per Nilsson's six-note altered sound (Eb + F over A7) and the GearStrings "Abasi" set (E + F#m).
-- Boxes: traditional 5 positions (CAGED windows, 5-fret span, 2-3 notes per string), 3NPS (7 per mode), 4NPS as two-string octave cells (two tetrachords). A 7-string box = the 6-string box on the top six strings plus the 7th string.
-- Exotic and symmetric family (added Dec 6, on request): whole tone (repeats every 2 frets; over 7#5, aug), diminished whole-half (over dim7) and half-whole (over 7b9; repeats every 3 frets), Hungarian minor (harmonic minor with #4 = mode 4 of Byzantine), Byzantine (double harmonic major = Phrygian dominant with a natural 7), classical melodic minor (raised 6 and 7 going up, natural minor coming down; the chord beats the direction: V keeps the 7, iv keeps the b6). Half-diminished = Locrian natural 2; Super Locrian = Altered.
-
-CONSTRAINTS FROM THE DEC 6 THREAD
-- Solos tell a story; write the music behind the solo first (Peter Wichers). Model: Katatonia "Passer" (Roger Oejersson).
-- Anchor rule (Gary Thomas story): complexity needs a repeated motif; pitch axis works because the axis repeats.
-- Pitch-axis scope: 2-4 bar loops or a short returning chord loop, never a whole solo on one power chord (Rohan, 07:49).
-- No blues V-I or pentatonic lick to resolve modal loops; a borrowed chord must not become a key change.
-- No album assignments in theory guides. No trivia about where bands are from.
-- New chord analyses: search and cite, don't guess. Label source authority (chord sites and GearStrings are low authority).
-
-CORRECTIONS TO MUSE'S DRAFTS (chapter X has details)
-1. "Avoid notes" were defined as exits; the real rubs are listed above.
-2. Opeth "Benighted" Gmaj7/E = Em9; F# is the 9th, not a Dorian 6th.
-3. Phrygian = Aeolian with b2 only.
-4. Draft 1's harmonic-minor mode chord qualities were wrong; draft 2's are right.
-5. Hexatonics: Lydian/Ionian = 1 2 3 5 6 7; Phrygian/Locrian = 1 b2 b3 4 b6 b7.
-6. E-A#-D-G# = E7#11 shell, not a quartal stack.
-7. C+ = E+ = G#+ (same notes); moving an aug triad by a major 3rd does not modulate.
-8. CAFO is on the 2009 debut; the "Abasi sequence" set is E + F#m (E major minus 7).
-9. Passer: F Aeolian/Phrygian/Dorian clash with the transcribed E and F chords; all three chords fit A harmonic minor heard from F (F Lydian #2). Ear-level hypothesis.
-10. STP "Vasoline" Eb = borrowed bVI (Mixolydian + Aeolian).
-11. Dropped as unverified: "Cemeteries of London" D5 drone; the "In Bloom" third-relations line; the "Everything I Try to Do..." analysis.
-
-OPEN THREADS
-- Passer: confirm the tuning and the intro solo's notes against audio; check whether Oejersson plays the D (A harmonic minor) or leaves the slot open; the B5 section.
-- Early In Flames: Rohan suspects 6/8 and Dorian; needs specific songs and transcriptions.
-- Per Nilsson's posts: verify.
-
-ROADMAP
-Built: Pentatonics & CAGED; Modes; Triad Map; Arpeggios (sweeps, CAGED positions, inversions, string skipping, spread triads); Sequences (groups of 3, 4, 6; 3rds to 6ths; pentatonic, CAGED and 3NPS boxes); Tapping; the Progression Auditioner (colour chords, tremolo backing); all as one app (17:14).
-Later, not built: an odd-meter feel trainer using Karnatic syllables; built modal pentatonics (root, 3rd, tell and two more); a reverse lookup from notes to scales.</pre>
+ <section class="blk" aria-labelledby="abKeepH">
+  <h2 id="abKeepH">What it keeps</h2>
+  <p>Your settings, your progression and each tab's view are kept in this browser (localStorage) and nowhere else. Nothing is sent anywhere; apart from the fonts, the page needs no network once it has loaded. Sound is synthesised in the page. On an iPhone, sound needs the silent switch off.</p>
+ </section>
+ <section class="blk" aria-labelledby="abDocH">
+  <h2 id="abDocH">Documentation and source</h2>
+  <p><a href="https://github.com/{{REPO}}/blob/main/DOCUMENTATION.md">DOCUMENTATION.md</a> explains the tool for anyone continuing it, person or language model: its purpose, design rules, architecture, every module, how to build and test it, and the requests it was built from. Source: <a href="https://github.com/{{REPO}}">github.com/{{REPO}}</a>. Built with Claude.</p>
  </section>
 </div>
-<footer class="wrap foot"><p>Settings and each tab's state are kept in this browser only. Fonts load from Google Fonts; everything else is in the page.</p></footer>
+
 </body>
 </html>

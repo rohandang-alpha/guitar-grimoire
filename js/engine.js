@@ -29,7 +29,7 @@ var GR = (function () {
   };
 
   /* ---------- the 21 modes ---------- */
-  /* tags in ex: v verified here · t thread research (not re-checked) · l low-authority source · x correction of Muse · n new read in this guide */
+  /* ex: song examples, shown in the Studies tab's "Songs by mode". Tags: v verified · t unverified (earlier research) · l low-authority source */
   var MODES = [
     { id:'lydian', name:'Lydian', aka:'major ♯4', fam:'maj', deg:['1','2','3','#4','5','6','7'], tell:['#4'], rub:[], sig:['2'], pdeg:'5',
       nudge:'Ionian with the 4 raised a fret',
@@ -40,7 +40,7 @@ var GR = (function () {
       ex:[['Satriani, "Not of This Earth" (1986): E Lydian is two of the four modes cycled over an E axis.','v'],
           ['Govan, "Waves": A Lydian over Amaj7 at a scene change, though Ionian fits the bars before; he wants the ♯4 brightness.','t'],
           ['Govan, "Fives": D♭ Lydian over D♭maj7♯11.','t'],
-          ['Decemberists, "Isn\'t It a Lovely Night": Lydian C♯ inflections over a G drone (Ferrandino 2022, as cited in the thread).','t']] },
+          ['Decemberists, "Isn\'t It a Lovely Night": Lydian C♯ inflections over a G drone (Ferrandino 2022).','t']] },
     { id:'ionian', name:'Ionian', aka:'major', fam:'maj', deg:['1','2','3','4','5','6','7'], tell:['7'], rub:['4'], sig:['4','5'], pdeg:'1',
       nudge:'Lydian with the ♯4 lowered a fret',
       sound:'Settled and resolved; the leading tone pulls home.',
@@ -58,7 +58,7 @@ var GR = (function () {
       ex:[['Radiohead, "Subterranean Homesick Alien": chorus F–C–G = ♭VII–IV–I in G; no F♯ leading tone, plagal cadences.','t'],
           ['Govan, "Remember When": F Mixolydian over E♭ and A♭; the only change from F major is E to E♭.','t'],
           ['Celtic D Mixolydian: D–C circling has no dominant pull.','t'],
-          ['STP, "Vasoline": G–E♭–C–F was filed as G Mixolydian. E♭ is a ♭VI borrowed from G minor, so it is Mixolydian mixed with Aeolian.','x']] },
+          ['Stone Temple Pilots, "Vasoline": G–E♭–C–F, G Mixolydian with E♭ borrowed from G minor (♭VI).','t']] },
     { id:'dorian', name:'Dorian', aka:'minor ♮6', fam:'maj', deg:['1','2','b3','4','5','6','b7'], tell:['6'], rub:[], sig:['4'], pdeg:'b7',
       nudge:'Aeolian with the ♭6 raised a fret',
       sound:'Minor with a lifted 6th: sad without heavy.',
@@ -68,8 +68,7 @@ var GR = (function () {
       ex:[['Decemberists, "The Island": Am–D = i–IV in A Dorian.','t'],
           ['Coldplay, "Cemeteries of London": E♭ Dorian in 6/8 (C♮ instead of C♭ makes IV major).','t'],
           ['Govan, "Fives": A Dorian over Am11.','t'],
-          ['Petrucci (1994 interview): Dorian for minor; Lydian and Mixolydian for major.','t'],
-          ['Opeth, "Benighted": Muse called Gmaj7/E Dorian. F♯ over E is the 9th, so Gmaj7/E = Em9. E Dorian\'s tell would be C♯.','x']] },
+          ['Petrucci (1994 interview): Dorian for minor; Lydian and Mixolydian for major.','t']] },
     { id:'aeolian', name:'Aeolian', aka:'natural minor', fam:'maj', deg:['1','2','b3','4','5','b6','b7'], tell:['b6'], rub:['b6'], sig:['b6','b7'], pdeg:'b3',
       nudge:'Dorian with the 6 lowered a fret',
       sound:'Natural minor: dark and settled, not tense. Your home base.',
@@ -77,8 +76,7 @@ var GR = (function () {
       guitar:'Pentatonic box plus the 2 (two frets above the root) and the ♭6 (one fret above the 5th).',
       use:'Home. Every other mode here is measured as a fret-nudge from it.',
       ex:[['Katatonia, "Old Heart Falls": Em–C–Am–Em with D = i–♭VI–iv–i plus ♭VII; no V, no authentic cadence (chord-site charts).','l'],
-          ['Grunge "dark minor" loop: Em–D–C–D = i–♭VII–♭VI–♭VII.','t'],
-          ['Muse filed C♯ as Aeolian\'s avoid note. C♯ is Dorian\'s tell, an exit. The real rub is the ♭6 it called the target.','x']] },
+          ['Grunge "dark minor" loop: Em–D–C–D = i–♭VII–♭VI–♭VII.','t']] },
     { id:'phrygian', name:'Phrygian', aka:'minor ♭2', fam:'maj', deg:['1','b2','b3','4','5','b6','b7'], tell:['b2'], rub:['b2','b6'], sig:['b2'], pdeg:'b6',
       nudge:'Aeolian with the 2 lowered a fret',
       sound:'Dark, tense, Spanish or Middle Eastern: the half-step bite above the root.',
@@ -131,8 +129,8 @@ var GR = (function () {
       sound:'Exotic major: both thirds plus a ♯4.',
       theory:'Mode 6 of harmonic minor. The ♯2 is enharmonically the minor 3rd, so the scale holds a minor and a major 3rd at once. Its signature chord is VII: the major triad a half step below the root (E over F).',
       guitar:'Lydian with the 2 pushed up a fret, three frets above the root and one fret under the major 3rd.',
-      use:'Minor/major flips on one root. This is where the Passer read lands.',
-      ex:[['Katatonia, "Passer" intro loop (Fm–E–F, transcription labels): every chord fits F Lydian ♯2, which is A harmonic minor heard from F. Ear-level read; see chapter VII.','n']] },
+      use:'Minor/major flips on one root: both 3rds are in the scale.',
+      ex:[] },
     { id:'ultralocrian', name:'Ultralocrian', aka:'altered ♭♭7, harmonic minor from 7', fam:'hm', posBase:'locrian', deg:['1','b2','b3','b4','b5','b6','bb7'], tell:['bb7'], rub:['b2','b4'], sig:['b2'], pdeg:'b2',
       nudge:'Altered with the ♭7 lowered a fret',
       sound:'Fully diminished.',
@@ -142,7 +140,7 @@ var GR = (function () {
     { id:'melodic-minor', name:'Melodic minor', aka:'jazz minor', fam:'mm', posBase:'dorian', deg:['1','2','b3','4','5','6','7'], tell:['7'], rub:[], sig:['4','5'], pdeg:'1',
       nudge:'Dorian with the ♭7 raised a fret',
       sound:'Smooth, cinematic minor.',
-      theory:'A minor triad with a major 6 and 7, so the tonic is m6 or m(maj7). Nothing rubs over the minor triad. IV and V are both major: that pair is its own triad-pair engine (chapter V).',
+      theory:'A minor triad with a major 6 and 7, so the tonic is m6 or m(maj7). Nothing rubs over the minor triad. IV and V are both major: that pair is its own triad-pair engine (see the triad pairs).',
       guitar:'Dorian box with the ♭7 moved up a fret to sit under the root. Or: your major box with the 3rd dropped a fret.',
       use:'A one-bar lift from Aeolian; the m(maj7) colour.', ex:[] },
     { id:'dorian-b2', name:'Dorian ♭2', aka:'Phrygian ♮6', fam:'mm', posBase:'dorian', deg:['1','b2','b3','4','5','6','b7'], tell:['b2','6'], rub:['b2'], sig:['4'], pdeg:'b7',
@@ -159,7 +157,7 @@ var GR = (function () {
       nudge:'Mixolydian with the 4 raised a fret',
       sound:'A bright dominant that never resolves: the prog colour.',
       theory:'Mode 4 of melodic minor; the tonic is 7♯11. It is the dominant-type mode with no rub over its chord, which suits a 7th chord that isn\'t going anywhere (♭VII7, IV7, ♭II7).',
-      guitar:'Mixolydian with the 4 pushed up a fret. The shell R–3–♭7–♯11 (E G♯ D A♯ over E) is the sound. Muse called that shape a "quartal symmetrical structure"; it is an E7♯11.',
+      guitar:'Mixolydian with the 4 pushed up a fret. The shell R–3–♭7–♯11 (E G♯ D A♯ over E) is the sound. Not a quartal stack: the middle interval is a major 3rd.',
       use:'Two bars over a static riff, then home to Aeolian: the lift is the story.',
       ex:[['Rick Graham example: E Aeolian over Em, then C Lydian dominant over C7.','t'],
           ['Govan style overviews: he reaches for Lydian dominant and the diminished whole-tone (altered) scale.','t']] },
@@ -183,7 +181,7 @@ var GR = (function () {
       theory:'Mode 7 of melodic minor. Spelled against a dominant: 1 ♭9 ♯9 3 ♭5 ♯5 ♭7. The "♭4" is really the major 3rd, which is what makes it a dominant scale. Seven notes, and not the major-scale Locrian.',
       guitar:'Play the melodic-minor box one fret above the root (G altered = A♭ melodic minor). Split over two strings it is a diminished cell (H–W–H) plus a whole-tone cell, which is where the name "diminished whole-tone" comes from.',
       use:'One bar over V7, then land on a chord tone of i.',
-      ex:[['Per Nilsson reel (as reported in the thread): A7 voiced from B♭ melodic minor, with E♭ and F triads as its IV and V. Chapter V shows why that pair leaves out exactly one note.','t']] },
+      ex:[['A7 voiced from B♭ melodic minor, with E♭ and F triads as its IV and V (recalled from a Per Nilsson lesson, unverified). The triad pairs show why that pair leaves out exactly one note.','t']] },
     /* ---------- outside the three families: symmetric and exotic scales ---------- */
     /* harmonic major and its modes: the fourth family (added Dec 6, 15:48 request; Berklee Online's Metal Guitar course teaches it as a scale system) */
     { id:'harmonic-major', name:'Harmonic major', aka:'Ionian ♭6', fam:'hx', posBase:'ionian', deg:['1','2','3','4','5','b6','7'], tell:['b6'], rub:['4','b6'], sig:['4'], pdeg:'1',
@@ -536,7 +534,7 @@ var GR = (function () {
     { id: 'madd9', name: 'm(add9)', grp: 'drone', rs: 0, lab: ['R', '5', '9', '♭3', null, null], note: 'Minor, with the 9 rubbing the ♭3.' },
     { id: 'm11o', name: 'm11', grp: 'drone', rs: 0, lab: ['R', '11', '♭7', '♭3', '5', '9'], note: 'Barre version of the open-string chord.' },
     { id: 'sus2', name: 'sus2', grp: 'drone', rs: 1, lab: [null, 'R', '5', 'R', '2', null], note: 'No 3rd; the 2 floats.' },
-    { id: '7sus4', name: '7sus4', grp: 'drone', rs: 0, lab: ['R', '5', '♭7', '4', '5', null], note: 'Satriani\'s Mixolydian chord.' },
+    { id: '7sus4', name: '7sus4', grp: 'drone', rs: 0, lab: ['R', '5', '♭7', '4', '5', null], note: 'The Mixolydian 7sus4 colour.' },
     { id: 'q4', name: 'quartal', grp: 'drone', rs: 1, lab: [null, 'R', '4', '♭7', null, null], note: 'Stacked 4ths.' },
     { id: 'm7', name: 'm7', grp: 'minor', rs: 0, lab: ['R', null, '♭7', '♭3', '5', null] },
     { id: 'm9', name: 'm9', grp: 'minor', rs: 1, lab: [null, 'R', '♭3', '♭7', '9', '5'], note: 'Åkerfeldt\'s colour.' },
@@ -551,7 +549,7 @@ var GR = (function () {
     { id: 'aug', name: '+', grp: 'major', rs: 1, lab: [null, 'R', '3', '♯5', 'R', null], note: 'Repeats every 4 frets.' },
     { id: 'd7', name: '7', grp: 'dom', rs: 0, lab: ['R', null, '♭7', '3', '5', null] },
     { id: 'd9', name: '9', grp: 'dom', rs: 1, lab: [null, 'R', '3', '♭7', '9', '5'] },
-    { id: '7s11', name: '7♯11', grp: 'dom', rs: 0, lab: ['R', null, '♭7', '3', '♯11', null], note: 'Lydian dominant; the "quartal" shape Muse misread.' },
+    { id: '7s11', name: '7♯11', grp: 'dom', rs: 0, lab: ['R', null, '♭7', '3', '♯11', null], note: 'Lydian dominant shell (R–♯11–♭7–3).' },
     { id: '7b9', name: '7♭9', grp: 'dom', rs: 1, lab: [null, 'R', '3', '♭7', '♭9', null], note: 'Phrygian dominant\'s chord.' },
     { id: '7s9', name: '7♯9', grp: 'dom', rs: 1, lab: [null, 'R', '3', '♭7', '♯9', null] }
   ];
@@ -601,7 +599,7 @@ var GR = (function () {
     { id: 'm-b6-b7', ctx: 'minor', a: 'b6', b: 'b7', name: '♭VI + ♭VII over a minor root', hear: 'Aeolian', miss: '5', note: 'The epic-minor pair. It leaves out the 5th, which your power chord holds.' },
     { id: 'p-b2-b3', ctx: 'minor', a: 'b2', b: 'b3', name: '♭II + ♭III over a Phrygian root', hear: 'Phrygian', miss: 'R', note: 'The pair leaves out the root itself; the pedal is the root.' },
     { id: 'M-1-2', ctx: 'major', a: '1', b: '2', name: 'I + II over a major root', hear: 'Lydian', miss: '7', note: 'The Celtic "two triads a tone apart" and the Plini Lydian sound.' },
-    { id: 'M-b7-1', ctx: 'major', a: 'b7', b: '1', name: '♭VII + I over a major root', hear: 'Mixolydian', miss: '6', note: 'Same six notes as I + II a whole step lower: Muse\'s "D Mixolydian hexatonic" is this pair.' },
+    { id: 'M-b7-1', ctx: 'major', a: 'b7', b: '1', name: '♭VII + I over a major root', hear: 'Mixolydian', miss: '6', note: 'Same six notes as I + II a whole step lower: A Mixolydian six-note scale is this pair.' },
     { id: 'M-4-5', ctx: 'major', a: '4', b: '5', name: 'IV + V over a major root', hear: 'Ionian', miss: '3', note: 'Over a major chord the missing 3rd comes back as a major 3rd: plain Ionian.' },
     { id: 'D-b5-b6', ctx: 'dom', a: 'b5', b: 'b6', name: '♭V + ♭VI over a dominant 7th', hear: 'altered', miss: '3', note: 'The six-note "super Locrian": E♭ + F over A7. The pair omits the 3rd; the chord underneath decides.' },
     { id: 'M-1-2m', ctx: 'major', a: '1', b: '2', bq: 'min', name: 'I + ii (major + minor)', hear: 'Ionian / Mixolydian', miss: '7', note: 'E + F♯m = E F♯ G♯ A B C♯: the set GearStrings called the "Abasi sequence". It is just E major without its 7th.' }

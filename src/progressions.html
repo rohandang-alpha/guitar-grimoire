@@ -159,23 +159,51 @@ svg .bt text{fill:#fff;font-size:10px;font-weight:700}
 @media(max-width:599px){.psec,.intro{padding:12px}.card{padding:12px}.slot{width:calc(50% - 5px)}.tools .segs{flex:1 1 100%}.tools .segs button{flex:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 [hidden]{display:none!important}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.segs.vert{flex-direction:column}
+.segs.vert button+button{border-left:0;border-top:1px solid var(--line)}
+.segs.vert button{justify-content:flex-start;text-align:left;padding:0 12px}
+.typein{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px}
+.typein input{flex:1 1 300px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:500 16px/1.2 "JetBrains Mono",ui-monospace,Menlo,monospace}
+.err{margin:2px 0 6px;color:var(--acc);font-size:14px;font-weight:600}
+.slot{cursor:pointer}
+.slot .cs .x{color:var(--acc);font-weight:700}
+.slot .cs .t{color:var(--tell);font-weight:700}
+.slot .cs .s{color:var(--mute)}
+.slot .set{display:inline-block;margin-left:4px;font-size:11px;font-weight:700;color:var(--gold)}
+.slotbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 2px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.slotbar[hidden]{display:none}
+.slotbar b{font-family:Cinzel,Georgia,serif;font-size:17px}
+.slotbar .grpb{display:flex;gap:4px}
+.slotbar button{min-height:36px;min-width:36px;border:1px solid var(--line);background:var(--paper);border-radius:8px;cursor:pointer;padding:0 10px;font-size:14px}
+.slotbar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:600}
+.slotbar select{min-height:36px;width:auto;font-size:14px;padding:0 6px}
+.addmode{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:2px 0 6px}
+.addmode .segs{flex:none}
+.addmode .segs button{flex:none;padding:0 12px;font-size:13.5px;min-height:38px}
+.addmode .cap{margin:0}
+#presets .btn{white-space:normal;text-align:left;max-width:100%;height:auto;line-height:1.3;padding-top:7px;padding-bottom:7px}
+@media(max-width:599px){.addmode .segs{flex:1 1 100%}.addmode .segs button{flex:1 1 0;white-space:normal;line-height:1.2;padding:4px 6px}}
+@media(max-width:599px){.slotbar{gap:6px}.typein input{flex-basis:100%}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <p class="eyebrow">The auditioner</p>
- <h1>Progression Auditioner</h1>
- <p class="sub">Build a progression from the key's chords, then add moves, borrowed chords, colour chords or any chord you like. Loop it with a strum, a pad, a tremolo, an arpeggio or palm-muted power chords, alone or with a line on top: the key's scale, each chord's own scale, its pentatonic, arpeggios or voice-led triads. Each chord shows the scale that fits it and where its notes sit in one position.</p>
+ <p class="eyebrow">Listening</p>
+ <h1>Auditioner</h1>
+ <p class="sub">Loop a progression and hear a scale over it three ways: one mode over every chord, a scale that follows each chord, or modes changing over a held root (pitch axis). Type the chords in, or build the loop from the key's chords, colour chords, borrowed chords and moves. Any ▶ in the other tabs can play over this loop: choose <b>My loop</b> under Play over.</p>
 </div></header>
 
 <main class="wrap layout">
  <aside class="side" aria-label="Transport and sound">
   <section class="card" aria-label="Transport">
    <div class="playrow"><button type="button" class="btn pri" id="play">▶ Play</button><button type="button" class="btn" id="stop">■ Stop</button></div>
-   <div class="ctl"><span>Tempo</span><div class="tempo"><input type="range" id="bpm" min="50" max="220" step="2" aria-label="Tempo in beats per minute"><b id="bpmVal"></b></div></div>
-   <div class="ctl"><span>Repeat</span><div class="segs" id="loop" role="group" aria-label="Repeat"></div></div>
+   <div class="ctl"><span>Listen as</span><div class="segs vert" id="listen" role="group" aria-label="How the notes over each chord are chosen"></div><p class="cap" id="listenCap"></p></div>
+   <label class="ctl"><span>Line on top</span><select id="line"></select></label>
    <label class="ctl"><span>Backing</span><select id="style"></select></label>
-   <label class="ctl"><span>Over the chords</span><select id="over"></select></label>
+   <div class="ctl"><span>Tempo</span><div class="tempo"><input type="range" id="bpm" min="40" max="240" step="2" aria-label="Tempo in beats per minute"><b id="bpmVal"></b></div></div>
+   <div class="ctl"><span>Repeat</span><div class="segs" id="loop" role="group" aria-label="Repeat"></div></div>
    <div class="ctl"><span>New chords last</span><div class="segs" id="beats" role="group" aria-label="Beats for each new chord"></div></div>
   </section>
  </aside>
@@ -183,22 +211,30 @@ svg .bt text{fill:#fff;font-size:10px;font-weight:700}
  <div class="main">
   <section class="psec" id="progSec">
    <h2><span class="num">1</span>Your progression</h2>
+   <form class="typein" id="typeForm" autocomplete="off">
+    <label class="sr" for="typeIn">Chords, typed</label>
+    <input id="typeIn" type="text" spellcheck="false" autocapitalize="off" placeholder="Bm9 E9 Gmaj7 F#7 · G/B for a bass note · Am:2 for two beats">
+    <button type="submit" class="btn sm pri">Use these chords</button>
+    <button type="button" class="btn sm" id="typeAdd">Add them</button>
+   </form>
+   <p class="err" id="typeErr" role="alert" hidden></p>
    <p class="cap" id="progCap"></p>
    <div class="prog" id="prog" aria-live="polite"></div>
+   <div class="slotbar" id="slotBar"></div>
    <div class="btns" id="presets"></div>
   </section>
 
   <section class="psec" id="addSec">
    <h2><span class="num">2</span>Add a chord</h2>
-   <p class="cap">Tap a chord to hear it and add it to the end. The teal-edged chips are the scale's signature chords.</p>
+   <div class="addmode"><div class="segs" id="addMode" role="group" aria-label="Where a tapped chord goes"></div><p class="cap" id="addCap"></p></div>
    <h3 class="ph" id="auInKeyH"></h3>
    <div class="chips" id="auInKey"></div>
    <div class="chips" id="inKey7"></div>
    <details class="grp" id="colourBox"><summary>Colour chords in the key <span class="n" id="colourN"></span></summary>
-    <p class="cap">9ths, 11ths, 6/9, ♯11, sus and stacks of 4ths whose every note is in the scale: the modal, open sound in one grip.</p>
+    <p class="cap">9ths, 11ths, 6/9, ♯11, sus and stacks of 4ths whose every note is in the scale.</p>
     <div class="chips" id="colour"></div>
    </details>
-   <h3 class="ph">Moves from the Triad Map</h3>
+   <h3 class="ph">Moves</h3>
    <div class="chips" id="moves"></div>
    <details class="grp" id="auBorrowBox"><summary>Borrowed: one note outside the key</summary><div id="auBorrow"></div></details>
    <h3 class="ph">Any chord</h3>
@@ -221,7 +257,7 @@ svg .bt text{fill:#fff;font-size:10px;font-weight:700}
 </main>
 
 <footer class="wrap foot">
- <p class="cap">How the scale over each chord is chosen: of the 34 scales built on the chord's root whose home chord is this chord, the one that changes the fewest notes of your key, so a diatonic chord keeps the key's notes (the key's own mode from that degree) and a borrowed chord changes only what it must. The progression, tempo and sound settings are kept in this browser.</p>
+ <p class="cap"><b>One mode</b> keeps the key's scale over every chord; a chord with a note outside it is marked, because the line will rub against it there. <b>Follow the chords</b> gives each chord the scale on its root that holds every chord tone and changes the fewest notes of the key, so a chord in the key keeps the key's notes and a borrowed chord changes only what it must. <b>Pitch axis</b> holds the key's root in the bass and, over each chord, uses the mode on that root that holds the chord (the major-scale modes first, then the one nearest the key). You can set any chord's scale yourself. The progression and sound settings are kept in this browser.</p>
 </footer>
 
 <script>

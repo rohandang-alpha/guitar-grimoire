@@ -95,6 +95,7 @@ GG.section('arpeggios', function (root, app) {
     function one(m) { if (!init()) return; note(m, ctx.currentTime + 0.03, 0.9, 0.35); }
     function stop() { srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; if (window.GRB) window.GRB.stop(); }
     const io = () => (ctx ? { ctx, out } : null);
+    if (window.GRB && window.GRB.onStop) window.GRB.onStop(stop);
     return { seq, one, stop, init, io };
   })();
   const PLAY = {};   // id -> items
@@ -321,9 +322,9 @@ GG.section('arpeggios', function (root, app) {
     const meta = x => {
       const per = {}; x.notes.forEach(n => { per[n.s] = (per[n.s] || 0) + 1; });
       const bits = [`frets ${x.lo}–${x.hi}`, `starts on ${ROLE[x.notes[0].r]}`];
-      if (S.sys === 'skip') bits.push(x.jumps ? `jumps past ${x.jumps} chord tone${x.jumps > 1 ? 's' : ''}` : 'every chord tone in order');
+      if (S.sys === 'skip') bits.push(x.missing && x.missing.length ? `leaves out the ${x.missing.join(' and ')}: try another string set` : x.jumps ? `jumps past ${x.jumps} chord tone${x.jumps > 1 ? 's' : ''}` : 'every chord tone in order');
       if (S.sys === 'inv' || S.sys === 'pos') bits.push(`${Object.keys(per).length} strings`);
-      if (x.hi - x.lo >= 6) bits.push(`${x.hi - x.lo + 1}-fret stretch`);
+      if (x.hi - x.lo >= 5) bits.push(`${x.hi - x.lo + 1}-fret stretch`);
       return bits.join(' · ');
     };
     $('#sysCards').innerHTML = shapes.length ? shapes.map((x, k) => {
@@ -431,11 +432,12 @@ GG.section('arpeggios', function (root, app) {
     if (!p) return;
     const c = p.chord;
     if (c && Array.isArray(c.iv)) {
-      const key = c.iv.map(x => G.mod(x, 12)).join(','), q = A.QORD.find(x => A.AQ[x].iv.join(',') === key) || A.QORD.find(x => A.AQ[x].iv.join(',') === c.iv.slice(0, 3).join(','));
+      /* the exact chord if this tab has it, otherwise its 7th chord or triad (the link that sends it says which) */
+      const key = c.iv.map(x => G.mod(x, 12)).join(','), q = A.QORD.find(x => A.AQ[x].iv.join(',') === key) || A.QORD.find(x => A.AQ[x].iv.join(',') === c.iv.slice(0, 4).map(x => G.mod(x, 12)).join(',')) || A.QORD.find(x => A.AQ[x].iv.join(',') === c.iv.slice(0, 3).join(','));
       if (q) { S.root = G.mod(c.pc, 12); S.q = q; }
-      if (p.sys && VALID.sys.indexOf(p.sys) >= 0) S.sys = p.sys;
-      save(); renderControls(); renderMain();
     }
+    if (p.sys && VALID.sys.indexOf(p.sys) >= 0) S.sys = p.sys;
+    if ((c && Array.isArray(c.iv)) || p.sys) { save(); renderControls(); renderMain(); }
     if (p.scale) { const b = $('#scaleBox'); if (b) { b.open = true; b.scrollIntoView(); } }
   }
 

@@ -109,6 +109,7 @@ GG.section('triads', function (root, app) {
     function strum(ms, t) { ms.forEach((m, i) => pluck(m, t + i * 0.028, 0.27)); }
     function stop() { srcs.slice().forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; if (window.GRB) window.GRB.stop(); }
     const io = () => (ctx ? { ctx, out } : null);
+    if (window.GRB && window.GRB.onStop) window.GRB.onStop(stop);
     return { init, pluck, strum, now, stop, io };
   })();
 
@@ -320,11 +321,26 @@ GG.section('triads', function (root, app) {
   /* the key's home chord: what the ▶ Play strips sound over (js/backing.js), unless the player picks another */
   const homeChord = () => window.GRB ? window.GRB.fromMode(G, H.mode, H.root, false) : null;
   /* links from the chord on the sheet to the other tabs */
+  /* try the chord in your loop without changing it: bar n of the Auditioner's progression is swapped for this triad
+     for two passes (the line on top follows the chords, so the borrowed note is heard) */
   function renderLinks() {
-    const a = info(S.d, S.q), iv = T.TQ[a.q].iv.slice(), c = { pc: a.pc, iv };
+    const a = info(S.d, S.q), iv = T.TQ[a.q].iv.slice(), c = { pc: a.pc, iv, n: a.name };
+    const L = window.GRL, loop = L ? L.slots() : [], Hk = L ? L.key().H : null;
+    const bar = Math.min(+(S.tryBar || 1), Math.max(1, loop.length));
+    const tryRow = S.view === 'one' && loop.length
+      ? `<span class="tryrow"><button type="button" class="go" id="tryLoop">▶ Hear ${esc(a.name)} in my loop, bar</button><select id="tryBar" aria-label="Bar of your loop">${loop.map((sl, i) => `<option value="${i + 1}"${i + 1 === bar ? ' selected' : ''}>${i + 1} (${esc(L.name(sl, Hk))})</option>`).join('')}</select></span>` : '';
     $('#triLinks').innerHTML = S.view === 'one'
-      ? app.link('auditioner', `Add ${a.name} to the progression`, { add: c }) + app.link('arpeggios', `${a.name} as sweeps and arpeggios`, { chord: c })
-      : app.link('auditioner', `Loop the key's chords`, { preset: 'home' }) + app.link('modes', `${H.root.n} ${H.mode.name} in the mode atlas`, { at: 'atlas' });
+      ? tryRow + app.link('auditioner', `Add ${a.name} to my loop`, { add: c }) + app.link('arpeggios', `${a.name} as sweeps and arpeggios`, { chord: c })
+      : app.link('auditioner', `Load the key's vamp in the Auditioner`, { preset: 'vamp', replace: true }) + app.link('modes', `${H.root.n} ${H.mode.name} in the mode atlas`, { at: 'atlas' });
+  }
+  function playInLoop() {
+    const L = window.GRL; if (!L) return;
+    const a = info(S.d, S.q), Hk = L.key().H, loop = L.slots().map(x => Object.assign({}, x));
+    const i = Math.min(+(S.tryBar || 1), loop.length) - 1; if (i < 0) return;
+    const lt = L.ltOf(a.name, Hk), sl = { rel: G.mod(a.pc - Hk.root.pc, 12), iv: T.TQ[a.q].iv.slice(), beats: loop[i].beats };
+    if (lt != null) sl.lt = lt;
+    loop[i] = sl;
+    L.play({ slots: loop, listen: 'follow', passes: 2, label: 'Trying ' + a.name });
   }
   let lastKey = null;
   function render() {
@@ -342,7 +358,9 @@ GG.section('triads', function (root, app) {
     S.d = G.mod(c.pc - H.root.pc, 12); S.q = q; S.view = 'one'; save(); renderControls(); renderSheet(); renderLinks();
   }
 
+  root.addEventListener('change', e => { if (e.target.id === 'tryBar') { S.tryBar = +e.target.value; } });
   root.addEventListener('click', e => {
+    if (e.target.closest('#tryLoop')) { playInLoop(); return; }
     const b = e.target.closest('button');
     if (b) {
       if (b.dataset.go) return;
