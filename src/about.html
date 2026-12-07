@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>About</title>
 <style>
-/* VOICE   the colophon: how the grimoire was made, in your own words, and how anyone can pick it up
-   IDEA    a ledger: prompts in order, what each one produced, what is next
-   PICTURE plain cards, no diagrams
-   COLOUR  same paper as the other sections; built items edged in the tell teal
-   TYPE    Cinzel for titles, Inter for text, JetBrains Mono for times and the handoff
-   LAYOUT  one column: how the tabs fit, the prompts, the roadmap, the handoff */
+/* VOICE   a reference page: how the tabs work together, what the labels mean, what the app keeps
+   IDEA    the colophon at the back of a method book
+   PICTURE plain sections, no diagrams
+   COLOUR  same paper as the other sections
+   TYPE    Cinzel for titles, Inter for text
+   LAYOUT  one column: how the tabs fit, listening, sources and labels, storage, documentation */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4efe8,#0f0b09);--paper:light-dark(#fffdf9,#17110e);--card:light-dark(#ffffff,#1e1713);
 --ink:light-dark(#1b1411,#efe7db);--mute:light-dark(#675d55,#aa9e92);--line:light-dark(#e1d8cd,#352a22);--acc:light-dark(#b3262a,#ff7d6d);--tell:light-dark(#0a776c,#58d6c7)}
@@ -29,11 +29,6 @@ a{color:var(--acc)}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;font-size:15px}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.prompts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.prompts li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.prompts time{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);white-space:nowrap;padding-top:2px}
-.prompts blockquote{margin:0;font-size:15.5px}
-.prompts .ans{grid-column:2;font-size:13.5px;color:var(--mute)}
 .vols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
 .vols div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
 .vols b{font-family:Cinzel,Georgia,serif;font-size:18px;display:block;margin-bottom:4px}
@@ -41,7 +36,6 @@ a{color:var(--acc)}
 .vols .now{border-color:var(--tell);box-shadow:inset 0 0 0 1px var(--tell)}
 pre.handoff{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;max-height:520px;overflow:auto}
 .foot{padding-block:4px 40px;color:var(--mute);font-size:14px}
-@media(max-width:600px){.prompts li{grid-template-columns:minmax(0,1fr)}.prompts .ans{grid-column:1}}
 [hidden]{display:none!important}
 </style>
 </head>
