@@ -175,7 +175,7 @@
     var tq = H.tonic.q, minor = tq === 'min' || tq === 'dim', list = minor ? [
       ['Phrygian half-step', 1, 'maj', 'The darkest one-note borrowing: ♭II major over a minor tonic.'],
       ['Dorian lift', 5, 'maj', 'IV turns major: the raised 6 in a single grip.'],
-      ['The slide', 11, 'maj', 'Major triad a half step below, sharing the 3rd. Passer\'s Fm → E.'],
+      ['The slide', 11, 'maj', 'Major triad a half step below, sharing the 3rd: Fm → E keeps A♭/G♯.'],
       ['Picardy flip', 0, 'maj', 'Same root, major: one note moves up a fret.'],
       ['Harmonic-minor V', 7, 'maj', 'The leading tone arrives; resolve or hang on it.'],
       ['Villain chord', 4, 'maj', 'Hexatonic pole: every voice moves a half step and nothing is shared.'],

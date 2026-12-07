@@ -25,6 +25,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .app-brand{flex:none;display:flex;align-items:center;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:16px;color:inherit;text-decoration:none;padding-right:6px;letter-spacing:.02em}
 .app-tabs{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;flex:1}
 .app-tabs::-webkit-scrollbar{display:none}
+/* the tab row scrolls sideways on narrow screens; its edges fade instead of cutting a word in half */
+@media(max-width:1099px){.app-tabs{-webkit-mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent)}}
 .app-tabs a{flex:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:46px;padding:0 10px;font:600 14px/1 Inter,system-ui,sans-serif;border-bottom:3px solid transparent;white-space:nowrap}
 .app-tabs a:hover{color:#ffb4a8}
 .app-tabs a[aria-current=page]{border-bottom-color:#ff7d6d}
@@ -33,7 +35,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .app-now{display:none;flex:none;align-self:center;min-height:34px;margin-right:6px;border-radius:999px;border:1px solid #5a4636;background:#2a1f19;color:inherit;padding:0 12px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .app-now:hover{border-color:#ff7d6d}
 .app-now:focus-visible{outline:3px solid #58d6c7;outline-offset:-3px}
-@media(min-width:1180px){.app-now.on{display:inline-flex;align-items:center}}
+.app-now.on{display:inline-flex;align-items:center;gap:4px}
+.app-now b{font-weight:600}
+.app-stop.live{border-color:#ff7d6d;background:#3a1f1a}
+@media(max-width:899px){.app-now .long{display:none}}
 .app-set{background:var(--paper);border-bottom:1px solid var(--line)}
 .app-set>summary{list-style:none;cursor:pointer;max-width:1400px;margin:0 auto;padding:6px max(12px,3vw);min-height:40px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
 .app-set>summary::-webkit-details-marker{display:none}
@@ -497,57 +502,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 #s-modes .prog span{font-family:"JetBrains Mono",monospace;padding:2px 8px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:14px;white-space:nowrap}
 #s-modes .prog span small{color:var(--mute);margin-left:5px;font-family:Inter,sans-serif}
 #s-modes .scope{border-left:0;background:light-dark(#fff4dc,#2b210d);border:1px solid light-dark(#f0d59a,#5a4415);border-radius:12px;padding:12px 16px;margin:10px 0 18px;font-size:15.5px}
-#s-modes .facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:12px 0}
-#s-modes .facts>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
-#s-modes .facts h4{margin:0 0 6px;font-size:14px;color:var(--mute)}
-#s-modes .facts ul,#s-modes .facts ol{margin:0;padding-left:20px}
-#s-modes .facts li{margin-bottom:6px;font-size:15px}
-#s-modes .plab{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:10px 0}
-#s-modes .plab select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}
-#s-modes #pScale{font-size:15px;margin:8px 0}
-#s-modes .govan{counter-reset:g;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
-#s-modes .govan li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);font-size:15px}
-#s-modes .govan li b{display:block;font-size:16.5px;margin-bottom:4px}
-#s-modes .add{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--teal)}
-#s-modes .ct3{display:grid;gap:8px;margin:12px 0}
-#s-modes .ct3 div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;align-items:center}
-#s-modes .ct3 .nt{display:flex;flex-wrap:wrap;gap:4px}
-#s-modes .ct3 .nt span{font-family:"JetBrains Mono",monospace;padding:2px 7px;border-radius:7px;border:1px solid var(--line);font-size:14px}
-#s-modes .ct3 .nt span.c{background:var(--tell);border-color:var(--tell);color:#05211d;font-weight:700}
-#s-modes .ct3 .nt span.h{background:light-dark(#fff0c2,#3b2c0b);border-color:#e0a800;font-weight:700}
-@media(max-width:600px){#s-modes .ct3 div{grid-template-columns:minmax(0,1fr)}}
-#s-modes .genres{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
-@media(max-width:420px){#s-modes .genres{grid-template-columns:minmax(0,1fr)}}
-#s-modes .genres .card ul{margin:4px 0 0;padding-left:18px}
-#s-modes .genres .card li{margin-bottom:5px;font-size:14.5px}
-#s-modes .right{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
-#s-modes .right li{padding-left:24px;position:relative;font-size:15.5px}
-#s-modes .right li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
-#s-modes .audit{min-width:0}
-#s-modes .audit td:first-child{white-space:nowrap;font-family:"JetBrains Mono",monospace;color:var(--mute)}
-#s-modes .sev{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:999px;border:1px solid;white-space:nowrap}
-#s-modes .sev.e{color:var(--acc);border-color:var(--acc)}
-#s-modes .sev.u{color:light-dark(#a85a00,#ffb45c);border-color:light-dark(#d98a2b,#ffb45c)}
-#s-modes .sev.g{color:var(--teal);border-color:var(--teal)}
-#s-modes .sev.m{color:var(--mute);border-color:var(--mute)}
-@media(max-width:600px){#s-modes .audit td{display:block;text-align:left}
-#s-modes .audit td::before{display:block;margin-bottom:2px;max-width:none}}
-#s-modes .prompts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-#s-modes .prompts li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-#s-modes .prompts time{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);white-space:nowrap;padding-top:2px}
-#s-modes .prompts blockquote{margin:0;font-size:15.5px}
-#s-modes .prompts .ans{grid-column:2;font-size:13.5px;color:var(--mute)}
-#s-modes .vols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
-#s-modes .vols div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
-#s-modes .vols b{font-family:Cinzel,Georgia,serif;font-size:18px;display:block;margin-bottom:4px}
-#s-modes .vols p{font-size:15px;margin:0}
-#s-modes .vols .now{border-color:var(--tell);box-shadow:inset 0 0 0 1px var(--tell)}
-#s-modes pre.handoff{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;max-height:560px;overflow:auto;margin:0}
-#s-modes .srcs{font-size:14.5px;padding-left:20px}
-#s-modes .srcs li{margin-bottom:6px}
-#s-modes footer{padding:28px 0 40px;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line)}
-@media(max-width:600px){#s-modes .prompts li{grid-template-columns:minmax(0,1fr)}
-#s-modes .prompts .ans{grid-column:1}}
 #s-modes{--board:light-dark(#fcf8f2,#221a15);--fret:light-dark(#d3c9bd,#46392f);--str:light-dark(#4b433d,#c7bbae)}
 #s-modes .hero{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
 #s-modes .hero h1,#s-modes .readout #rungName{color:var(--ink)}
@@ -732,6 +686,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 #s-triads .card{padding:12px}}
 @media (prefers-reduced-motion:reduce){#s-triads *,#s-triads *::before,#s-triads *::after{transition:none!important}}
 #s-triads [hidden]{display:none!important}
+#s-triads .tryrow{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin-right:6px}
+#s-triads .tryrow select{min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:13px}
 /* ---- arpeggios ---- */
 #s-arpeggios{color-scheme:light dark;
 --bg:light-dark(#f4efe8,#0f0b09);--paper:light-dark(#fffdf9,#17110e);--card:light-dark(#ffffff,#1e1713);--board:light-dark(#fcf8f2,#221a15);
@@ -1352,6 +1308,117 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 #s-auditioner .tools .segs button{flex:1}}
 @media (prefers-reduced-motion:reduce){#s-auditioner *,#s-auditioner *::before,#s-auditioner *::after{transition:none!important}}
 #s-auditioner [hidden]{display:none!important}
+#s-auditioner .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#s-auditioner .segs.vert{flex-direction:column}
+#s-auditioner .segs.vert button+button{border-left:0;border-top:1px solid var(--line)}
+#s-auditioner .segs.vert button{justify-content:flex-start;text-align:left;padding:0 12px}
+#s-auditioner .typein{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px}
+#s-auditioner .typein input{flex:1 1 300px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:500 16px/1.2 "JetBrains Mono",ui-monospace,Menlo,monospace}
+#s-auditioner .err{margin:2px 0 6px;color:var(--acc);font-size:14px;font-weight:600}
+#s-auditioner .slot{cursor:pointer}
+#s-auditioner .slot .cs .x{color:var(--acc);font-weight:700}
+#s-auditioner .slot .cs .t{color:var(--tell);font-weight:700}
+#s-auditioner .slot .cs .s{color:var(--mute)}
+#s-auditioner .slot .set{display:inline-block;margin-left:4px;font-size:11px;font-weight:700;color:var(--gold)}
+#s-auditioner .slotbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 2px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#s-auditioner .slotbar[hidden]{display:none}
+#s-auditioner .slotbar b{font-family:Cinzel,Georgia,serif;font-size:17px}
+#s-auditioner .slotbar .grpb{display:flex;gap:4px}
+#s-auditioner .slotbar button{min-height:36px;min-width:36px;border:1px solid var(--line);background:var(--paper);border-radius:8px;cursor:pointer;padding:0 10px;font-size:14px}
+#s-auditioner .slotbar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:600}
+#s-auditioner .slotbar select{min-height:36px;width:auto;font-size:14px;padding:0 6px}
+#s-auditioner .addmode{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:2px 0 6px}
+#s-auditioner .addmode .segs{flex:none}
+#s-auditioner .addmode .segs button{flex:none;padding:0 12px;font-size:13.5px;min-height:38px}
+#s-auditioner .addmode .cap{margin:0}
+#s-auditioner #presets .btn{white-space:normal;text-align:left;max-width:100%;height:auto;line-height:1.3;padding-top:7px;padding-bottom:7px}
+@media(max-width:599px){#s-auditioner .addmode .segs{flex:1 1 100%}
+#s-auditioner .addmode .segs button{flex:1 1 0;white-space:normal;line-height:1.2;padding:4px 6px}}
+@media(max-width:599px){#s-auditioner .slotbar{gap:6px}
+#s-auditioner .typein input{flex-basis:100%}}
+/* ---- studies ---- */
+#s-studies{color-scheme:light dark;--bg:light-dark(#f4efe8,#0f0b09);--paper:light-dark(#fffdf9,#17110e);--card:light-dark(#ffffff,#1e1713);
+--ink:light-dark(#1b1411,#efe7db);--mute:light-dark(#675d55,#aa9e92);--line:light-dark(#e1d8cd,#352a22);--acc:light-dark(#b3262a,#ff7d6d);
+--tell:light-dark(#0a776c,#58d6c7);--gold:light-dark(#a86a00,#f0c35a)}
+:root[data-theme=light] #s-studies{color-scheme:light}
+:root[data-theme=dark] #s-studies{color-scheme:dark}
+#s-studies *{box-sizing:border-box;min-width:0}
+#s-studies{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#s-studies h1,#s-studies h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.12;margin:0;letter-spacing:-.01em}
+#s-studies a{color:var(--acc)}
+#s-studies .wrap{max-width:1400px;margin:0 auto;padding-inline:max(12px,3vw)}
+#s-studies button,#s-studies select,#s-studies input{font:inherit;color:inherit}
+#s-studies :focus-visible{outline:3px solid var(--tell);outline-offset:2px}
+#s-studies .cap{font-size:13.5px;color:var(--mute);margin:6px 0}
+#s-studies .top{padding:18px 0 4px}
+#s-studies .eyebrow{margin:0;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);font-weight:600}
+#s-studies .top h1{font-size:clamp(30px,4.6vw,46px);margin:2px 0 6px}
+#s-studies .top .sub{margin:0;color:var(--mute);max-width:84ch;font-size:15.5px}
+#s-studies .stlayout{display:grid;gap:16px;padding-block:12px 26px}
+@media(min-width:960px){#s-studies .stlayout{grid-template-columns:300px minmax(0,1fr);align-items:start;gap:24px}
+#s-studies .stnav{position:sticky;top:58px;max-height:calc(100vh - 70px);overflow:auto;scrollbar-width:thin}}
+#s-studies .stnav{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px}
+#s-studies .stnav input[type=search]{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:15px}
+#s-studies .kinds{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+#s-studies .kinds button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:32px;padding:0 11px;font-size:13px;font-weight:600;cursor:pointer}
+#s-studies .kinds button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#s-studies .stgroup{margin:10px 0 2px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700}
+#s-studies .stlist{display:grid;gap:2px}
+#s-studies .stlist button{display:grid;gap:1px;text-align:left;border:0;background:none;border-radius:10px;padding:7px 10px;cursor:pointer;border-left:3px solid transparent}
+#s-studies .stlist button:hover{background:var(--card)}
+#s-studies .stlist button[aria-current=true]{background:var(--card);border-left-color:var(--acc)}
+#s-studies .stlist b{font-size:14.5px}
+#s-studies .stlist small{font-size:12px;color:var(--mute)}
+#s-studies .stfold>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+#s-studies .stfold>summary::-webkit-details-marker{display:none}
+#s-studies .stfold>summary::before{content:"▸";transition:transform .15s}
+#s-studies .stfold[open]>summary::before{transform:rotate(90deg)}
+@media(min-width:960px){#s-studies .stfold>summary{display:none}}
+#s-studies .empty{color:var(--mute);font-size:14px;padding:8px 4px}
+#s-studies .stview{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,2.4vw,28px)}
+#s-studies .sthead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;justify-content:space-between}
+#s-studies .sthead h2{font-size:clamp(24px,3vw,32px)}
+#s-studies .kind{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#s-studies .tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+#s-studies .tags span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--card)}
+#s-studies .lead{font-size:17px;margin:10px 0 6px;max-width:80ch}
+#s-studies .stnavrow{display:flex;gap:6px}
+#s-studies .stnavrow button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer}
+#s-studies .part{border-top:1px solid var(--line);margin-top:10px}
+#s-studies .part>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:18px}
+#s-studies .part>summary::-webkit-details-marker{display:none}
+#s-studies .part>summary::before{content:"▸";font-family:Inter,system-ui,sans-serif;font-size:14px;transition:transform .15s}
+#s-studies .part[open]>summary::before{transform:rotate(90deg)}
+#s-studies .part p,#s-studies .part li{max-width:82ch;font-size:15.5px}
+#s-studies .part ul{margin:4px 0 10px;padding-left:20px;display:grid;gap:7px}
+#s-studies .ex b{font-weight:700}
+#s-studies .st{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;border:1px solid;border-radius:999px;padding:0 7px;vertical-align:1px;white-space:nowrap}
+#s-studies .st.ok{color:var(--tell)}
+#s-studies .st.src{color:var(--tell)}
+#s-studies .st.un{color:var(--mute)}
+#s-studies .st.lo{color:var(--gold)}
+#s-studies .dev{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:6px 0 10px}
+#s-studies .dev article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+#s-studies .dev h3{margin:0 0 4px;font-size:15.5px}
+#s-studies .dev p{margin:0 0 6px;font-size:14.5px}
+#s-studies .dev p b{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+#s-studies .btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+#s-studies .btn{min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;font-size:14.5px}
+#s-studies .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+#s-studies .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#s-studies table{width:100%;border-collapse:collapse;font-size:14.5px}
+#s-studies th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+#s-studies td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#s-studies table.songs{min-width:620px}
+#s-studies .tag{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid;border-radius:999px;padding:0 7px;margin-left:4px;color:var(--mute)}
+#s-studies .pills{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+#s-studies .pill{display:inline-grid;justify-items:center;min-width:40px;padding:2px 7px;border-radius:9px;border:1.5px solid var(--line);background:var(--card)}
+#s-studies .pill b{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:14px}
+#s-studies .pill.sh{border-color:var(--tell);color:var(--tell)}
+#s-studies .pill.mv{border-color:var(--gold);color:var(--gold)}
+#s-studies .foot{padding-block:10px 40px}
+#s-studies [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#s-studies *,#s-studies *::before,#s-studies *::after{transition:none!important}}
 /* ---- about ---- */
 #s-about{color-scheme:light dark;
 --bg:light-dark(#f4efe8,#0f0b09);--paper:light-dark(#fffdf9,#17110e);--card:light-dark(#ffffff,#1e1713);
@@ -1372,11 +1439,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 #s-about .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;font-size:15px}
 #s-about .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 #s-about .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-#s-about .prompts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-#s-about .prompts li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-#s-about .prompts time{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);white-space:nowrap;padding-top:2px}
-#s-about .prompts blockquote{margin:0;font-size:15.5px}
-#s-about .prompts .ans{grid-column:2;font-size:13.5px;color:var(--mute)}
 #s-about .vols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
 #s-about .vols div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
 #s-about .vols b{font-family:Cinzel,Georgia,serif;font-size:18px;display:block;margin-bottom:4px}
@@ -1384,15 +1446,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 #s-about .vols .now{border-color:var(--tell);box-shadow:inset 0 0 0 1px var(--tell)}
 #s-about pre.handoff{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;max-height:520px;overflow:auto}
 #s-about .foot{padding-block:4px 40px;color:var(--mute);font-size:14px}
-@media(max-width:600px){#s-about .prompts li{grid-template-columns:minmax(0,1fr)}
-#s-about .prompts .ans{grid-column:1}}
 #s-about [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="app-bar"><div class="in">
  <a class="app-brand" href="#start">Grimoire</a>
- <nav class="app-tabs" aria-label="Sections"><a href="#start" data-tab="start">Start</a><a href="#pentatonics" data-tab="pentatonics">Pentatonics</a><a href="#modes" data-tab="modes">Modes</a><a href="#triads" data-tab="triads">Triads</a><a href="#arpeggios" data-tab="arpeggios">Arpeggios</a><a href="#sequences" data-tab="sequences">Sequences</a><a href="#tapping" data-tab="tapping">Tapping</a><a href="#auditioner" data-tab="auditioner">Auditioner</a><a href="#about" data-tab="about">About</a></nav>
+ <nav class="app-tabs" aria-label="Sections"><a href="#start" data-tab="start">Start</a><a href="#pentatonics" data-tab="pentatonics">Pentatonics</a><a href="#modes" data-tab="modes">Modes</a><a href="#triads" data-tab="triads">Triads</a><a href="#arpeggios" data-tab="arpeggios">Arpeggios</a><a href="#sequences" data-tab="sequences">Sequences</a><a href="#tapping" data-tab="tapping">Tapping</a><a href="#auditioner" data-tab="auditioner">Auditioner</a><a href="#studies" data-tab="studies">Studies</a><a href="#about" data-tab="about">About</a></nav>
  <button type="button" class="app-now" id="gJump" aria-label="Change the key, scale, guitar or tuning"></button>
  <button type="button" class="app-stop" id="gStop" aria-label="Stop all sound">■ Stop</button>
 </div></header>
@@ -1409,47 +1469,59 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 <main id="app">
 <section class="sec" id="s-start" data-sec="start" hidden>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Built with Claude, one volume at a time</p>
+ <p class="eyebrow">A playable fretboard reference</p>
  <h1>Guitar Grimoire</h1>
- <p class="sub">Pentatonics, modes, triads, arpeggios, sequences and tapping for 6- and 7-string guitar, drawn the way a teacher would, in any key, any of 34 scales and seven tunings, with an auditioner for your own progressions. Every diagram plays, over a chord or a drone if you like.</p>
+ <p class="sub">Pentatonics, modes, triads, arpeggios, sequences and tapping for 6- and 7-string guitar, drawn the way a teacher would draw them, in any key, 34 scales and seven tunings. Every diagram plays, over a chord, a drone or your own loop.</p>
  <p id="now"></p>
 </div></header>
 <div class="wrap">
+ <h2 class="sh">Find a sound</h2>
+ <p class="cap">Where each kind of sound is worked out. Everything follows the key and scale in the settings bar.</p>
+ <ul class="find">
+  <li><div><b>Dark, but not plain minor</b><span>Each mode is one note, one fret, from its neighbour.</span></div><nav aria-label="Dark, but not plain minor"><a href="#ladder">Modes · brightness ladder</a><a href="#atlas">Modes · mode atlas</a></nav></li>
+
+  <li><div><b>One mode over a whole progression</b><span>Hear what a mode does to chords you already play.</span></div><nav aria-label="One mode over a whole progression"><a href="#auditioner" data-go="auditioner" data-p='{"listen": "one"}'>Auditioner · one mode</a><a href="#top">Modes · over its vamp</a></nav></li>
+
+  <li><div><b>A scale that changes with each chord</b><span>Borrowed chords and the one note that moves.</span></div><nav aria-label="A scale that changes with each chord"><a href="#auditioner" data-go="auditioner" data-p='{"listen": "follow"}'>Auditioner · follow the chords</a><a href="#borrow">Triads · borrowed triads</a></nav></li>
+
+  <li><div><b>Same root, the light changes</b><span>Pitch axis: modes swapped over a held root.</span></div><nav aria-label="Same root, the light changes"><a href="#auditioner" data-go="auditioner" data-p='{"listen": "axis"}'>Auditioner · pitch axis</a><a href="#study-parallel">Studies · parallel major and minor</a></nav></li>
+
+  <li><div><b>A loop that never quite lands</b><span>Start on IV, borrow a chord, skip the V–I.</span></div><nav aria-label="A loop that never quite lands"><a href="#borrow">Triads · borrowed triads</a><a href="#study-viva-la-vida">Studies · Coldplay</a></nav></li>
+
+  <li><div><b>Folk melody inside heavy music</b><span>Drones, double tonics, six-note scales, twin leads in 3rds.</span></div><nav aria-label="Folk melody inside heavy music"><a href="#pairs">Modes · six-note scales</a><a href="#sequences" data-go="sequences" data-p='{"pattern": "i3"}'>Sequences · 3rds</a><a href="#study-british-folk">Studies · folk</a></nav></li>
+
+  <li><div><b>Jazz vocabulary in a solo</b><span>Triad pairs, symmetric scales, outside-in moves.</span></div><nav aria-label="Jazz vocabulary in a solo"><a href="#pairs">Modes · triad pairs</a><a href="#exotic">Modes · symmetric scales</a><a href="#study-prog-solo">Studies · prog-metal soloing</a></nav></li>
+
+  <li><div><b>Chords that aren't power chords</b><span>9ths, 11ths, sus and 4ths grips, triads on the top strings.</span></div><nav aria-label="Chords that aren't power chords"><a href="#chords">Modes · chord lab</a><a href="#triads">Triads</a><a href="#auditioner">Auditioner · colour chords</a></nav></li>
+
+  <li><div><b>Wide, open lead lines</b><span>Skipped strings, spread voicings, 6ths.</span></div><nav aria-label="Wide, open lead lines"><a href="#arpeggios" data-go="arpeggios" data-p='{"sys": "skip"}'>Arpeggios · string skipping</a><a href="#arpeggios" data-go="arpeggios" data-p='{"sys": "spread"}'>Arpeggios · spread triads</a><a href="#sequences" data-go="sequences" data-p='{"pattern": "i6"}'>Sequences · 6ths</a></nav></li>
+
+  <li><div><b>Fast lines that aren't a scale run</b><span>A pattern walked through the box, sweeps, taps.</span></div><nav aria-label="Fast lines that aren't a scale run"><a href="#sequences" data-go="sequences" data-p='{"pattern": "g6"}'>Sequences · groups of 6</a><a href="#arpeggios" data-go="arpeggios" data-p='{"sys": "sweep"}'>Arpeggios · sweeps</a><a href="#runs">Tapping · taps in runs</a></nav></li>
+
+  <li><div><b>Clean, ringing, post-rock textures</b><span>Tremolo over a held bass, two-hand textures.</span></div><nav aria-label="Clean, ringing, post-rock textures"><a href="#auditioner" data-go="auditioner" data-p='{"style": "tremolo"}'>Auditioner · tremolo backing</a><a href="#texture">Tapping · two-hand textures</a></nav></li>
+ </ul>
  <h2 class="sh">The tabs</h2>
  <div class="vols">
-  <a class="vol" href="#pentatonics"><span class="num">Volume 0 · the base</span><h3>Pentatonics &amp; CAGED</h3><p>Octave shapes and the five CAGED frames, the five pentatonic boxes, and every other scale as a pentatonic box plus two notes.</p></a>
-  <a class="vol" href="#modes"><span class="num">Volume I</span><h3>Modes</h3><p>The brightness ladder, 34 scales in four box types, chord grips, triad pairs, the solo toolkit, "Passer", Govan and the genre map.</p></a>
-  <a class="vol" href="#triads"><span class="num">Volume II</span><h3>Triads</h3><p>Every triad as three-string strips up the neck: the key's triads, borrowed ones or any triad you name.</p></a>
-  <a class="vol" href="#arpeggios"><span class="num">Volume II, part 2</span><h3>Arpeggios</h3><p>Sweep shapes on 3 to 7 strings, the five CAGED positions, inversions up the neck, string skipping and spread triads.</p></a>
-  <a class="vol" href="#sequences"><span class="num">New</span><h3>Sequences</h3><p>Groups of 3, 4 and 6 and intervals from 3rds to 6ths through pentatonic, CAGED and three-per-string boxes.</p></a>
-  <a class="vol" href="#tapping"><span class="num">Volume III</span><h3>Tapping</h3><p>Taps in scale runs and on sweeps, string-skipping and two-hand arpeggios, octave and harmonic taps, clean two-hand textures.</p></a>
-  <a class="vol" href="#auditioner"><span class="num">The auditioner</span><h3>Auditioner</h3><p>Your own progression from the key's chords, colour chords, moves or any chord, looped under a line from the scale or the chord.</p></a>
-  <a class="vol" href="#about"><span class="num">Colophon</span><h3>About</h3><p>Your prompts, verbatim, with what each one produced; the roadmap; a handoff for other LLMs.</p></a>
+  <a class="vol" href="#pentatonics"><span class="num">Foundation</span><h3>Pentatonics &amp; CAGED</h3><p>Octave shapes, the five CAGED frames and the five pentatonic boxes; every other scale as a pentatonic box plus its changes.</p></a>
+  <a class="vol" href="#modes"><span class="num">Scales</span><h3>Modes</h3><p>The brightness ladder, 34 scales in four box types, chord grips and triad pairs. The mode you pick here is the scale for every tab.</p></a>
+  <a class="vol" href="#triads"><span class="num">Chords</span><h3>Triads</h3><p>Every triad as three-string strips up the neck: the key's triads, borrowed ones or any triad. Try one in a bar of your loop.</p></a>
+  <a class="vol" href="#arpeggios"><span class="num">Chords</span><h3>Arpeggios</h3><p>Sweep shapes on 3 to 7 strings, CAGED positions, inversions up the neck, string skipping and spread triads.</p></a>
+  <a class="vol" href="#sequences"><span class="num">Technique</span><h3>Sequences</h3><p>Groups of 3, 4 and 6 and intervals from 3rds to 6ths through pentatonic, CAGED and three-per-string boxes.</p></a>
+  <a class="vol" href="#tapping"><span class="num">Technique</span><h3>Tapping</h3><p>Taps in scale runs and on sweeps, string-skipping and two-hand arpeggios, octave and harmonic taps, two-hand textures.</p></a>
+  <a class="vol" href="#auditioner"><span class="num">Listening</span><h3>Auditioner</h3><p>Your progression, typed or built from the key. Hear one mode over it, a scale that follows each chord, or modes over a held root.</p></a>
+  <a class="vol" href="#studies"><span class="num">In practice</span><h3>Studies</h3><p>Styles, artists and songs taken apart, with sources: what you hear, the device behind it, how to play it.</p></a>
+  <a class="vol" href="#about"><span class="num">Reference</span><h3>About</h3><p>How the tool works, what it keeps in your browser, and where the documentation lives.</p></a>
  </div>
- <h2 class="sh">Find a sound</h2>
- <p class="cap">Where in the grimoire each kind of sound is worked out. Everything follows the key and scale in the settings bar.</p>
- <ul class="find">
-  <li><div><b>Dark, but not plain minor</b><span>Each mode is one note, one fret, from its neighbour.</span></div><nav aria-label="Dark, but not plain minor"><a href="#ladder">Modes · the brightness ladder</a><a href="#atlas">Modes · mode atlas</a></nav></li>
-  <li><div><b>Same root, the light changes</b><span>Major and minor on one root, flipped for a whole section.</span></div><nav aria-label="Same root, the light changes"><a href="#genres">Modes · genre map: parallel major/minor</a><a href="#auditioner">Auditioner · borrowed chords</a></nav></li>
-  <li><div><b>A loop that never quite lands</b><span>Starting on IV, borrowed chords, no V–I.</span></div><nav aria-label="A loop that never quite lands"><a href="#genres">Modes · genre map: Viva la Vida, OK Computer</a><a href="#triads">Triads · borrow</a></nav></li>
-  <li><div><b>Folk melody inside heavy music</b><span>Drones, double tonics, open 4ths and 5ths, twin leads in 3rds.</span></div><nav aria-label="Folk melody inside heavy music"><a href="#genres">Modes · genre map: folk and folk-metal</a><a href="#sequences">Sequences · 3rds</a></nav></li>
-  <li><div><b>An exotic line over a plain riff</b><span>One root held, the scale over it changed.</span></div><nav aria-label="An exotic line over a plain riff"><a href="#passer">Modes · "Passer"</a><a href="#exotic">Modes · exotic and symmetric scales</a></nav></li>
-  <li><div><b>Jazz vocabulary in a metal solo</b><span>Triad pairs, hexatonics, outside-in moves.</span></div><nav aria-label="Jazz vocabulary in a metal solo"><a href="#solo">Modes · solo toolkit</a><a href="#pairs">Modes · triad pairs</a><a href="#govan">Modes · Govan</a></nav></li>
-  <li><div><b>Chords that aren't power chords</b><span>9ths, 11ths, sus and 4ths grips, triads on the top strings.</span></div><nav aria-label="Chords that aren't power chords"><a href="#chords">Modes · chord lab</a><a href="#triads">Triads</a><a href="#auditioner">Auditioner · colour chords</a></nav></li>
-  <li><div><b>Wide, open lead lines</b><span>Skipped strings, spread voicings, 6ths.</span></div><nav aria-label="Wide, open lead lines"><a href="#arpeggios">Arpeggios · string skipping, spread triads</a><a href="#sequences">Sequences · 6ths</a></nav></li>
-  <li><div><b>Fast lines that aren't a scale run</b><span>A pattern walked through the box, sweeps, taps.</span></div><nav aria-label="Fast lines that aren't a scale run"><a href="#sequences">Sequences</a><a href="#arpeggios">Arpeggios · sweeps</a><a href="#tapping">Tapping</a></nav></li>
-  <li><div><b>Clean, ringing, post-rock textures</b><span>Tremolo over a held bass, two-hand textures.</span></div><nav aria-label="Clean, ringing, post-rock textures"><a href="#auditioner">Auditioner · tremolo backing</a><a href="#tapping">Tapping · two-hand textures</a></nav></li>
- </ul>
 </div>
 <footer class="wrap foot">
- <p>How this was built, and how to pick it up: the About tab and <a href="https://github.com/rohandang-alpha/guitar-grimoire/blob/main/HANDOFF.md">the handoff</a> · source on <a href="https://github.com/rohandang-alpha/guitar-grimoire">GitHub</a>.</p>
+ <p>Documentation for anyone continuing this tool, person or model: <a href="https://github.com/rohandang-alpha/guitar-grimoire/blob/main/DOCUMENTATION.md">DOCUMENTATION.md</a> · source on <a href="https://github.com/rohandang-alpha/guitar-grimoire">GitHub</a>.</p>
 </footer>
 </section>
 <section class="sec" id="s-pentatonics" data-sec="pentatonics" hidden>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Volume 0 · the base</p>
+ <p class="eyebrow">Foundation</p>
  <h1>Pentatonics &amp; CAGED</h1>
- <p class="sub">Where the roots sit, the five pentatonic boxes, and how every other scale here is one of those boxes plus two notes. Everything follows the settings bar above; the applied material is in the other tabs.</p>
+ <p class="sub">Where the roots sit, the five pentatonic boxes, and how every other scale here grows from one of those boxes: a seven-note scale is a box plus two notes, and the six- and eight-note scales add one or three. Everything follows the settings bar above; the applied material is in the other tabs.</p>
 </div></header>
 
 <div class="wrap layout one">
@@ -1491,7 +1563,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   </section>
 
   <section class="psec" id="grow">
-   <h2><span class="num">3</span><span id="growTitle">Your scale is a pentatonic plus two notes</span></h2>
+   <h2><span class="num">3</span><span id="growTitle">Your scale grown from a pentatonic</span></h2>
    <div class="formula" id="formula"></div>
    <div class="duo">
     <div><h3>The theory</h3><p id="growTheory"></p></div>
@@ -1513,7 +1585,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 
   <section class="psec" id="table">
    <details class="tbox" id="allBox">
-    <summary>All 34 scales as a pentatonic plus two notes</summary>
+    <summary>All 34 scales grown from a pentatonic</summary>
     <p class="cap">Tap a scale to load it into sections 3 and 4. "Moves" is a pentatonic note the scale doesn't have, shifted one fret to the scale note beside it.</p>
     <div class="tw" id="allTable"></div>
    </details>
@@ -1541,8 +1613,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 <header class="hero" id="top">
  <div class="wrap hgrid">
   <div class="ttl">
-   <h1>Modal Harmony Grimoire</h1>
-   <p class="sub">Volume I. Your Dec 6 theory thread, rebuilt: audited against Muse's two drafts, corrected, drawn on your 6- and 7-string, and playable.</p>
+   <h1>Modes</h1>
+   <p class="sub">Every scale as a one-fret move from its neighbour: the brightness ladder, 34 scales in four box types on 6- and 7-string, chord grips, and triad pairs. Pick a mode here, on the ladder or in the atlas: it becomes the scale for every tab.</p>
   </div>
   <div class="hset">
    <div class="ctrls" id="settings">
@@ -1550,7 +1622,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
     <div class="ctl"><span>Labels</span><div class="segs" id="setLab" role="group" aria-label="Dot labels"></div></div>
     <div class="ctl"><span>Sound</span><div class="segs" id="setTone" role="group" aria-label="Sound"></div></div>
    </div>
-   <p class="hint">Key, scale, guitar and tunings come from the settings bar at the top, and so does what the ▶ buttons play over. Here: draw the guitar you picked or both, label dots by degree or note name, clean or driven sound. Tap any dot or chord to hear it; on an iPhone, sound needs the silent switch off.</p>
+   <p class="hint">Key, scale, guitar and tuning come from the settings bar at the top; the ladder and the atlas change the same scale. Here: draw the guitar you picked or both, label dots by degree or note name, clean or driven sound. Tap any dot or chord to hear it; on an iPhone, sound needs the silent switch off.</p>
   </div>
   <div class="axis">
    <div class="axisfig"><div class="fig" id="heroFig"></div><p class="figcap" id="heroInst"></p></div>
@@ -1560,8 +1632,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
     <p id="rungMeta"></p>
     <div class="ladderctl"><button type="button" class="btn" data-act="brighter" aria-label="Brighter">◀</button><input type="range" id="rung" min="0" max="6" step="1" value="4" aria-label="Brightness ladder"><button type="button" class="btn" data-act="darker" aria-label="Darker">▶</button></div>
     <div id="rungTicks"><button type="button" data-rung="0">Lyd</button><button type="button" data-rung="1">Ion</button><button type="button" data-rung="2">Mix</button><button type="button" data-rung="3">Dor</button><button type="button" data-rung="4">Aeo</button><button type="button" data-rung="5">Phr</button><button type="button" data-rung="6">Loc</button></div>
-    <div class="btns"><button type="button" class="btn pri" data-act="heroScale">▶ Play the scale</button><button type="button" class="btn" data-act="walk">▶ Walk the ladder</button></div>
-    <p class="hint">Hold one root, move one note one fret: that is every step of pitch axis. The gold ring is the note that just moved; the dashed ring is where it was.</p>
+    <div class="btns"><button type="button" class="btn pri" data-act="heroScale">▶ Hear the scale</button><button type="button" class="btn" data-act="vamp">▶ Over its vamp</button><button type="button" class="btn" data-act="myloop">▶ Over my loop</button><button type="button" class="btn" data-act="walk">▶ Walk the ladder</button></div>
+    <p class="hint">◀ ▶ and the mode buttons change the scale for every tab. <b>Over its vamp</b> loops the mode's own chords (tonic and signature chord); <b>Over my loop</b> plays it over your progression from the Auditioner. Hold one root and move one note one fret: that is every step of pitch axis. The gold ring is the note that just moved; the dashed ring is where it was.</p>
    </div>
   </div>
  </div>
@@ -1569,22 +1641,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 
 
 <nav class="toc" aria-label="Chapters"><div class="wrap">
- <a href="#read">I · Read me</a><a href="#ladder">II · Ladder</a><a href="#atlas">III · Mode atlas</a><a href="#exotic">III+ · Exotic</a><a href="#chords">IV · Chord lab</a><a href="#pairs">V · Triad pairs</a><a href="#solo">VI · Solo tools</a><a href="#passer">VII · Passer</a><a href="#govan">VIII · Govan</a><a href="#genres">IX · Genres</a><a href="#audit">X · Audit</a><a href="#msources">Sources</a>
+ <a href="#read">Reading the diagrams</a><a href="#ladder">Brightness ladder</a><a href="#atlas">Mode atlas</a><a href="#exotic">Symmetric and exotic</a><a href="#chords">Chord lab</a><a href="#pairs">Triad pairs</a><a href="#msources">Sources</a><a href="#studies">Song studies →</a>
 </div></nav>
 
-<section class="band" id="summary"><div class="wrap">
- <h2>What changed from Muse's version</h2>
- <div class="sum">
-  <div><b>One map, not 28 boxes</b><p>Every mode sits on a brightness ladder or one fret off it, so the whole system reduces to your Aeolian box plus a short list of one-fret moves.</p></div>
-  <div><b>Drawn, not typed</b><p>Traditional five-position boxes, 3NPS, 4NPS cells and the full neck, each on your 6-string and 7-string, in any key, with chord grips that show the interval under every string.</p></div>
-  <div><b>Sixteen corrections</b><p>The avoid-note definition was backwards, the "Benighted" Dorian is a minor 9, two hexatonic formulas were wrong, and the augmented-triad, "Abasi sequence" and Passer-mode claims fail the arithmetic. Chapter X lists all of it.</p></div>
-  <div><b>New tools</b><p>A triad-pair engine (one device behind four of the thread's topics), tetrachord cells for 4NPS, a chord lab, and a harmonic-minor read of "Passer" built from your base vocabulary.</p></div>
- </div>
-</div></section>
+
 
 
 <section class="band alt" id="read"><div class="wrap">
- <h2>I · Read me: two layers, four words</h2>
+ <h2>Reading the diagrams: two layers, four words</h2>
  <p class="lede">Every idea comes twice: first in proper theory terms, then on the fretboard in rock and metal terms (frets, grips, which finger moves). Read whichever layer you need; they say the same thing.</p>
  <div class="legend" aria-label="Dot legend">
   <span><svg viewBox="0 0 24 24" aria-hidden="true"><g class="n root"><circle cx="12" cy="12" r="10"/></g></svg>Root</span>
@@ -1597,7 +1661,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
  <div class="words">
   <div><b>Tell</b><p>The characteristic note: the one note that separates a mode from its nearest neighbour on the ladder.</p><p class="g">On the neck: the note you land on the downbeat when you want the mode to be heard.</p></div>
   <div><b>Rub</b><p>An avoid note in jazz terms: a scale tone a half step above a note of the tonic chord. Held on a strong beat it clashes; passed through, or resolved down a fret, it aches.</p><p class="g">On the neck: the note one fret above a chord tone. Bend or slide off it; don't park on it.</p></div>
-  <div><b>Exit</b><p>A note outside the mode, usually the neighbour mode's tell. Muse labelled these "avoid notes"; they aren't. Playing one moves you to the next room.</p><p class="g">On the neck: the same box with one dot moved one fret.</p></div>
+  <div><b>Exit</b><p>A note outside the mode, usually the neighbour mode's tell. Playing one moves you to the next room.</p><p class="g">On the neck: the same box with one dot moved one fret.</p></div>
   <div><b>Axis</b><p>The held root every mode is measured against: Satriani's pitch axis.</p><p class="g">On the neck: the open string, the pedal, the note the bass sits on.</p></div>
  </div>
  <h3>Intervals as frets</h3>
@@ -1618,14 +1682,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
    <tr><td>8</td><td>12</td><td>two strings up, two frets up (three across the G–B pair)</td><td>octave</td></tr>
   </tbody></table></div>
  <div class="duo">
-  <div class="th"><h4>Conventions</h4><p>Roman numerals are measured against the major scale on the same root: in E minor, C is ♭VI and D is ♭VII. Capitals are major, lowercase minor, ° diminished, + augmented. (Muse mixed systems in one line: "i–VI–iv–i plus D as ♭VII".)</p><p>Your stated base: Aeolian, harmonic minor, Phrygian dominant. Nothing here replaces them; everything is measured as a fret-move from them.</p></div>
+  <div class="th"><h4>Conventions</h4><p>Roman numerals are measured against the major scale on the same root: in E minor, C is ♭VI and D is ♭VII. Capitals are major, lowercase minor, ° diminished, + augmented.</p><p>Three common starting points, Aeolian, harmonic minor and Phrygian dominant, anchor the rest: everything else is measured as a one-fret move from a scale you already play.</p></div>
   <div class="gt"><h4>Box types</h4><p><b>Positions</b> are the traditional one-position shapes: 2–3 notes per string, five per scale, the CAGED windows. <b>3NPS</b> keeps three notes on every string, seven boxes per mode. <b>4NPS</b> is a two-string octave cell (lower half on one string, upper half on the next) that chains diagonally up the neck.</p><p>On the 7-string, each box is the 6-string box on the top six strings plus the 7th string, so you never learn a second shape. In Drop A the 7th-string notes sit two frets higher.</p></div>
  </div>
 </div></section>
 
 
 <section class="band" id="ladder"><div class="wrap">
- <h2>II · The brightness ladder: every mode is one fret from its neighbour</h2>
+ <h2>The brightness ladder: every mode is one fret from its neighbour</h2>
  <div class="duo">
   <div class="th"><h4>Theory</h4><p>The seven major-scale modes are usually taught as rotations of one parent (C major from C, from D, from E…). True, and nearly useless over a pedal, because the parent changes every time the root stays put. Hold the root still instead and the modes line up by brightness: Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian.</p><p>Each step down flattens exactly one note by a half step, always in the same order: ♯4, 7, 3, 6, 2, 5. Each newly flattened note is a fifth below the last, so neighbours share six of seven notes. Flatten the root itself and you land on Lydian a half step lower: the ladder is a loop.</p></div>
   <div class="gt"><h4>On the fretboard</h4><p>Lydian → Ionian: the ♯4 drops a fret. Ionian → Mixolydian: the note one fret under the octave drops to two under. Mixolydian → Dorian: the major 3rd drops a fret, the biggest mood change on the ladder. Dorian → Aeolian: the 6 drops from two frets above the 5th to one. Aeolian → Phrygian: the 2 drops to one fret above the root. Phrygian → Locrian: the 5th drops a fret and the power chord becomes a tritone.</p></div>
@@ -1637,7 +1701,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
  <ul class="nudges" id="nudges"></ul>
  <h3>Hexatonics fall out for free</h3>
  <div class="duo">
-  <div class="th"><h4>Theory</h4><p>Two ladder neighbours disagree on exactly one note. Leave that note out and the six-note scale fits both modes. That is the whole logic of the Celtic gapped scales, and it fixes two rows of Muse's table (its Lydian/Ionian row kept the ♯4; its Phrygian/Locrian row kept the ♭5 and dropped the ♭2).</p></div>
+  <div class="th"><h4>Theory</h4><p>Two ladder neighbours disagree on exactly one note. Leave that note out and the six-note scale fits both modes. That is the whole logic of the Celtic gapped scales.</p></div>
   <div class="gt"><h4>On the fretboard</h4><p>Drop the one dot that moves between two modes and you can't be wrong over either. The line stays modal and a little ambiguous, like a drone tune. This is also Per Nilsson's "diatonic omission" idea: skip the note that would force a decision.</p></div>
  </div>
  <div id="hexTable"></div>
@@ -1645,8 +1709,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 
 
 <section class="band alt" id="atlas"><div class="wrap">
- <h2>III · Mode atlas: 34 scales on your instruments</h2>
- <p class="lede">Pick a mode or scale. Boxes redraw in your key and tunings. Positions are the five traditional boxes; 3NPS starts once from every scale note; 4NPS shows the two-string octave cell and its chain; the full neck lights one position against every note. Harmonic major and its modes are the fourth family; the fifth holds the symmetric and exotic scales (chapter III+).</p>
+ <h2>Mode atlas: 34 scales on your instruments</h2>
+ <p class="lede">Pick a mode or scale. Boxes redraw in your key and tunings. Positions are the five traditional boxes; 3NPS starts once from every scale note; 4NPS shows the two-string octave cell and its chain; the full neck lights one position against every note. Harmonic major and its modes are the fourth family; the fifth holds the symmetric and exotic scales (further down this tab).</p>
  <div class="tabs" id="famTabs" role="group" aria-label="Scale family"></div>
  <div class="tabs" id="modeChips" role="group" aria-label="Mode"></div>
  <div class="plate">
@@ -1655,7 +1719,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
    <div class="tabs small" id="viewTabs" role="group" aria-label="Box type"></div>
    <div class="tabs small" id="posStep" role="group" aria-label="Position"></div>
    <div id="atlasFigs"></div>
-   <div class="btns"><button type="button" class="btn pri" data-act="modeScale">▶ Play the scale</button></div>
+   <div class="btns"><button type="button" class="btn pri" data-act="shape">▶ Hear this shape</button><button type="button" class="btn" data-act="modeScale">▶ Hear the scale</button><button type="button" class="btn" data-act="vamp">▶ Over its vamp</button><button type="button" class="btn" data-act="myloop">▶ Over my loop</button></div>
    <div class="golinks" id="mLinks"></div>
   </div>
   <div>
@@ -1664,8 +1728,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
     <div class="th"><h4>Theory</h4><p id="mTheory"></p></div>
     <div class="gt"><h4>On the fretboard</h4><p id="mGuitar"></p><p><b>Use:</b> <span id="mUse"></span></p></div>
    </div>
-   <h4 style="margin:14px 0 6px">From the thread</h4>
-   <ul class="exs" id="mEx"></ul>
+   <p class="cap" id="mEx"></p>
   </div>
  </div>
  <h3>Chords under the mode</h3>
@@ -1681,7 +1744,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 
 
 <section class="band" id="exotic"><div class="wrap">
- <h2>III+ · Outside the four families: symmetric and exotic scales</h2>
+ <h2>Outside the four families: symmetric and exotic scales</h2>
  <p class="lede">Six more scales, now in the atlas above under "Exotic and symmetric", with every box on your 6- and 7-string. Two from your list were already there: half-diminished is Locrian ♮2 (melodic-minor family, with plain Locrian beside it) and Super Locrian is Altered.</p>
  <h3>Which scale over which chord</h3>
  <div class="scroll"><table class="quick c2s stack"><thead><tr><th>Chord</th><th>Scale</th><th>Why it fits</th><th>On the neck</th></tr></thead><tbody>
@@ -1716,7 +1779,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 
 
 <section class="band" id="chords"><div class="wrap">
- <h2>IV · Chord lab: grips with the interval under every string</h2>
+ <h2>Chord lab: grips with the interval under every string</h2>
  <p class="lede">Each grip is drawn for the 6-string and again for the 7-string, where the root moves down a string and the shape adjusts for where the G–B kink now falls. Red is the root, teal the colour tones (9, 11, ♯11, 13 and the altered notes). Grips spanning four or more frets are marked as stretches. Everything follows the key at the top.</p>
  <div id="chordLab"></div>
  <h3 class="grp">Open strings are already a chord</h3>
@@ -1725,14 +1788,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   <div class="gt"><h4>On the fretboard</h4><p>That is why open-string drones sound the way they do in Opeth's acoustic passages and under Cantrell's ringing B and E strings: you're strumming stacked 4ths over a low root. Add the F♯ (2nd fret, high E) and you have the complete Em11. In D standard every name drops a whole step.</p></div>
  </div>
  <div id="openChords"></div>
- <p class="cap">The m9 grip is the correction to Muse's "Benighted" note: G, B, D, F♯ over an open E is Em9. The F♯ is the 9th; a Dorian 6th over E would be C♯.</p>
+ <p class="cap">G, B, D and F♯ over an open E is Em9: the F♯ is the 9th, not a mode's tell (a Dorian 6th over E would be C♯).</p>
 </div></section>
 
 
 <section class="band alt" id="pairs"><div class="wrap">
- <h2>V · The hexatonic engine: two triads, one missing note</h2>
+ <h2>Triad pairs and six-note scales: two triads, one missing note</h2>
  <div class="duo">
-  <div class="th"><h4>Theory</h4><p>Two triads whose roots are a whole step apart share no notes, so together they spell six: a seven-note scale with one note missing. Two major triads a whole step apart are always IV and V of some major key, and the missing note is that key's 3rd. Where the pair sits over your bass decides the mode; the missing note decides what stays ambiguous.</p><p>Celtic "two triads a tone apart", Premier Guitar's F + G over Dm7, Plini's Lydian lines, Per Nilsson's six-note altered sound and the set GearStrings called the "Abasi sequence" are all this one device. Muse filed them as four separate topics.</p></div>
+  <div class="th"><h4>Theory</h4><p>Two triads whose roots are a whole step apart share no notes, so together they spell six: a seven-note scale with one note missing. Two major triads a whole step apart are always IV and V of some major key, and the missing note is that key's 3rd. Where the pair sits over your bass decides the mode; the missing note decides what stays ambiguous.</p><p>Celtic "two triads a tone apart", Premier Guitar's F + G over Dm7, Plini's Lydian lines, Per Nilsson's six-note altered sound and the set GearStrings called the "Abasi sequence" are all this one device.</p></div>
   <div class="gt"><h4>On the fretboard</h4><p>On the top three strings, a major triad moved up two frets is the major triad a whole step up, so a pair is one grip played in two places. Alternate them, then switch inversions. Over a pedal the listener hears the mode; you're only moving one shape.</p><p>It's also the anchor rule built in: two cells repeating and sequencing, not a new group every bar.</p></div>
  </div>
  <div class="tabs small" id="pairChips" role="group" aria-label="Triad pair"></div>
@@ -1742,248 +1805,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
  <div id="pairFigs"></div>
  <div class="btns"><button type="button" class="btn pri" data-act="pairPlay">▶ Play the pair</button></div>
  <div class="scroll" id="pairTable"></div>
- <div class="callout"><b class="h">The six-note "super Locrian" you kept seeing</b><p>Over A7, E♭ and F triads give A, B♭, C, E♭, F, G: the altered scale minus C♯, the chord's own 3rd. E♭ and F are IV and V of both B♭ major and B♭ melodic minor, so the pair leaves out exactly the note that decides between them (D or D♭), and the A7 underneath supplies it. Muse reports a Per Nilsson reel voicing these triads; I couldn't verify the post itself, but the mechanism holds either way.</p><p style="margin:0">The "Abasi sequence" (E G♯ B C♯ F♯ A) is E + F♯m: E major without its 7th, the Ionian/Mixolydian hexatonic. It can't come from E Lydian ♯2 plus E Phrygian dominant (F♯ is in neither), and G♯–A is a half step, so "no half-step adjacency" is false too.</p></div>
-</div></section>
-
-
-<section class="band" id="solo"><div class="wrap">
- <h2>VI · Prog-metal solo toolkit: jazz vocabulary, metal context</h2>
- <p class="lede">In jazz the band plays changes and the soloist outlines them. In prog metal the band often holds a riff, a pedal or an odd-meter ostinato, and the solo implies the harmony.</p>
- <p class="scope"><b>Your correction stands (Dec 6, 07:49):</b> nobody is soloing over one power chord for a whole solo. Pitch axis lives in two-to-four-bar loops, or a short chord loop that keeps coming back, with the solo changing colour one note at a time while the backing moves.</p>
- <div class="cards">
-  <article class="card"><h3>1 · Pitch axis</h3><dl>
-   <dt>Theory</dt><dd>Keep the root, change the mode over it, one note at a time. Satriani's "Not of This Earth" (1986) cycles Emaj13, Em7♯5, Emaj13, E7sus4 over an E axis: E Lydian, E Aeolian, E Lydian, E Mixolydian.</dd>
-   <dt>On the neck</dt><dd class="g">Use the ladder: find the one fret that changes and put it on a strong beat. Over a power chord there's no 3rd, so your line decides major or minor.</dd>
-   <dt>Drill</dt><dd>Two-bar loop on your root. Same four-note motif three times: Aeolian; then the 6 up a fret (Dorian); then the 2 down a fret (Phrygian). If you need a new lick to keep it interesting, you've drifted into Gary Thomas territory.</dd></dl>
-   <div class="btns"><button type="button" class="btn" data-prog="Emaj13 Em7#5 Emaj13 E7sus4" data-bpm="88" data-beats="4" data-reps="1">▶ The Satriani changes</button></div></article>
-  <article class="card"><h3>2 · Chord tones as skeleton</h3><dl>
-   <dt>Theory</dt><dd>Govan's method, from the "Remember When" analysis: start and end phrases on the chord's arpeggio at each change; scale tones connect chord tones.</dd>
-   <dt>On the neck</dt><dd class="g">Arpeggio shapes are the landing pads; the box is the road between them.</dd>
-   <dt>Drill</dt><dd>Play a loop using chord tones only, then add one passing note between each pair.</dd></dl></article>
-  <article class="card"><h3>3 · Chromatic approach</h3><dl>
-   <dt>Theory</dt><dd>Bend or slide into a chord tone from a fret away. The dissonance resolves at once, so it reads as expression rather than error. Never hold the outside note.</dd>
-   <dt>On the neck</dt><dd class="g">Over a major chord: ♭3→3, ♯4→5, ♭7→7. Over a minor chord: 2→♭3 (bend), ♭5→5, 7→8. It's your Phrygian ♭2→R move, aimed at chord tones.</dd>
-   <dt>Drill</dt><dd>Over one held chord, approach each chord tone from a fret below, then from a fret above.</dd></dl></article>
-  <article class="card"><h3>4 · One note, one chord</h3><dl>
-   <dt>Theory</dt><dd>Visit a scale for one chord, play only the note that defines it, go home: G harmonic minor for a beat (F♯ over F♯dim7), F Mixolydian for a bar (E♭ over E♭).</dd>
-   <dt>On the neck</dt><dd class="g">Your Phrygian-dominant habit, shrunk to a beat.</dd>
-   <dt>Drill</dt><dd>In a minor loop, raise the ♭7 a fret only while the V chord sounds.</dd></dl></article>
-  <article class="card"><h3>5 · Melodic-minor colour, two bars</h3><dl>
-   <dt>Theory</dt><dd>Lydian dominant over a 7th chord that isn't resolving (♭VI7, ♭II7, ♭VII7); altered over V7 for one bar; then back to Aeolian. The short lift is the story, not a 32-bar jazz chorus.</dd>
-   <dt>On the neck</dt><dd class="g">Lydian dominant = Mixolydian with the 4 up a fret. Altered = the melodic-minor box one fret above the root.</dd>
-   <dt>Drill</dt><dd>E Aeolian over Em for two bars, C Lydian dominant over C7 for two (the Rick Graham example), repeat.</dd>
-   <dt>Classical use</dt><dd>Raised 6 and 7 on the way up, natural minor on the way down: chapter III+, "Melodic minor, up and down".</dd></dl>
-   <div class="btns"><button type="button" class="btn" data-prog="Em Em C7 C7" data-bpm="100" data-beats="4" data-reps="2">▶ Em to C7</button></div></article>
-  <article class="card"><h3>6 · Triad pairs</h3><dl>
-   <dt>Theory</dt><dd>Two triads a whole step apart, six notes, one deliberate gap (chapter V).</dd>
-   <dt>On the neck</dt><dd class="g">One grip, two places, two frets apart.</dd>
-   <dt>Drill</dt><dd>♭III + IV over a minor pedal, four notes each, switching inversion every bar.</dd></dl></article>
-  <article class="card"><h3>7 · Intervallic shells</h3><dl>
-   <dt>Theory</dt><dd>Skip scale steps to get wide intervals from a chord's guide tones. E–A♯–D–G♯ over E is R–♯11–♭7–3, an E7♯11 shell: Lydian dominant. Muse called it a quartal symmetrical stack of three augmented 4ths, but the middle interval (A♯ to D) is four semitones, so it's neither.</dd>
-   <dt>On the neck</dt><dd class="g">A true quartal stack is your open strings: E–A–D–G. Shells sweep cleanly across string sets because they skip the clutter.</dd></dl></article>
-  <article class="card"><h3>8 · Symmetry pivots</h3><dl>
-   <dt>Theory</dt><dd>An augmented triad splits the octave into three major 3rds, so moving it four frets gives the same three notes (C+ = E+ = G♯+); Muse said they "share two notes". Its power is in resolution: each note can act as the raised 5th of a different major chord, so one shape leads three ways. A dim7 repeats every three frets; lower any one note a fret and it becomes a dominant 7th in one of four keys.</dd>
-   <dt>On the neck</dt><dd class="g">Slide aug shapes in 4-fret steps and dim7 shapes in 3-fret steps for free tension, then resolve by one fret.</dd>
-   <dt>Scales to match</dt><dd>Whole tone over 7♯5 and augmented chords, diminished whole-half over dim7, half-whole over 7♭9: chapter III+.</dd></dl></article>
-  <article class="card"><h3>9 · Chromatic mediants and slides</h3><dl>
-   <dt>Theory</dt><dd>Two chords of the same quality with roots a 3rd apart and one shared note sound cinematic: unexpected but connected. Govan's "Fives": Am11 → Fm11 (common tone C). Rick Graham's Em → C7 is the same distance. Passer's Fm → E keeps A♭/G♯ and slides the other two notes down a fret (neo-Riemannian "slide").</dd>
-   <dt>On the neck</dt><dd class="g">Find the common tone and hold it across the change: that's your bridge.</dd></dl>
-   <div class="btns"><button type="button" class="btn" data-prog="Am11 Fm11 Dbmaj7#11" data-bpm="96" data-beats="4" data-reps="2">▶ The "Fives" chords</button></div></article>
-  <article class="card"><h3>10 · Story arc and the anchor rule</h3><dl>
-   <dt>Theory</dt><dd>Kui's reading of Petrucci's "The Spirit Carries On": fewer, lower notes; then more and higher toward the climax; then back down. Gary Thomas's Exile's Gate performance is the counter-example from your Berklee memory: groups that never repeat long enough to become a hook turn tension into texture. Pitch axis works because the axis repeats.</dd>
-   <dt>On the neck</dt><dd class="g">Write the music behind the solo first (the Wichers point): a pedal, a chromatic mediant, a return. A simple line over moving harmony sounds composed.</dd></dl></article>
- </div>
-</div></section>
-
-
-<section class="band alt" id="passer"><div class="wrap">
- <h2>VII · Katatonia, "Passer": a harmonic-minor read</h2>
- <p class="lede">Your hypothesis: a fairly straightforward riff with an exotic solo on top, and pitch axis is how. Here is what the sources establish, where Muse's reading breaks, and a reading that fits the transcribed chords.</p>
- <div class="facts">
-  <div><h4>Established (from the thread's sources)</h4><ul>
-   <li>Track 12 on <i>The Fall of Hearts</i> (2016); solo credited to Roger Öjersson, who also has the solos on "Takeover" and "Serac".</li>
-   <li>A Patreon transcription (Daniel Martinez) labels the intro solo over a repeating (Fm)–(E)–(F) cycle; later sections are labelled D5, E5, F5 and B5.</li>
-   <li>Tuning is unresolved: sources disagree. No published modal analysis was found. ChordU's automated reading (F minor) is low authority.</li></ul></div>
-  <div><h4>Muse's read, and the problem</h4><p style="font-size:15px">Muse suggested Öjersson moves through F Aeolian, F Phrygian (G♭), F harmonic minor and F Dorian over the same root. Check them against the transcription's own chords: the E-major chord holds E♮ and B♮, which clash with the E♭ and B♭ in F Aeolian, Phrygian and Dorian; the F-major chord's A♮ clashes with Aeolian and Phrygian's A♭. Those modes can't all be what's sounding over those chords.</p></div>
- </div>
- <h3>My read (ear-level hypothesis, built only on the transcription's labels)</h3>
- <div class="facts"><div style="grid-column:1/-1"><ol>
-  <li><b>One collection holds all three chords.</b> Fm (F A♭ C), E (E G♯ B) and F (F A C) all sit inside A harmonic minor, which is E Phrygian dominant: your base vocabulary. Heard from F, that collection is F Lydian ♯2 (F G♯ A B C D E), and its signature chord is exactly E major, the triad a half step below the root.</li>
-  <li><b>Lydian ♯2 holds both thirds.</b> G♯ is A♭, so the scale has F minor's 3rd and F major's 3rd at once: the Fm ⇄ F flip without leaving the scale.</li>
-  <li><b>Every change is one-fret voice leading.</b> Fm → E keeps A♭/G♯ and moves F and C down a fret; E → F moves every voice up a fret; F → Fm drops one note a fret. The ladder principle, applied to chords.</li>
-  <li><b>The chord tones leave one slot open.</b> F, G♯, A, B, C, E are six notes; the seventh is the soloist's call. D completes A harmonic minor; leaving it out keeps the hexatonic ambiguity (the omission idea again).</li>
-  <li><b>The later riffs mostly stay put.</b> D5, E5 and F5 are all inside A harmonic minor (E5–F5 is the Phrygian-dominant half step). B5 brings F♯, which is outside it, so the harmony moves there; that needs the audio.</li></ol></div></div>
- <h3>Passer lab</h3>
- <div class="plab"><label class="ctl"><span style="color:var(--mute);font-size:13px">Axis root</span><select id="pRoot" aria-label="Axis root"></select></label><div><span style="color:var(--mute);font-size:13px;display:block">Chord</span><div class="tabs small" id="pChords" role="group" aria-label="Passer chord" style="margin:0"></div></div></div>
- <p id="pScale"></p>
- <div id="pFigs"></div>
- <div class="btns"><button type="button" class="btn pri" data-act="passerLoop">▶ Loop the three chords</button></div>
- <p class="cap">The loop plays minor i, the major triad a half step below, then major I (approximate rhythm, one bar each, I held two). The box lights the current chord's tones as it plays.</p>
- <p><b>Drill:</b> put the axis on your own root. Loop i (minor), the major triad a half step below, I (major), a bar each. Play the Lydian ♯2 box (your harmonic-minor shapes started from their 6th degree) and land the flip note (♭3 ⇄ 3) on each chord change.</p>
-</div></section>
-
-
-<section class="band" id="govan"><div class="wrap">
- <h2>VIII · Guthrie Govan's harmonic habits</h2>
- <p class="lede">Paraphrased from his <i>Erotic Cakes</i> jam-track notes and the lesson analyses gathered in the thread. Teal lines are additions in this guide.</p>
- <ol class="govan">
-  <li><b>Note flavour over scale names</b>Any of the twelve notes is allowed if you can predict its effect before you play it. The root is most stable, other chord tones satisfy, scale tones outside the chord add colour, and out-of-scale notes read as motion when slipped between scale tones but as tension when stressed, which he treats as useful.<span class="add">This is the tell and rub logic. Lydian's ♯4 is a whole step above the 3rd, so it can linger; Phrygian's ♭2 is a half step above the root, so it needs care. His instinct and avoid-note theory agree.</span></li>
-  <li><b>Chord tones are the skeleton</b>In the "Remember When" analysis he starts or ends phrases on the new chord's arpeggio (a G-minor arpeggio as the chord moves to Gm), and lets scales connect them.</li>
-  <li><b>Into the target from a fret away</b>He slides or bends into chord tones, sometimes from a chromatic neighbour, and never sits on the outside note: over F major, A♭→A, B→C, E♭→E.</li>
-  <li><b>Harmonic minor for one beat</b>Over Gm → F♯dim7 → Gm he plays one F♯ from G harmonic minor for a moment, then returns to F major / G Dorian.</li>
-  <li><b>Mixolydian by one note</b>F to E♭ (down a whole step) implies F Mixolydian; the only change from F major is E to E♭, and E♭ becomes a target as the new chord's root.</li>
-  <li><b>"Fives": three chords, one hinge</b>Am11 (A Dorian), Fm11 (Dorian or Aeolian: the 6th decides), D♭maj7♯11 (D♭ Lydian). His two policies: skip the 6th, or use both.<span class="add">The common-tone math below explains the dilemma: D♮ remembers the Am11, D♭ is the root of the chord coming next. His policies are the omission rule and a chromatic workaround. Am11 → Fm11 is also a chromatic mediant.</span></li>
-  <li><b>"Waves": one collection, five names</b>F♯ Aeolian, E Mixolydian, B Dorian, C♯ Phrygian and D Lydian are all A major's notes, so one shape covers the progression; then A Lydian over Amaj7 at a scene change, chosen for brightness over the more "correct" Ionian.</li>
-  <li><b>Intervallic arpeggios and sliding sixths</b>Wide-interval melody in "Waves", a two-octave Bm7 in "Hangover", an Fm7 arpeggio slipped into E minor in "Wonderful Slippery Thing" (a half-step side-slip that resolves), and F♯ Phrygian dominant over F♯7♯5 landing on the 9 of Bm.</li>
-  <li><b>Pentatonic base, bebop spice</b>E minor pentatonic plus the 9, chromatic enclosures, notes grouped in fives with a slide into each group: the same five notes, regrouped.</li>
-  <li><b>An extended home chord</b>"Bad Asteroid" sits on an Em11, which leaves room to lean major or minor over it.<span class="add">Your open strings already are that chord (chapter IV).</span></li>
-  <li><b>Ear first</b>He copied sounds before naming them, and recommends singing every note as you play it so you can predict it.</li>
- </ol>
- <h3>The "Fives" hinge, as notes</h3>
- <div class="ct3" aria-label="Common tones between the Fives scales">
-  <div><b>A Dorian (Am11)</b><span class="nt"><span>A</span><span>B</span><span class="c">C</span><span class="h">D</span><span>E</span><span>F♯</span><span class="c">G</span></span></div>
-  <div><b>F Dorian (Fm11)</b><span class="nt"><span>F</span><span class="c">G</span><span>A♭</span><span>B♭</span><span class="c">C</span><span class="h">D</span><span>E♭</span></span></div>
-  <div><b>F Aeolian = D♭ Lydian</b><span class="nt"><span>F</span><span class="c">G</span><span>A♭</span><span>B♭</span><span class="c">C</span><span class="h">D♭</span><span>E♭</span></span></div>
- </div>
- <p class="cap">Teal: notes shared with A Dorian. Gold: the 6th of Fm11, the only note that differs between the two F options. F Dorian keeps three of A Dorian's notes; F Aeolian keeps two but is note-for-note the next chord's D♭ Lydian.</p>
-</div></section>
-
-
-<section class="band alt" id="genres"><div class="wrap">
- <h2>IX · Genre map: the same tools in six accents</h2>
- <p class="lede">Each card: the sound, the mechanism, the fretboard version, the examples from the thread with their source status, and one thing to steal. Play buttons voice the progressions simply over a bass root.</p>
- <div class="genres">
-  <article class="card"><h3>Coldplay, <i>Viva la Vida</i></h3><dl>
-   <dt>The sound</dt><dd>Hymn-like and circular; it never quite lands.</dd>
-   <dt>Mechanism</dt><dd>Modal ambiguity, borrowed chords, plagal and non-functional loops, and no blues language.</dd>
-   <dt>Examples</dt><dd><ul>
-    <li><span class="tag t">thread research</span> "Viva la Vida": D♭–E♭–A♭–Fm = IV–V–I–vi in A♭, or ♭VI–♭VII–♭III–i in F minor; sources disagree on the key, which is the point. The loop starts on IV and never lands a V–I. Melody notes sit on chord 7ths (C over D♭).</li>
-    <li><span class="tag t">thread research</span> "Cemeteries of London": E♭ Dorian in 6/8. <span class="tag x">correction</span> Muse's added "D5 drone" can't be right in E♭ Dorian (D isn't in it); unresolved.</li>
-    <li><span class="tag t">thread research</span> "Violet Hill": A–G♯m–E–C♯m = IV–iii–I–vi in E, or ♭VI–v–♭III–i in C♯ minor.</li>
-    <li><span class="tag t">thread research</span> "Yes": E7–A–Am (I–IV–iv); chorus E–G–A–E and C–B–E (♭III and ♭VI from E minor).</li>
-    <li><span class="tag t">thread research</span> "42": Em–Bm–B7 (B7 is the harmonic-minor V); outro lament bass E–D♯–D–C♯ under Em.</li></ul></dd>
-   <dt>On the neck</dt><dd class="g">Borrowed chords are one-fret moves too: iv in a major key is the 3rd of IV dropped a fret.</dd>
-   <dt>Steal this</dt><dd>Start a loop on IV; borrow iv, ♭III or ♭VI; walk a chromatic bass down under a static minor chord.</dd></dl>
-   <div class="btns"><button type="button" class="btn" data-prog="Db Eb Ab Fm" data-bpm="120" data-beats="4">▶ The loop</button><button type="button" class="btn" data-prog="Em Em/D# Em/D Em/C#" data-bpm="80" data-beats="4" data-reps="1">▶ Lament bass</button></div></article>
-
-  <article class="card"><h3>Radiohead, <i>OK Computer</i></h3><dl>
-   <dt>The sound</dt><dd>Modal, then broken open by one chromatic event.</dd>
-   <dt>Mechanism</dt><dd>Borrowed chords are more common than modulations, Dorian is a frequent source, and there's roughly one chromatic mediant per song (Adam's 2011 Michigan dissertation, per the thread). Sus chords rest instead of resolving; sections are juxtaposed with no pivot.</dd>
-   <dt>Examples</dt><dd><ul>
-    <li><span class="tag t">thread research</span> "Subterranean Homesick Alien": G Mixolydian, chorus F–C–G = ♭VII–IV–I; verse Cm/G over a G pedal. <span class="tag n">new read</span> That minor iv over a major pedal is Mixolydian ♭6 territory.</li>
-    <li><span class="tag t">thread research</span> "Paranoid Android": a C-minor section, then an A-major section a tritone away, no pivot chord.</li>
-    <li><span class="tag t">thread research</span> "Airbag": A centre with chromatic options; intro described as Fmaj7 → Asus2 with Lydian colour.</li>
-    <li><span class="tag t">thread research</span> "Exit Music (For a Film)": B minor with one A-minor chord foreign to the key.</li></ul></dd>
-   <dt>On the neck</dt><dd class="g">Hold a major pedal, then drop the IV chord's 3rd a fret: that's the "nostalgia" minor iv.</dd>
-   <dt>Steal this</dt><dd>Put a minor iv over a major pedal; cut between sections a tritone apart instead of modulating.</dd></dl>
-   <div class="btns"><button type="button" class="btn" data-prog="F C G G" data-bpm="100" data-beats="4">▶ ♭VII–IV–I</button><button type="button" class="btn" data-prog="G7 G6 Cm/G G" data-bpm="84" data-beats="4" data-reps="1">▶ Minor iv over G</button></div></article>
-
-  <article class="card"><h3>British Isles folk: the Decemberists</h3><dl>
-   <dt>The sound</dt><dd>Medieval, open, narrative.</dd>
-   <dt>Mechanism</dt><dd>Meloy credits the 1960s British folk revival (Fairport Convention, Shirley Collins, Anne Briggs; the <i>Hazards of Love</i> title comes from a 1964 Anne Briggs EP). Celtic music lives in four modes (Ionian, Mixolydian, Dorian, Aeolian) with three signatures: ♭VII instead of V, a double tonic (two chords a step apart trading the role of home), and drone. Melodies use five- and six-note gapped scales; medieval parallel organum (4ths and 5ths) is why the harmonies sound open rather than thick with 3rds.</dd>
-   <dt>Examples</dt><dd><ul>
-    <li><span class="tag t">thread research</span> "The Crane Wife 3": D–A–G circling.</li>
-    <li><span class="tag t">thread research</span> "The Island": Am–D, i–IV in A Dorian.</li>
-    <li><span class="tag t">thread research</span> "Isn't It a Lovely Night": G and D centres at once, Lydian C♯ inflections, G drone (Ferrandino 2022).</li>
-    <li><span class="tag t">thread research</span> Frank Turner, "Wessex Boy": plain I–IV–V–vi. The folk feel comes from lyric, place names and timbre; the mode never changes. That is why it's the lesser version.</li></ul></dd>
-   <dt>On the neck</dt><dd class="g">Double tonic = the Mixolydian grip pair: a major triad and the one two frets below it, over a drone.</dd>
-   <dt>Steal this</dt><dd>Drone plus double tonic; hexatonic melody; harmonise in 4ths and 5ths instead of 3rds.</dd></dl>
-   <div class="btns"><button type="button" class="btn" data-prog="Am D Am D" data-bpm="96" data-beats="4">▶ Am–D (Dorian)</button><button type="button" class="btn" data-prog="D C D C" data-bpm="104" data-beats="4">▶ D–C (double tonic)</button></div></article>
-
-  <article class="card"><h3>Scandinavian folk-metal</h3><dl>
-   <dt>The sound</dt><dd>Folk melody inside heavy music: polska and waltz feels, open strings, twin guitars.</dd>
-   <dt>Mechanism</dt><dd>The same modal toolkit as the Decemberists, delivered with open-string voicings and harmonised leads instead of accordion and jig rhythms.</dd>
-   <dt>Examples</dt><dd><ul>
-    <li><span class="tag t">thread research</span> Opeth, "Benighted" (<i>Still Life</i>, 1999): open-string drones, power and sus voicings over E and A pedals, verse Em → Gmaj7/E. <span class="tag x">correction</span> Gmaj7/E = Em9, not Dorian.</li>
-    <li><span class="tag t">thread research</span> Opeth, <i>Ghost Reveries</i> and <i>Watershed</i>: stay on one minor tonic and slide Dorian, Aeolian and Phrygian around it; major chords act as dominants into minor ones.</li>
-    <li><span class="tag l">low-authority source</span> Katatonia, "Old Heart Falls": Em–C–Am–Em plus D = i–♭VI–iv–i with ♭VII; no V.</li>
-    <li><span class="tag t">thread research</span> In Flames, <i>The Jester Race</i> (1996): folk melody harmonised in 3rds over gallop riffs; "Moonshield" opens with an acoustic 3/4 intro.</li></ul></dd>
-   <dt>On the neck</dt><dd class="g"><span style="color:var(--teal)">Diatonic 3rds alternate major and minor automatically, so twin leads sound modal without trying. And the open-string Em11 is the acoustic sound: stacked 4ths over a low root.</span></dd>
-   <dt>Steal this</dt><dd>One minor tonic with modes slid around it; twin leads in diatonic 3rds; a 3/4 acoustic interlude.</dd></dl>
-   <div class="btns"><button type="button" class="btn" data-prog="Em C Am Em" data-bpm="76" data-beats="4">▶ i–♭VI–iv–i</button></div></article>
-
-  <article class="card"><h3>Grunge: modal blur</h3><dl>
-   <dt>The sound</dt><dd>Heavy, but you can't quite tell major from minor.</dd>
-   <dt>Mechanism</dt><dd>Metal states its mode; grunge blurs it (McDonald, <i>Popular Music</i> 2000; Cohen on "In Bloom"). Seven habits: power chords as blur; 3rd relations and cross-relations instead of V–I; ♭VI–♭VII–i loops; the same tonic major then minor; open-string drones with sus or add9 as home; close vocal harmony as the chord; quiet–loud dynamics, E♭ or Drop D, odd meters as texture.</dd>
-   <dt>Examples</dt><dd><ul>
-    <li><span class="tag t">thread research</span> "Smells Like Teen Spirit": F–B♭–A♭–D♭ power chords, readable as F minor and A♭ major at once.</li>
-    <li><span class="tag t">thread research</span> Pearl Jam, "Black": E ⇄ Em. STP, "Plush": G Ionian/Aeolian mixture. "Black Hole Sun": an arpeggiated Gsus as home.</li>
-    <li><span class="tag x">correction</span> Muse's "In Bloom" line (B♭–A–E–G–B♭, "chords a third apart") isn't a 3rd-relation progression as written; dropped pending a sourced chart.</li></ul></dd>
-   <dt>On the neck</dt><dd class="g">Leave the 3rd out of the guitar and let the vocal decide.</dd>
-   <dt>Steal this</dt><dd>Flip the tonic between major and minor across sections; loop ♭VI–♭VII–i with no V.</dd></dl>
-   <div class="btns"><button type="button" class="btn" data-prog="F5 Bb5 Ab5 Db5" data-bpm="116" data-beats="2" data-reps="3">▶ Power-chord blur</button><button type="button" class="btn" data-prog="Em F D Em" data-bpm="96" data-beats="4">▶ i–♭II–♭VII–i</button></div></article>
-
-  <article class="card"><h3>Parallel major/minor: Thrice and Opeth</h3><dl>
-   <dt>The sound</dt><dd>Same home, different light.</dd>
-   <dt>Mechanism</dt><dd>Same root, flip the 3rd (A ⇄ Am), not relative major/minor (A♭ vs F minor).</dd>
-   <dt>Examples</dt><dd><ul>
-    <li><span class="tag t">thread research</span> Thrice, <i>Major/Minor</i> (2011): major chords where minor is expected. Breckenridge says the band was experimenting with major and minor chords and that this is what sounds grunge-y; "Words in the Water" moves from major into minor.</li>
-    <li><span class="tag t">thread research</span> Thrice, "Image of the Invisible" (<i>Vheissu</i>): Gm–E♭–Cm with D/F♯ as a major-V colour.</li>
-    <li><span class="tag l">low-authority source</span> Opeth, "Coil": A and Am alternate about twenty times.</li>
-    <li><span class="tag t">thread research</span> Opeth, <i>Watershed</i>: more major-based chords that still don't sound happy. That is a forum poster reporting Åkerfeldt, not a direct quote.</li></ul></dd>
-   <dt>On the neck</dt><dd class="g"><span style="color:var(--teal)">The flip is one note moving one fret (C♯ ⇄ C over A). For a major chord that shouldn't sound happy, the scale is Mixolydian ♭6: Aeolian with only the 3rd raised.</span></dd>
-   <dt>Steal this</dt><dd>Keep the tonic and change the 3rd for a whole section; don't resolve it like V–I.</dd></dl>
-   <div class="btns"><button type="button" class="btn" data-prog="A Am A Am" data-bpm="80" data-beats="4">▶ A ⇄ Am</button><button type="button" class="btn" data-prog="Gm Eb Cm D/F#" data-bpm="84" data-beats="4">▶ Gm–E♭–Cm–D/F♯</button></div></article>
-
-  <article class="card"><h3>The Gary Thomas caution</h3><dl>
-   <dt>What happened</dt><dd>At Berklee, the composer of <i>Exile's Gate</i> (1993) talked triad and interval-group composition and then performed it; even the prog nerds, you included, were lulled by the harmonic, rhythmic and compositional over-complexity.</dd>
-   <dt>The lesson</dt><dd>When no cell repeats long enough to become a hook, tension turns into texture. Complexity needs a repeated anchor. Pitch axis works because the axis repeats; triad pairs and Abasi-style cells work because the cell repeats and sequences.</dd>
-   <dt>On the neck</dt><dd class="g">One cell, moved and repeated, beats four new cells.</dd></dl></article>
- </div>
-</div></section>
-
-
-<section class="band" id="audit"><div class="wrap">
- <h2>X · Audit of Muse's two drafts</h2>
- <p class="lede">Formulas, chord lists and boxes were checked by computation (every diagram here is generated and tested against the textbook shapes); song and source claims were checked where I could reach a source. Most of the theory is right. The errors cluster in definitions, two tables and three analyses.</p>
- <h3>What it got right</h3>
- <ul class="right">
-  <li>Framing everything as one-note changes from your base vocabulary, and the rule that a tool needing a brand-new scale is probably the wrong tool.</li>
-  <li>The anchor rule from your Gary Thomas story, and keeping your pitch-axis scope correction.</li>
-  <li>Super Locrian as the 7-note seventh mode of melodic minor, with the right derivation and respelling.</li>
-  <li>The second draft's 3NPS boxes and its harmonic-minor chord lists (correct against the textbook C major box).</li>
-  <li>Source hygiene: ChordU and GearStrings flagged as low authority, the <i>Watershed</i> quote attributed to a forum poster, Passer's tuning left unresolved.</li>
-  <li>The Satriani pitch-axis example: "Not of This Earth" really is the textbook case.</li>
- </ul>
- <h3>What it got wrong or left unproven</h3>
- <table class="audit stack">
-  <thead><tr><th>#</th><th>Muse said</th><th>Verdict</th><th>Fix</th></tr></thead>
-  <tbody>
-   <tr><td>1</td><td>Each mode's "avoid note" is the note that would turn it into its neighbour (Aeolian: C♯; Dorian: F♮; Lydian: F♮).</td><td><span class="sev e">Error</span></td><td>Those are exits. Avoid notes are scale tones a half step above a tonic-chord tone: Ionian and Mixolydian 4; Aeolian ♭6; Phrygian ♭2 and ♭6; Locrian ♭2; none in Lydian, Dorian, melodic minor or Lydian dominant.</td></tr>
-   <tr><td>2</td><td>Opeth "Benighted": the F♯ in Gmaj7/E is Dorian's raised 6th over an E pedal.</td><td><span class="sev e">Error</span></td><td>F♯ is the 9th of E. Gmaj7/E = Em9. E Dorian's tell is C♯.</td></tr>
-   <tr><td>3</td><td>Phrygian = Aeolian with 2→♭2 and 6→♭6.</td><td><span class="sev e">Error</span></td><td>Aeolian already has ♭6; only the 2 moves.</td></tr>
-   <tr><td>4</td><td>Draft 1's harmonic-minor mode chords (e.g. Phrygian dominant: E, F, G♯, A, B, C, Dm).</td><td><span class="sev e">Error</span></td><td>Qualities were dropped: E, F, G♯°, Am, B°, C+, Dm. Draft 2 has them right.</td></tr>
-   <tr><td>5</td><td>Hexatonics: Lydian/Ionian 1 2 3 ♯4 5 6; Phrygian/Locrian 1 ♭3 4 ♭5 ♭6 ♭7.</td><td><span class="sev e">Error</span></td><td>Omit the note the neighbours disagree on: 1 2 3 5 6 7 and 1 ♭2 ♭3 4 ♭6 ♭7 (matches Wikipedia's table).</td></tr>
-   <tr><td>6</td><td>E–A♯–D–G♯ is a quartal symmetrical structure with three augmented 4ths.</td><td><span class="sev e">Error</span></td><td>Intervals are 6, 4, 6 semitones. It's an E7♯11 shell (Lydian dominant).</td></tr>
-   <tr><td>7</td><td>C+ shares two notes with E+ and G♯+; moving C E G♯ up a major 3rd modulates.</td><td><span class="sev e">Error</span></td><td>All three are the same notes; the move re-voices the same chord. The pivot power is in resolving one shape three ways.</td></tr>
-   <tr><td>8</td><td>Draft 2: Abasi's 2012 CAFO solo introduced the "Abasi sequence", from E Lydian ♯2 + E Phrygian dominant, with no half-step adjacency.</td><td><span class="sev e">Error</span></td><td>CAFO is on the 2009 debut. F♯ is in neither source scale; G♯–A is a half step. The set is E + F♯m = E major minus 7. Draft 1's low-authority warning was dropped.</td></tr>
-   <tr><td>9</td><td>Passer: Öjersson moves through F Aeolian, Phrygian (G♭), harmonic minor and Dorian.</td><td><span class="sev e">Inconsistent</span></td><td>Clashes with the transcribed E and F chords. All three chords fit A harmonic minor heard from F (F Lydian ♯2). Chapter VII.</td></tr>
-   <tr><td>10</td><td>STP "Vasoline" G–E♭–C–F is G Mixolydian.</td><td><span class="sev m">Mislabel</span></td><td>E♭ is a ♭VI borrowed from G minor: Mixolydian mixed with Aeolian.</td></tr>
-   <tr><td>11</td><td>Phrygian dominant's colour is "dominant 7sus(♭9)".</td><td><span class="sev m">Mislabel</span></td><td>7sus(♭9) has no 3rd; that's Dorian ♭2. Phrygian dominant is 7(♭9) with a major 3rd.</td></tr>
-   <tr><td>12</td><td>Draft 2: "Cemeteries of London" has a D5 drone in E♭ Dorian.</td><td><span class="sev u">Unverified</span></td><td>D isn't in E♭ Dorian; possibly a capo or tuning artefact. Left unresolved.</td></tr>
-   <tr><td>13</td><td>Draft 2: "In Bloom" moves B♭–A–E–G–B♭, chords a third apart.</td><td><span class="sev u">Unverified</span></td><td>As written it isn't a 3rd-relation progression. Dropped pending a sourced chart.</td></tr>
-   <tr><td>14</td><td>Draft 2: "Everything I Try to Do, Nothing Seems to Turn Out Right" analysis.</td><td><span class="sev u">Unverified</span></td><td>No source given and absent from draft 1. Dropped.</td></tr>
-   <tr><td>15</td><td>Roman numerals like "i–VI–iv–i plus D as ♭VII".</td><td><span class="sev m">Notation</span></td><td>One system throughout, measured against the major scale: C is ♭VI in E minor.</td></tr>
-   <tr><td>16</td><td>4NPS shown only as 16-fret diagonals; boxes as ASCII; modes as 21 separate boxes; chords as names only.</td><td><span class="sev g">Gap</span></td><td>Two-string octave cells, drawn boxes on both instruments, the ladder and nudge map, and playable grips.</td></tr>
-  </tbody>
- </table>
- <p class="cap">Kept with a "thread research" tag and not re-checked here: the Per Nilsson posts, the Adam and Ferrandino citations, Meloy's quotes, the "Benighted" bridge meters and the Thrice interview quotes.</p>
+ <div class="callout"><b class="h">The six-note "super Locrian"</b><p>Over A7, E♭ and F triads give A, B♭, C, E♭, F, G: the altered scale minus C♯, the chord's own 3rd. E♭ and F are IV and V of both B♭ major and B♭ melodic minor, so the pair leaves out exactly the note that decides between them (D or D♭), and the A7 underneath supplies it.</p><p style="margin:0">The "Abasi sequence" (E G♯ B C♯ F♯ A) is E + F♯m: E major without its 7th, the Ionian/Mixolydian hexatonic. It can't come from E Lydian ♯2 plus E Phrygian dominant (F♯ is in neither), and G♯–A is a half step, so "no half-step adjacency" is false too.</p></div>
 </div></section>
 
 
 <section class="band alt" id="msources"><div class="wrap">
- <h2>Sources for this volume</h2>
- <p class="lede">Your prompts, the roadmap and the handoff for other LLMs are in the About tab.</p>
+ <h2>Sources</h2>
  <ul class="srcs">
-  <li>Checked for this guide: <a href="https://en.wikipedia.org/wiki/Pitch_axis_theory">Pitch axis theory</a> ("Not of This Earth" chords and modes); <a href="https://en.wikipedia.org/wiki/Hexatonic_scale">Hexatonic scale</a> (mode-based hexatonic table); <a href="https://en.wikipedia.org/wiki/Animals_as_Leaders_(album)">Animals as Leaders (album)</a> (2009 release).</li>
-  <li>From the thread, as cited by Muse and not re-checked: Adam (2011) and Osborn on Radiohead; Ferrandino (2022) on the Decemberists; McDonald (2000) and Cohen on grunge; Premier Guitar lessons (Periphery, borrowed chords, triad pairs); Pickup Music (Plini); GearStrings (low authority); Govan's <i>Erotic Cakes</i> jam-track notes and lesson analyses; Petrucci's 1994 interview; Jason Kui (2019); Thrice reviews and the Breckenridge interview; the Ultimate Metal forum; Guitar Messenger; ChordU (low authority); the Daniel Martinez "Passer" transcription.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Pitch_axis_theory">Pitch axis theory</a> (the "Not of This Earth" changes) and <a href="https://en.wikipedia.org/wiki/Hexatonic_scale">Hexatonic scale</a> (the mode-based hexatonic table).</li>
+  <li>Triad pairs: Premier Guitar's lesson on triad pairs over a static chord (F and G over Dm7); the same device appears in Celtic gapped scales and in modern prog lead playing.</li>
+  <li>Song and artist examples, with their sources, are in the <a href="#studies">Studies</a> tab.</li>
  </ul>
 </div></section>
-<footer><div class="wrap">Modal Harmony Grimoire · Volume I · built Dec 6, 2026 from the Dec 6 theory thread; exotic and symmetric scales added the same day. Diagrams and sound are generated in the page; nothing loads from outside except the fonts.</div></footer>
+<footer><div class="wrap">Diagrams and sound are generated in the page for the key, scale, guitar and tuning in the settings bar; nothing loads from outside except the fonts.</div></footer>
 </section>
 <section class="sec" id="s-triads" data-sec="triads" hidden>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Volume II</p>
+ <p class="eyebrow">Chords</p>
  <h1>Triad Map</h1>
  <p class="sub">Three strings at a time, up the whole neck, the way a teacher draws it on staff paper. Pick a chord; each tinted box on the sheet is one grip. The key, scale and tuning come from the settings bar; any chord here can go into the Auditioner or the Arpeggios tab.</p>
 </div></header>
@@ -2045,7 +1883,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 </section>
 <section class="sec" id="s-arpeggios" data-sec="arpeggios" hidden>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Volume II, part 2</p>
+ <p class="eyebrow">Chords</p>
  <h1>Arpeggios</h1>
  <p class="sub">One chord, five ways to play it as a line: sweep shapes on 3 to 7 strings and every string group, the five CAGED positions, inversions up the neck, string-skipping patterns and spread triads. Each card has its tab with pick strokes and plays over the chord. Pick any chord, or one that sits inside the key and scale in the settings bar.</p>
 </div></header>
@@ -2138,7 +1976,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 </section>
 <section class="sec" id="s-sequences" data-sec="sequences" hidden>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Sequences</p>
+ <p class="eyebrow">Technique</p>
  <h1>Scale Sequences</h1>
  <p class="sub">A sequence is one small pattern walked up or down the scale a step at a time: groups of 3, 4 or 6 notes, or two notes a 3rd, 4th, 5th or 6th apart. Pick a box from the key and scale in the settings bar; the tab shows every note with its pick stroke, and ▶ plays it over the chord.</p>
 </div></header>
@@ -2195,9 +2033,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 </section>
 <section class="sec" id="s-tapping" data-sec="tapping" hidden>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Volume III</p>
+ <p class="eyebrow">Technique</p>
  <h1>Tapping</h1>
- <p class="sub">Beyond "Eruption" triplets: taps added to scale runs and sweeps, string-skipping and two-hand arpeggios, octave and harmonic tapping, and clean two-hand textures. Every exercise is generated in the key, scale and tuning in the settings bar, and runs through that scale's chords.</p>
+ <p class="sub">Beyond one-string triplets: taps added to scale runs and sweeps, string-skipping and two-hand arpeggios, octave and harmonic tapping, and clean two-hand textures. Every exercise is generated in the key, scale and tuning in the settings bar, and runs through that scale's chords.</p>
 </div></header>
 
 <div class="wrap layout one">
@@ -2248,7 +2086,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   </section>
 
   <section class="tsec" id="skip">
-   <h2><span class="num">4</span>String-skipping tapped arpeggios ("Sea of Lies" style)</h2>
+   <h2><span class="num">4</span>String-skipping tapped arpeggios</h2>
    <div class="duo">
     <div><h3>What it is</h3><p>An arpeggio spread over non-adjacent strings, three notes a string: two fretted, one tapped. The tapping in "Sea of Lies" is a wide arpeggio combining tapping, legato and string skipping; the taps on the G string free the fretting hand to move across to the first string (<a href="https://guitargearfinder.com/lessons/tapping-songs/">Guitar Gear Finder</a>).</p></div>
     <div><h3>Why it matters</h3><p>One forum post calls the lick to tapping what Becker's "Serrana" is to sweeping (<a href="https://forum.troygrady.com/t/michael-romeo-shredding-in-1994/2677">Cracking the Code forum</a>, low authority). Romeo's string-skipped arpeggios mix picking-hand and fretting-hand taps with no picking, for a synth-like sound (<a href="https://www.guitarworld.com/lessons/michael-romeo-symphony-x-shred">Guitar World</a>). Australian Guitar runs the same idea with 7th chords (<a href="https://www.pressreader.com/australia/australian-guitar/20190401/282686163544307">Australian Guitar</a>).</p></div>
@@ -2258,7 +2096,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   </section>
 
   <section class="tsec" id="twohand">
-   <h2><span class="num">5</span>Two-hand broken chords ("Midnight" style)</h2>
+   <h2><span class="num">5</span>Two-hand broken chords</h2>
    <div class="duo">
     <div><h3>What it is</h3><p>Both hands tap: the fretting hand takes the low notes, the picking hand the high ones, so one chord spans more than an octave. In "Midnight" one of Satriani's approaches turns a hard Am voicing into two tapped pairs, the left hand tapping the first two notes and the right hand the last two (<a href="https://www.guitarplayer.com/lessons/joe-satriani-10-things-you-gotta-do-to-play-like-the-shred-legend">Guitar Player</a>). No note in the song is picked (<a href="https://guitargearfinder.com/lessons/tapping-songs/">Guitar Gear Finder</a>).</p></div>
     <div><h3>Fingering</h3><p>Fretting-hand fingers 1 and 3, then picking-hand fingers 1 and 2, letting the notes ring (<a href="https://guitarplayer.com/lessons/how-to-shred-like-joe-satriani">Guitar Player</a>). Eight-finger tapping takes the idea to every finger: T.J. Helmerich (<a href="https://www.premierguitar.com/lessons/cram-session-two-hand-tapping">Premier Guitar</a>), Jennifer Batten and Stanley Jordan (<a href="https://www.guitarworld.com/lessons/5-ways-to-make-two-hand-tapping-work-for-you">Guitar World</a>).</p></div>
@@ -2268,7 +2106,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   </section>
 
   <section class="tsec" id="mirror">
-   <h2><span class="num">6</span>Octave mirror on the low strings ("CAFO" style)</h2>
+   <h2><span class="num">6</span>Octave mirror on the low strings</h2>
    <div class="duo">
     <div><h3>What it is</h3><p>Tap 12 frets above a fretted note and pull off to it: every note sounds twice, an octave apart. Tosin Abasi says "CAFO" uses this octave idea, tapping on the same string twelve frets away (<a href="https://guitarmessenger.com/?p=5382">Guitar Messenger masterclass</a>).</p></div>
     <div><h3>On the neck</h3><p>Joel Hoekstra's "octave mirror" runs a whole scale shape this way, a tap and pull-off on every note; the lower note can be an open string (<a href="https://guitarworld.com/lessons/joel-hoekstra-lesson-mirroring-fretboard-shapes-12-frets-higher-taps">Guitar World</a>). It sits well on the low strings of a 7-string.</p></div>
@@ -2288,7 +2126,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   </section>
 
   <section class="tsec" id="texture">
-   <h2><span class="num">8</span>Clean two-hand textures (Covet, Chon, Stanley Jordan)</h2>
+   <h2><span class="num">8</span>Clean two-hand textures</h2>
    <div class="duo">
     <div><h3>What it is</h3><p>The hands as two keyboard hands: bass and harmony from the fretting hand, chords or melody from the picking hand, apart or together in rhythmic cells such as 3+3+2 (<a href="https://www.premierguitar.com/lessons/expanded-two-hand-tapping">Premier Guitar</a>). Guitar World describes Covet's and Chon's tapping as piano-like (<a href="https://guitarworld.com/lessons/cutting-edge-prog-guitar">Guitar World</a>).</p></div>
     <div><h3>Where you hear it</h3><p>Yvette Young builds it in altered tunings (<a href="https://musicradar.com/news/yvette-young-guitar-tapping-lesson">MusicRadar</a>) and bases her picking hand around the 12th fret, mixing tapping with fingerpicking and chords (<a href="https://guitarworld.com/features/yvette-young-guitar-journey">Guitar World</a>). Stanley Jordan's touch technique plays melody and chords at once (<a href="https://en.wikipedia.org/wiki/Stanley_Jordan">Wikipedia</a>), in all-fourths tuning (<a href="https://www.guitarplayer.com/players/stanley-jordan-state-of-nature">Guitar Player</a>). Tim Henson taps a single note or two inside a riff rather than long runs (<a href="https://www.guitarworld.com/lessons/tim-henson-polyphia-5-techniques">Guitar World</a>). Sarah Longfield taps melodies with several fingers over held fretting-hand chords (<a href="https://www.premierguitar.com/articles/28588-sarah-longfield-tappers-delight">Premier Guitar</a>).</p></div>
@@ -2299,24 +2137,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 
   <section class="tsec" id="songs">
    <h2>Songs and players to study</h2>
-   <div class="tabw"><table class="songs"><thead><tr><th>Song or player</th><th>What to listen for</th><th>Source</th></tr></thead><tbody>
-    <tr><td>Van Halen, "Eruption"</td><td>One-string tap, pull-off, hammer-on triplets</td><td><a href="https://www.guitarworld.com/lessons/how-to-two-hand-tap-like-eddie-van-halen">Guitar World</a><span class="tag mid">magazine</span></td></tr>
-    <tr><td>Joe Satriani, "Midnight"</td><td>Two-hand broken chords; no picked notes</td><td><a href="https://www.guitarplayer.com/lessons/joe-satriani-10-things-you-gotta-do-to-play-like-the-shred-legend">Guitar Player</a><span class="tag mid">magazine</span></td></tr>
-    <tr><td>Symphony X, "Sea of Lies" (Michael Romeo)</td><td>A wide tapped arpeggio with legato and string skipping</td><td><a href="https://guitargearfinder.com/lessons/tapping-songs/">Guitar Gear Finder</a><span class="tag mid">lesson site</span> · <a href="https://forum.troygrady.com/t/michael-romeo-shredding-in-1994/2677">forum</a><span class="tag lo">low</span></td></tr>
-    <tr><td>Animals as Leaders, "CAFO" (Tosin Abasi)</td><td>Octave tapping on one string, 12 frets apart</td><td><a href="https://guitarmessenger.com/?p=5382">Guitar Messenger masterclass</a><span class="tag hi">artist</span></td></tr>
-    <tr><td>Extreme, "Get the Funk Out" (Nuno Bettencourt)</td><td>String-skipped tapping licks</td><td><a href="https://pocketmags.com/guitar-techniques-magazine/september-2023/articles/finger-tapping">Guitar Techniques</a><span class="tag mid">magazine</span></td></tr>
-    <tr><td>Andy Timmons, "Electric Gypsy"</td><td>Tapped harmonics</td><td><a href="https://www.pressreader.com/uk/guitar-world/20210907/281612423501501">Guitar World</a><span class="tag mid">magazine</span></td></tr>
-    <tr><td>Covet (Yvette Young)</td><td>Piano-like two-hand tapping in altered tunings</td><td><a href="https://musicradar.com/news/yvette-young-guitar-tapping-lesson">MusicRadar</a><span class="tag mid">magazine</span></td></tr>
-    <tr><td>Polyphia (Tim Henson)</td><td>Single tapped notes inside riffs</td><td><a href="https://www.guitarworld.com/lessons/tim-henson-polyphia-5-techniques">Guitar World</a><span class="tag mid">magazine</span></td></tr>
-    <tr><td>Greg Howe</td><td>Linear tapping through three-notes-per-string runs</td><td><a href="https://www.premierguitar.com/lessons/master-ultra-fast-runs-with-linear-tapping">Premier Guitar</a><span class="tag hi">artist</span></td></tr>
-    <tr><td>Dave Martone</td><td>Low–high–low–mid–high–mid; tapped diagonal arpeggios over several octaves</td><td><a href="https://guitarmessenger.com/?p=1288">Guitar Messenger</a> · <a href="https://guitarnine.com/node/6609">Guitar Nine</a><span class="tag hi">artist</span></td></tr>
-    <tr><td>Michael Angelo Batio</td><td>Taps above sweep arpeggios</td><td><a href="https://www.guitarworld.com/lessons/time-burn-michael-angelo-batio-using-tapping-extend-sweep-arpeggios">Guitar World</a><span class="tag hi">artist</span></td></tr>
-    <tr><td>Guthrie Govan</td><td>String skipping for multi-octave tapped arpeggios</td><td><a href="https://www.guitarworld.com/lessons/using-string-skipping-to-create-multi-octave-tapped-arpeggios">Guitar World</a><span class="tag hi">artist</span></td></tr>
-    <tr><td>Tony MacAlpine</td><td>Sweeps and taps chained over four octaves</td><td><a href="https://www.guitarworld.com/lessons/5-soloing-ideas-to-learn-from-tony-macalpine">Guitar World</a><span class="tag mid">magazine</span></td></tr>
-    <tr><td>Sarah Longfield</td><td>Multi-finger tapped melodies over held chords; sweep-tap arpeggios</td><td><a href="https://www.premierguitar.com/articles/28588-sarah-longfield-tappers-delight">Premier Guitar</a><span class="tag hi">artist</span></td></tr>
-    <tr><td>Stanley Jordan</td><td>Touch technique: melody and chords together</td><td><a href="https://www.guitarplayer.com/players/stanley-jordan-state-of-nature">Guitar Player</a><span class="tag hi">artist</span></td></tr>
-   </tbody></table></div>
-   <p class="cap">Tags: artist = the player explaining it (a lesson, column, masterclass or interview); magazine = a writer's lesson or feature; lesson site = a tutorial site; low = forum post.</p>
+   <p>The recordings and players behind these exercises, each with its source and how far it can be trusted, are in the Studies tab: <a href="#study-tapping-players">Tapping: songs and players</a>.</p>
   </section>
 
   <section class="tsec" id="plan">
@@ -2347,19 +2168,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 </section>
 <section class="sec" id="s-auditioner" data-sec="auditioner" hidden>
 <header class="top"><div class="wrap">
- <p class="eyebrow">The auditioner</p>
- <h1>Progression Auditioner</h1>
- <p class="sub">Build a progression from the key's chords, then add moves, borrowed chords, colour chords or any chord you like. Loop it with a strum, a pad, a tremolo, an arpeggio or palm-muted power chords, alone or with a line on top: the key's scale, each chord's own scale, its pentatonic, arpeggios or voice-led triads. Each chord shows the scale that fits it and where its notes sit in one position.</p>
+ <p class="eyebrow">Listening</p>
+ <h1>Auditioner</h1>
+ <p class="sub">Loop a progression and hear a scale over it three ways: one mode over every chord, a scale that follows each chord, or modes changing over a held root (pitch axis). Type the chords in, or build the loop from the key's chords, colour chords, borrowed chords and moves. Any ▶ in the other tabs can play over this loop: choose <b>My loop</b> under Play over.</p>
 </div></header>
 
 <main class="wrap layout">
  <aside class="side" aria-label="Transport and sound">
   <section class="card" aria-label="Transport">
    <div class="playrow"><button type="button" class="btn pri" id="play">▶ Play</button><button type="button" class="btn" id="stop">■ Stop</button></div>
-   <div class="ctl"><span>Tempo</span><div class="tempo"><input type="range" id="bpm" min="50" max="220" step="2" aria-label="Tempo in beats per minute"><b id="bpmVal"></b></div></div>
-   <div class="ctl"><span>Repeat</span><div class="segs" id="loop" role="group" aria-label="Repeat"></div></div>
+   <div class="ctl"><span>Listen as</span><div class="segs vert" id="listen" role="group" aria-label="How the notes over each chord are chosen"></div><p class="cap" id="listenCap"></p></div>
+   <label class="ctl"><span>Line on top</span><select id="line"></select></label>
    <label class="ctl"><span>Backing</span><select id="style"></select></label>
-   <label class="ctl"><span>Over the chords</span><select id="over"></select></label>
+   <div class="ctl"><span>Tempo</span><div class="tempo"><input type="range" id="bpm" min="40" max="240" step="2" aria-label="Tempo in beats per minute"><b id="bpmVal"></b></div></div>
+   <div class="ctl"><span>Repeat</span><div class="segs" id="loop" role="group" aria-label="Repeat"></div></div>
    <div class="ctl"><span>New chords last</span><div class="segs" id="beats" role="group" aria-label="Beats for each new chord"></div></div>
   </section>
  </aside>
@@ -2367,22 +2189,30 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
  <div class="main">
   <section class="psec" id="progSec">
    <h2><span class="num">1</span>Your progression</h2>
+   <form class="typein" id="typeForm" autocomplete="off">
+    <label class="sr" for="typeIn">Chords, typed</label>
+    <input id="typeIn" type="text" spellcheck="false" autocapitalize="off" placeholder="Bm9 E9 Gmaj7 F#7 · G/B for a bass note · Am:2 for two beats">
+    <button type="submit" class="btn sm pri">Use these chords</button>
+    <button type="button" class="btn sm" id="typeAdd">Add them</button>
+   </form>
+   <p class="err" id="typeErr" role="alert" hidden></p>
    <p class="cap" id="progCap"></p>
    <div class="prog" id="prog" aria-live="polite"></div>
+   <div class="slotbar" id="slotBar"></div>
    <div class="btns" id="presets"></div>
   </section>
 
   <section class="psec" id="addSec">
    <h2><span class="num">2</span>Add a chord</h2>
-   <p class="cap">Tap a chord to hear it and add it to the end. The teal-edged chips are the scale's signature chords.</p>
+   <div class="addmode"><div class="segs" id="addMode" role="group" aria-label="Where a tapped chord goes"></div><p class="cap" id="addCap"></p></div>
    <h3 class="ph" id="auInKeyH"></h3>
    <div class="chips" id="auInKey"></div>
    <div class="chips" id="inKey7"></div>
    <details class="grp" id="colourBox"><summary>Colour chords in the key <span class="n" id="colourN"></span></summary>
-    <p class="cap">9ths, 11ths, 6/9, ♯11, sus and stacks of 4ths whose every note is in the scale: the modal, open sound in one grip.</p>
+    <p class="cap">9ths, 11ths, 6/9, ♯11, sus and stacks of 4ths whose every note is in the scale.</p>
     <div class="chips" id="colour"></div>
    </details>
-   <h3 class="ph">Moves from the Triad Map</h3>
+   <h3 class="ph">Moves</h3>
    <div class="chips" id="moves"></div>
    <details class="grp" id="auBorrowBox"><summary>Borrowed: one note outside the key</summary><div id="auBorrow"></div></details>
    <h3 class="ph">Any chord</h3>
@@ -2405,135 +2235,67 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 </main>
 
 <footer class="wrap foot">
- <p class="cap">How the scale over each chord is chosen: of the 34 scales built on the chord's root whose home chord is this chord, the one that changes the fewest notes of your key, so a diatonic chord keeps the key's notes (the key's own mode from that degree) and a borrowed chord changes only what it must. The progression, tempo and sound settings are kept in this browser.</p>
+ <p class="cap"><b>One mode</b> keeps the key's scale over every chord; a chord with a note outside it is marked, because the line will rub against it there. <b>Follow the chords</b> gives each chord the scale on its root that holds every chord tone and changes the fewest notes of the key, so a chord in the key keeps the key's notes and a borrowed chord changes only what it must. <b>Pitch axis</b> holds the key's root in the bass and, over each chord, uses the mode on that root that holds the chord (the major-scale modes first, then the one nearest the key). You can set any chord's scale yourself. The progression and sound settings are kept in this browser.</p>
+</footer>
+</section>
+<section class="sec" id="s-studies" data-sec="studies" hidden>
+<header class="top"><div class="wrap">
+ <p class="eyebrow">In practice</p>
+ <h1>Studies</h1>
+ <p class="sub">Styles, artists and songs taken apart: what you hear, the device behind it, and how to play it. Each example carries a label for how well it is sourced. The other tabs are general tools and don't depend on anything here.</p>
+</div></header>
+<main class="wrap stlayout">
+ <nav class="stnav" aria-label="Studies">
+  <details class="stfold" id="stFold" open><summary>Browse the studies <span id="stCount"></span></summary>
+   <input type="search" id="stSearch" placeholder="Filter: artist, song, device…" aria-label="Filter the studies">
+   <div class="kinds" id="stKinds" role="group" aria-label="Kind of study"></div>
+   <div id="stList"></div>
+  </details>
+ </nav>
+ <article class="stview" id="stView" aria-live="polite"></article>
+</main>
+<footer class="wrap foot">
+ <p class="cap">Labels: <b>verified</b> = checked against a score, transcription or the recording for this tool; <b>scholarship</b> = a published analysis; <b>publisher</b> or <b>community tab</b> = a transcription; <b>unverified</b> = from earlier research, not yet checked against a source; <b>low authority</b> = chord sites and forums. Play buttons voice the chords simply over a bass note; <b>Open in the Auditioner</b> loads them as your loop.</p>
 </footer>
 </section>
 <section class="sec" id="s-about" data-sec="about" hidden>
 <header class="top"><div class="wrap">
- <p class="eyebrow">About</p>
- <h1>How this grimoire was built</h1>
- <p class="sub">Every prompt behind it, verbatim and in order, with what each one produced; what is built and what is queued; and a handoff any other LLM can pick up from.</p>
+ <p class="eyebrow">Reference</p>
+ <h1>About</h1>
+ <p class="sub">How the tabs work together, what the labels mean, what the tool keeps, and where the documentation lives.</p>
 </div></header>
 <div class="wrap">
  <section class="blk" aria-labelledby="abHowH">
   <h2 id="abHowH">How the tabs fit together</h2>
   <ul class="how">
-   <li><b>The settings bar</b> under the tabs sets the key, the scale, the guitar and its tuning for every tab, and what every ▶ plays over: nothing, a drone, or a chord. ■ Stop silences everything.</li>
-   <li><b>Theory first, then the guitar.</b> Every explanation gives the theory, then what it means under your hands in rock and metal terms.</li>
-   <li><b>Links between tabs</b> carry what you are looking at: a chord from Triads or Arpeggios goes into the Auditioner, a scale in Modes opens its pentatonic, triads, arpeggios and sequences.</li>
-   <li><b>Sources</b> are listed at the foot of each tab, labelled by how far they can be trusted.</li>
+   <li><b>One active scale.</b> The settings bar under the tabs sets the key, the scale, the guitar and its tuning for every tab. The brightness ladder and the mode atlas on the Modes tab change that same scale, and the tab bar shows it once the settings bar has scrolled away.</li>
+   <li><b>Play over.</b> Every ▶ in every tab plays over nothing, a drone, a chord, or <b>My loop</b>: your progression from the Auditioner.</li>
+   <li><b>One transport.</b> Starting any ▶ stops whatever else is playing. A loop keeps going while you look at other tabs; ■ Stop in the tab bar names it and ends it.</li>
+   <li><b>Links carry context.</b> A chord goes from Triads or the Auditioner to Arpeggios with its exact notes (or the link says which 7th chord or triad you'll get); a scale in Modes opens its pentatonic, triads, arpeggios and sequences; a study opens its chords in the Auditioner.</li>
+   <li><b>Two layers.</b> Each explanation gives the theory, then what it means under your hands on the fretboard.</li>
   </ul>
  </section>
- <section class="blk" id="prompts" aria-labelledby="pH">
-  <h2 id="pH">Your prompts</h2>
-  <p class="cap">Verbatim, in order, Dec 6, 2026 (Eastern time). The first twelve come from the Muse thread; the rest from building this tool. Each ends with what it produced.</p>
-  <ol class="prompts">
-  <li><time>06:25</time><blockquote>I don't know if this is something you can help me with but certain albums or songs have kind of a harmonic feel that sticks out from the rest of a bands catalogue. Viva la Vida is an example. Is there any analysis of the music theory of viva la Vida the album that looks at why songs like yes and cemeteries of London and violet hill and so on and so forth have such an interesting "European" feel, they don't feel like a bunch of standard major or natural minor songs and sections</blockquote><span class="ans">Covered in IX (Coldplay).</span></li>
-  <li><time>06:38</time><blockquote>Is this stuff similar to what Radiohead does on songs like airbag, subterranean homesick alien, paranoid android, etc. ok computer has a lot of songs that sound "modal"</blockquote><span class="ans">IX (Radiohead).</span></li>
-  <li><time>06:47</time><blockquote>Decemberists especially peak crane wife and hazards of love era often sound super medieval, and kind of specifically like Medieval British isles music. Not always, but often. Any sense of what they're doing? Or any be looking at English Irish welsh Scottish folk theory and harmony would inform if we cant figure it out from the band. Frank turner england keep my bones captures a similar feel to a lesser extent</blockquote><span class="ans">IX (British Isles folk), II (hexatonics).</span></li>
-  <li><time>06:53</time><blockquote>I think I'm totally making this name up but per Nilsson is always popping up on my YouTube algo being like oh hey here's this 6 tone super Locrian weird mode try it in your solo. You mentioned 5 and 6 tone versions of can you break down what those are in the Celtic tradition and then also which such scales are often used in the Scandinavian/euro metal tratotooks</blockquote><span class="ans">V (the six-note super Locrian), II (hexatonics), III (atlas).</span></li>
-  <li><time>07:01</time><blockquote>How does all of this relate to scandi bands that sound kind of folky or medieval at times like opeth on benighted or I guess even when opeth gets more proggy but not fully proggy like on watershed and ghost reveries. Or on the less proggy more folky sounding end, Katatonia on songs like old heart falls. In flames on jester race there's lots of folky sounding acousting and lead guitar parts on that album</blockquote><span class="ans">IX (Scandinavian folk-metal), IV (open strings).</span></li>
-  <li><time>07:10</time><blockquote>Certain things I already do a lot. Aelion, harmonic minor, Phrygian dominant bc they're so so common in metal. That's the base vocab. In flames early on seems to do some different stuff and maybe there coming from the 6/8 and Dorian stuff. Would have to look at specifics and see. And then obviously in metal and prog we do a lot of accidental stuff , weird rhythms chromatic sus etc. but I was wondering if there are some basic principles I can capture. As starting points. Next talk to me about grunge harmony. What are the common tricks that have the 90s their signature sound</blockquote><span class="ans">II (the ladder as starting point), IX (grunge). Early In Flames is still open.</span></li>
-  <li><time>07:24</time><blockquote>Thrice in major minor and opeth on watershed both talked shout the major minor thing</blockquote><span class="ans">IX (parallel major/minor).</span></li>
-  <li><time>07:28</time><blockquote>Last category, can you deep dive progressive Metal soloing harmonic ideas. I know a lot is borrowed from jazz and fusion but it's not truly jazz and fusion it's still over metal riffs and sometimes implies more interesting harmony over fairly standard looking backing riffs and stuff. Can you deep dive modern progressive metal solo harmony for me</blockquote><span class="ans">VI.</span></li>
-  <li><time>07:36</time><blockquote>Triad/interval group composition was mentioned time at Berklee by guy who wrote exiles gate. He did a performance that even the Berklee prog nerds myself included were like wtf is happening and it kind of lulled us to sleep with harmonic rhythmic and compositional over complexity lol</blockquote><span class="ans">IX (the Gary Thomas caution), VI tool 10.</span></li>
-  <li><time>07:45</time><blockquote>I think pitch axis theory is really going to help my soloing. I think that's what happens on Katatonia passer a relatively straightforward riff with a really exotic sounding solo over top</blockquote><span class="ans">VII.</span></li>
-  <li><time>07:49</time><blockquote>Well I don't think any of these prog guys are literally staying on one power chord for the whole solo. Anyways talk to me more about Guthrie's theory and harmony tics</blockquote><span class="ans">VI (scope), VIII.</span></li>
-  <li><time>08:07</time><blockquote>Can you write out a deep dive guide including guitarist style fretboard mode boxes including 3 and 4 note per string versions and chords that go under each mode. Have a scale and chord and mode reference section guitar grimoire style section, and the genre or subgenre or theme section to explain with song examples and band and artist examples, and include a section that had my prompts and questions bc I may have other LLMs build on it in the future</blockquote><span class="ans">III, IV, IX, XI.</span></li>
-  <li><time>08:52</time><blockquote>I had asked muse some questions about different albums and artists and genres and the underlying harmonic ideas in a way that can be applied to my playing and songwriting and soloing now and in the future. I think it's not as smart or detailed as I like nor does it make really visually appealing outtakes. Somewhere in the docs are my original prompts. Read those. Read its outputs. Do your own analysis. Compare and build on its analysis. Built a really detailed visually appealing theory and harmony guide oriented in a way that a largely ear trained guitarist like me will appreciate… theoretically explanations should be explained but then secondarily broken down into rock and metal guitarist friendly terminology. Scale and chord boxes need to be visually readible in guitar friendly format.</blockquote><span class="ans">This page; X is the comparison.</span></li>
-  <li><time>09:19</time><blockquote>I think include 6 and 7 string versions of the boxes and chord diagrams and also include the traditional scale and mode boxes mkt just 3 and 4 note per string those were the extra asks for me. Don't have to do it now but as a next step in the future I'll ask you to build me triad map and 3-4-5-6 string arpeggio patterns for guitar as well as tapping ones traditional and more cmlkdx multi string ones like satch midnight or Dave martone. Over time we'll build ourn own practical guitar grimoire for all things Rohan. Just sending this to you now for organizational planning</blockquote><span class="ans">Every box and grip in 6- and 7-string versions; traditional positions in III; the roadmap below.</span></li>
-  <li><time>11:07</time><blockquote>I'll need to look through this and will probably have formatting feedback and requests for how to display things in simple and intuitive ways but first glance looks like a good start. Let's start building the triad maps up and down the neck including 7 string including dropped d/drop b tunings for 6 and 7 strings respectively and make it easily filter able by key/mode etc. lots of cool riffs are built on moving unusual triads around so one thing is a view that filters by key is cool but I've got to have some kind of reference view where it's easy to find unusual triads I could borrow from related keys or modes and pull them in</blockquote><span class="ans">Volume II: the <a href="#triads">Triad Map</a>.</span></li>
-  <li><time>11:39</time><blockquote>That's cool but I think it's somewhat over complicated. Think like a guitarist and a guitar teacher and reference online materials. When I was a student, my teacher at Berklee had drawn out some simple long guitar fret notation and drew the triads 3 strings up and down the whole length or the useful length of the fretboard 3 strings at a time. So there was an easy view and down the fretboard.</blockquote><span class="ans">Triad Map rebuilt as the long three-string strip sheet.</span></li>
-  <li><time>12:44</time><blockquote>Yep make me the 3-4-5-6-7 string arpeggio patterns and some of them can be in the middle strings you know or low strings doesn’t all have to go to the e strings.  I need a reference for the patterns I don’t always use. Focus on patterns guitarists use to actually sweep and play and drill</blockquote><span class="ans">Volume II, part 2: <a href="#arpeggios">Sweep Arpeggios</a>.</span></li>
-  <li><time>13:02</time><blockquote>Do the modules so far include exotic options like whole tone, diminished, half diminished, super locrian, altered, Hungarian minor, Byzantine, melodic minor and how to ise the variable ascending and descending notes on it</blockquote><span class="ans">Partly then; now III+ and the atlas's "Exotic and symmetric" family.</span></li>
-  <li><time>13:04</time><blockquote>Edit all the modules to include that stuff</blockquote><span class="ans">III, III+, the Triad Map and the sweep page.</span></li>
-  <li><time>13:28</time><blockquote>Yeah in general this should all be in one tool rather than many separate tools and my goal would be for you to once were satisfied write it to my GitHub as a page […]. For now let’s build the tapping arpeggio and drill guide, this will probably be a lot less robust, and I’m pretty comfortable wit trapping but wondering as we’ve approached more modern guitar playing if there’s more multi string tapping and tapping as an add on to arpeggios or as an add on to scale runs. Basically want a breakdown of modern applications and exercises for tapping based on high quality internet content, formal guitar pedagogy, cool songs like sea of lies etc</blockquote><span class="ans">Volume III: <a href="#tapping">Tapping</a>. One tool: done at 17:14.</span></li>
-  <li><time>14:04</time><blockquote>Yes please go ahead and publish and also make sure we have a doc that summarizes everything we worked on and why (based on my prompts) so that you can pick up in another thread or so another llm reviewer will understand in detail what we’re doing here</blockquote><span class="ans">The one site on GitHub Pages; HANDOFF.md in the repo (copy in the project docs).</span></li>
-  <li><time>15:48</time><blockquote>You can’t turn on GitHub pages for me?  Why don’t you look at the Berklee metal syllabus, add harmonic major to the tool, and let me know any other general gaps that I might find useful whether for this tool or just generally for life.  I have fretboard biology but only did level 1 units 1&amp;2 so far which reminded me why I never really fully got into the former college style study of guitar and keep kind of staying where I’m at, being ear and finger and pattern focused and learn by looking at songs and through experimentation (it’s boring)… but I do have a much more thorough understanding of music than you’d expect based on that description from years of learning and learned the most from my old teachers who gave me guitar specific and tab and box and chord diagram focused tools for me to work with rather than having. Looking at fretboard biology once inside the course is what got me thinking that I should just build a tool like this that lets me get to what I want to use and apply faster. But there may be things I’m not thinking about here.  Like maybe we could build some kind of chord progression auditioning tool, that builds off the rest of the tool.   But you also surf these curricula especially the metal one or also just online content focused on more advanced players and let me know if there’s other exercises shapes boxes techniques etc we should consider adding</blockquote><span class="ans">Harmonic major and its seven modes added to every volume as a fourth family; the Berklee metal syllabus compared with the tool; a list of gaps and the progression-auditioner idea.</span></li>
-  <li><time>16:06</time><blockquote>Add the pentatonics. Probably also have a tab or chapter or section which explains how the other scales and modes emerge from or are built on the pentatonics and the caged octave shapes. I don’t need rhythm or ear training work right now. I might want to develop a tool down the road to hear the feel rather than academic count of different and more complex time signatures. One thing I learned at Berklee is that karnatic counting with syllables makes irregular groupings much easier. But yeah for now I would start with the pentatonics and caged octave shapes as a base reference but not to take away from the stuff I asked you about how to apply things in context of the music I like. And then two auditioners. Simple first, to hear scales modes inversions arpeggios etc over a chord instead of over a drone. And then a more full progression auditioner where I can set up a custom progression to audition maybe starting with the suggested chords within a key or mode but be able to add other ones in, and either hear the chords alone or hear the other stuff over top</blockquote><span class="ans">Volume 0, Pentatonics &amp; CAGED: octave shapes and the five CAGED frames, the five pentatonic boxes, every scale as a pentatonic box plus two notes, and the pentatonics hiding in each scale. “Play over: Nothing · Drone · Chord” on every ▶ across the site. The Progression Auditioner. The odd-meter feel tool (Karnatic syllables) is on the roadmap, not built.</span></li>
-  <li><time>17:11</time><blockquote>From your suggestion of things to add, I want you to build arpeggio systems and scale sequences if you can find enough online content to be confident about what it is. But on GitHub, did you publish all of these separately? I wanted to ultimately unify everything into one cohesive comprehensive tool. Or are you pushing multiple pages that link easily between them to achieve the same goal? Answer that question bef for doing anything else</blockquote><span class="ans">Answered first: GitHub had one site of seven linked pages; claude.ai had six separate artifacts. Then the Arpeggios tab (CAGED positions, inversions, string skipping and spread triads next to the sweeps) and the Sequences tab (groups of 3, 4 and 6; 3rds to 6ths; pentatonic, CAGED and three-per-string boxes), with sources.</span></li>
-  <li><time>17:14</time><blockquote>Doesn't need to be visually one single page just want everything to be part of the same unified tool clearly and not just, ok now open the next tool and now open the next tool. If that means A is necessary do A. But within one tool or one app, there can be multiple pages or sections you can tab between</blockquote><span class="ans">One app: Start, Pentatonics, Modes, Triads, Arpeggios, Sequences, Tapping, Auditioner and About as tabs; one settings bar every tab reads; links between tabs carry the chord or scale with them.</span></li>
-  <li><time>17:15</time><blockquote>And all the old pages definitely need to be updated to be as comprehensive and be cohesive with everything that came later without losing their intention or their ability to help me find the sounds and tools I want to work on the stuff I've been promoting about or the stuff needed for the album I've discussed throughout this project</blockquote><span class="ans">Every older volume reads the shared settings (Modes now draws all seven tunings), plays over the same backing and links to the other tabs; the Start tab maps sounds to where they are worked out; colour chords and a tremolo backing in the Auditioner. Nothing removed.</span></li>
- </ol>
+ <section class="blk" aria-labelledby="abListenH">
+  <h2 id="abListenH">The Auditioner's three ways of listening</h2>
+  <ul class="how">
+   <li><b>One mode</b>: the key's scale over every chord. A chord with a note outside it is marked ✕, because the line rubs against it there; a chord that carries the mode's tell says so.</li>
+   <li><b>Follow the chords</b>: each chord gets the scale on its root that holds every chord tone and changes the fewest notes of the key. In-key chords keep the same notes (the card says "same notes"); borrowed chords show exactly which note moves and by how many frets.</li>
+   <li><b>Pitch axis</b>: the key's root held in the bass while the mode over it changes: the major-scale mode that holds each chord, or one you set per chord.</li>
+  </ul>
  </section>
- <section class="blk" id="roadmap" aria-labelledby="rH">
-  <h2 id="rH">The roadmap</h2>
-  <div class="vols">
-  <div class="now"><b>Pentatonics &amp; CAGED</b><p>Volume 0, the base: octave shapes and the five CAGED frames in any tuning, the five pentatonic boxes, each of the 34 scales as a pentatonic box plus two notes, and the pentatonics hiding inside each scale.</p></div>
-  <div class="now"><b>Modes</b><p>Volume I: the brightness ladder, 34 scales in four box types, chord grips, triad pairs and hexatonics, the prog-metal solo toolkit, "Passer", Govan and the genre map. Now in all seven tunings.</p></div>
-  <div class="now"><b>Triads</b><p>Volume II: every triad as three-string strips up the neck; the key's triads, borrowed ones or any triad you name.</p></div>
-  <div class="now"><b>Arpeggios</b><p>Volume II, part 2: sweep shapes on 3 to 7 strings and every string group, and since 17:11 the CAGED positions, inversions up the neck, string-skipping patterns and spread triads.</p></div>
-  <div class="now"><b>Sequences</b><p>Built at 17:11: groups of 3, 4 and 6 and intervals from 3rds to 6ths through pentatonic, CAGED and three-per-string boxes, with tab and pick strokes.</p></div>
-  <div class="now"><b>Tapping</b><p>Volume III: taps in scale runs and on sweeps, string-skipping and two-hand arpeggios, octave and harmonic tapping, clean two-hand textures.</p></div>
-  <div class="now"><b>The Auditioner</b><p>Your own progression from the key's chords, colour chords, moves, borrowed or any chord, looped with a strum, pad, tremolo, arpeggio or power chords, with a line on top.</p></div>
-  <div class="now"><b>One app</b><p>Built at 17:14: these tabs, one settings bar, links that carry context. On GitHub at rohandang-alpha.github.io/guitar-grimoire once GitHub Pages is switched on; source on <a href="https://github.com/rohandang-alpha/guitar-grimoire">GitHub</a>.</p></div>
-  <div><b>Later, when you ask</b><p>Odd meters by feel, not by count: grouping drills spoken in Karnatic syllables (ta-ka, ta-ki-ta, ta-ka-di-mi) over a click, for 5s, 7s and 9s (your 16:06 idea). Also queued: built modal pentatonics (root, 3rd, tell and two more) and a reverse lookup from notes to scales.</p></div>
- </div>
+ <section class="blk" aria-labelledby="abSrcH">
+  <h2 id="abSrcH">Sources and labels</h2>
+  <p>The core tabs are generated from music theory for whatever key, scale and tuning you choose; their lesson sources are listed at the foot of each tab. Song and artist claims live in the Studies tab, each with a label: <b>verified</b> (checked against a score, transcription or recording for this tool), <b>scholarship</b> (a published analysis), <b>publisher</b> or <b>community tab</b> (a transcription), <b>unverified</b> (earlier research not yet checked) and <b>low authority</b> (chord sites and forums).</p>
  </section>
- <section class="blk" id="handoffSec" aria-labelledby="hH">
-  <h2 id="hH">Handoff for other LLMs</h2>
-  <div class="btns"><button type="button" class="btn pri" data-act="copy">Copy handoff</button></div>
-<pre class="handoff" id="handoff">GUITAR GRIMOIRE · HANDOFF (2026-12-06)
-
-THE APP
-One page with tabs: Start · Pentatonics (Vol 0) · Modes (Vol I) · Triads (Vol II) · Arpeggios (Vol II pt 2) · Sequences · Tapping (Vol III) · Auditioner · About.
-One settings bar every tab reads: key, scale (34), guitar (6 or 7 strings), tuning (D, E, Drop D, Drop C, Drop B standard 6-string; B standard, Drop A 7-string), and "Play over" (nothing, a drone or a chord) for every play button. Links between tabs carry a chord or scale with them.
-Source and the full handoff with every prompt and the code map: https://github.com/rohandang-alpha/guitar-grimoire (HANDOFF.md).
-
-VOLUME I (MODES) THEORY HANDOFF
-
-WHO
-Rohan: largely ear-trained guitarist with Berklee-era theory. Wants precise, calibrated, direct answers; no editorialising about artists.
-Instruments: 7-string in B standard / Drop A (rhythm); 6-string PRS in D standard (leads). No 8-string material.
-Base vocab, not to be taught as new: Aeolian, harmonic minor, Phrygian dominant. Teach everything else as one-fret moves from these.
-
-CONVENTIONS
-- Roman numerals measured against the major scale on the same root (E minor: C = bVI, D = bVII).
-- Tell = characteristic note (separates a mode from its ladder neighbour).
-- Rub = avoid note: a scale tone a half step above a tonic-chord tone. Ionian/Mixolydian 4; Aeolian b6; Phrygian b2, b6; Locrian b2; none in Lydian, Dorian, melodic minor, Lydian dominant.
-- Exit = a note outside the mode (the neighbour's tell). Not an avoid note.
-- Every explanation in two layers: theory first, then the fretboard version in rock/metal terms.
-
-FRAMEWORK
-- Brightness ladder on a fixed root: Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian. Each step flattens one note, in the order #4, 7, 3, 6, 2, 5.
-- All 21 harmonic-minor, melodic-minor and harmonic-major modes = one note nudged a fret from a known scale (19 from the ladder; Ultralocrian = Altered with b7 lowered; Lydian augmented #2 = Lydian #2 with the 5 raised). Harmonic major added at the 15:48 request (Berklee Online's Metal Guitar course teaches it as a scale system).
-- Hexatonic of two ladder neighbours = omit the one note they disagree on.
-- Triad pairs: two triads a whole step apart = 6 notes. Two majors = IV + V of some key, missing that key's 3rd. One device behind Celtic hexatonics, Premier Guitar's F + G over Dm7, Per Nilsson's six-note altered sound (Eb + F over A7) and the GearStrings "Abasi" set (E + F#m).
-- Boxes: traditional 5 positions (CAGED windows, 5-fret span, 2-3 notes per string), 3NPS (7 per mode), 4NPS as two-string octave cells (two tetrachords). A 7-string box = the 6-string box on the top six strings plus the 7th string.
-- Exotic and symmetric family (added Dec 6, on request): whole tone (repeats every 2 frets; over 7#5, aug), diminished whole-half (over dim7) and half-whole (over 7b9; repeats every 3 frets), Hungarian minor (harmonic minor with #4 = mode 4 of Byzantine), Byzantine (double harmonic major = Phrygian dominant with a natural 7), classical melodic minor (raised 6 and 7 going up, natural minor coming down; the chord beats the direction: V keeps the 7, iv keeps the b6). Half-diminished = Locrian natural 2; Super Locrian = Altered.
-
-CONSTRAINTS FROM THE DEC 6 THREAD
-- Solos tell a story; write the music behind the solo first (Peter Wichers). Model: Katatonia "Passer" (Roger Oejersson).
-- Anchor rule (Gary Thomas story): complexity needs a repeated motif; pitch axis works because the axis repeats.
-- Pitch-axis scope: 2-4 bar loops or a short returning chord loop, never a whole solo on one power chord (Rohan, 07:49).
-- No blues V-I or pentatonic lick to resolve modal loops; a borrowed chord must not become a key change.
-- No album assignments in theory guides. No trivia about where bands are from.
-- New chord analyses: search and cite, don't guess. Label source authority (chord sites and GearStrings are low authority).
-
-CORRECTIONS TO MUSE'S DRAFTS (chapter X has details)
-1. "Avoid notes" were defined as exits; the real rubs are listed above.
-2. Opeth "Benighted" Gmaj7/E = Em9; F# is the 9th, not a Dorian 6th.
-3. Phrygian = Aeolian with b2 only.
-4. Draft 1's harmonic-minor mode chord qualities were wrong; draft 2's are right.
-5. Hexatonics: Lydian/Ionian = 1 2 3 5 6 7; Phrygian/Locrian = 1 b2 b3 4 b6 b7.
-6. E-A#-D-G# = E7#11 shell, not a quartal stack.
-7. C+ = E+ = G#+ (same notes); moving an aug triad by a major 3rd does not modulate.
-8. CAFO is on the 2009 debut; the "Abasi sequence" set is E + F#m (E major minus 7).
-9. Passer: F Aeolian/Phrygian/Dorian clash with the transcribed E and F chords; all three chords fit A harmonic minor heard from F (F Lydian #2). Ear-level hypothesis.
-10. STP "Vasoline" Eb = borrowed bVI (Mixolydian + Aeolian).
-11. Dropped as unverified: "Cemeteries of London" D5 drone; the "In Bloom" third-relations line; the "Everything I Try to Do..." analysis.
-
-OPEN THREADS
-- Passer: confirm the tuning and the intro solo's notes against audio; check whether Oejersson plays the D (A harmonic minor) or leaves the slot open; the B5 section.
-- Early In Flames: Rohan suspects 6/8 and Dorian; needs specific songs and transcriptions.
-- Per Nilsson's posts: verify.
-
-ROADMAP
-Built: Pentatonics & CAGED; Modes; Triad Map; Arpeggios (sweeps, CAGED positions, inversions, string skipping, spread triads); Sequences (groups of 3, 4, 6; 3rds to 6ths; pentatonic, CAGED and 3NPS boxes); Tapping; the Progression Auditioner (colour chords, tremolo backing); all as one app (17:14).
-Later, not built: an odd-meter feel trainer using Karnatic syllables; built modal pentatonics (root, 3rd, tell and two more); a reverse lookup from notes to scales.</pre>
+ <section class="blk" aria-labelledby="abKeepH">
+  <h2 id="abKeepH">What it keeps</h2>
+  <p>Your settings, your progression and each tab's view are kept in this browser (localStorage) and nowhere else. Nothing is sent anywhere; apart from the fonts, the page needs no network once it has loaded. Sound is synthesised in the page. On an iPhone, sound needs the silent switch off.</p>
+ </section>
+ <section class="blk" aria-labelledby="abDocH">
+  <h2 id="abDocH">Documentation and source</h2>
+  <p><a href="https://github.com/rohandang-alpha/guitar-grimoire/blob/main/DOCUMENTATION.md">DOCUMENTATION.md</a> explains the tool for anyone continuing it, person or language model: its purpose, design rules, architecture, every module, how to build and test it, and the requests it was built from. Source: <a href="https://github.com/rohandang-alpha/guitar-grimoire">github.com/rohandang-alpha/guitar-grimoire</a>. Built with Claude.</p>
  </section>
 </div>
-<footer class="wrap foot"><p>Settings and each tab's state are kept in this browser only. Fonts load from Google Fonts; everything else is in the page.</p></footer>
 </section>
 </main>
 <script src="js/engine.js"></script>
@@ -2542,6 +2304,7 @@ Later, not built: an odd-meter feel trainer using Karnatic syllables; built moda
 <script src="js/arpsys.js"></script>
 <script src="js/seq.js"></script>
 <script src="js/backing.js"></script>
+<script src="js/loop.js"></script>
 <script src="js/app.js"></script>
 <script src="js/start.js"></script>
 <script src="js/pentatonics.js"></script>
@@ -2551,7 +2314,8 @@ Later, not built: an odd-meter feel trainer using Karnatic syllables; built moda
 <script src="js/sequences.js"></script>
 <script src="js/tapping.js"></script>
 <script src="js/progressions.js"></script>
+<script src="js/studies.js"></script>
 <script src="js/about.js"></script>
-<script>GG.start(['start','pentatonics','modes','triads','arpeggios','sequences','tapping','auditioner','about']);</script>
+<script>GG.start(['start','pentatonics','modes','triads','arpeggios','sequences','tapping','auditioner','studies','about']);</script>
 </body>
 </html>

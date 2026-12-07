@@ -1,16 +1,19 @@
-"""Smoke test for the app (index.html): one page, nine tabs, one settings bar.
+"""Smoke test for the app (index.html): one page, ten tabs, one settings bar, one transport.
 
   1  every tab, laptop and phone: no script errors, the tab marked current, only its section shown, nothing wider
      than the screen, tab links not overlapping
   2  the settings bar drives every tab: key, scale, guitar and tuning chosen once show up in each section,
-     and survive a reload; Modes draws every tuning, Drop D included; a scale picked in the Modes atlas
-     becomes the app's scale
+     and survive a reload; Modes draws every tuning, Drop D included; the ladder and a scale picked in the
+     Modes atlas both set the app's scale, and a family tab only browses
   3  links between tabs carry their context: a chord from Triads into the Auditioner and Arpeggios, an arpeggio
-     to Triads, the atlas to Arpeggios with the scale's arpeggios open; chapter hashes (#genres) open Modes there;
-     the old page names redirect to their tab
-  4  "Play over": every ▶ in every tab sounds over a chord (7 oscillators a chord), a drone (4) or nothing;
-     ■ Stop in the tab bar silences what is playing
-  5  the Auditioner: presets, chord scales, moves, transposition, colour chords, every backing style
+     to Triads, the atlas to Arpeggios with the scale's arpeggios open; chapter hashes that moved (#genres,
+     #passer) open their study; #study-<id> opens a study; the old page names redirect to their tab
+  4  "Play over": every ▶ in every tab sounds over a chord (7 oscillators a chord), a drone (4), nothing, or
+     your loop; ■ Stop in the tab bar silences what is playing; a loop stops when another tab plays
+  5  the Auditioner: typed chords, presets, undo, the three ways of listening (same notes over in-key chords,
+     A against A♯ over F♯7 in B Dorian, pitch axis over a held root), moves, transposition, colour chords,
+     every backing style
+  7  Studies: every study opens; its chords play; "Open in the Auditioner" loads them
   6  Arpeggios: every system draws its shapes and plays; Sequences: every pattern and box draws tab and plays
 
   python3 build.py && python3 tests/test_app.py
@@ -22,7 +25,7 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8765
 BASE = f'http://127.0.0.1:{PORT}/'
-TABS = ['start', 'pentatonics', 'modes', 'triads', 'arpeggios', 'sequences', 'tapping', 'auditioner', 'about']
+TABS = ['start', 'pentatonics', 'modes', 'triads', 'arpeggios', 'sequences', 'tapping', 'auditioner', 'studies', 'about']
 COUNT = """
 window.__osc = 0; window.__src = 0;
 const _o = AudioContext.prototype.createOscillator; AudioContext.prototype.createOscillator = function () { window.__osc++; return _o.apply(this, arguments); };
@@ -66,7 +69,7 @@ async def main():
                 pg.on('pageerror', lambda e, errs=errs: errs.append(str(e)))
                 await pg.goto(BASE + 'index.html'); await pg.wait_for_timeout(400)
                 ntabs = await pg.locator('.app-tabs a').count()
-                check(ntabs == 9, f'{w}px: {ntabs} tabs')
+                check(ntabs == 10, f'{w}px: {ntabs} tabs')
                 for t in TABS:
                     await tab(pg, t)
                     cur = await pg.locator('.app-tabs a[aria-current="page"]').get_attribute('data-tab')
@@ -112,8 +115,13 @@ async def main():
                 await pg.select_option('#gTun', tn)
                 v = await pg.inner_text('#s-modes #heroInst')
                 check(('Drop D' if tn == 'dd6' else 'Drop B') in v, f'modes draws {tn}: {v}')
-            # a scale picked in the atlas becomes the app's scale
+            # one active scale: the ladder and the atlas both set it; a family tab only browses
+            await pg.click('#s-modes [data-act=darker]'); await pg.wait_for_timeout(100)
+            v = await pg.evaluate("[document.querySelector('#gMode').value, document.querySelector('#s-modes #rungName').textContent]")
+            check(v == ['locrian', 'E Locrian'], f'the ladder sets the scale for every tab: {v}')
             await pg.click('#s-modes #famTabs button[data-fam="hm"]')
+            v = await pg.evaluate("document.querySelector('#gMode').value")
+            check(v == 'locrian', f'a family tab only browses: {v}')
             await pg.click('#s-modes #modeChips button[data-mode="phrygian-dominant"]')
             v = await pg.evaluate("document.querySelector('#gMode').value")
             check(v == 'phrygian-dominant', f'the atlas sets the scale for every tab: {v}')
@@ -145,9 +153,10 @@ async def main():
             await pg.wait_for_timeout(300)
             v = await pg.evaluate("[location.hash, document.querySelector('#s-arpeggios #scaleBox').open, document.querySelectorAll('#s-arpeggios #sChips button').length]")
             check(v[0] == '#arpeggios' and v[1] and v[2] > 10, f'modes atlas → arpeggios inside the scale: {v}')
-            await pg.goto(BASE + 'index.html#genres'); await pg.wait_for_timeout(500)
-            v = await pg.evaluate("[!document.getElementById('s-modes').hidden, Math.round(document.getElementById('genres').getBoundingClientRect().top)]")
-            check(v[0] and 0 <= v[1] < 200, f'#genres opens Modes at the genre map: {v}')
+            for h, sid in [('genres', 'viva-la-vida'), ('passer', 'passer'), ('study-govan', 'govan')]:
+                await pg.goto(BASE + 'index.html#' + h); await pg.wait_for_timeout(500)
+                v = await pg.evaluate("[!document.getElementById('s-studies').hidden, (document.querySelector('#s-studies .stlist button[aria-current=true]') || {}).dataset]")
+                check(v[0] and v[1] and v[1].get('study') == sid, f'#{h} opens the {sid} study: {v}')
             for old, sec in [('modes.html', 'modes'), ('sweeps.html', 'arpeggios'), ('progressions.html', 'auditioner')]:
                 await pg.goto(BASE + old); await pg.wait_for_timeout(500)
                 v = await pg.evaluate('[location.pathname, location.hash]')
@@ -164,13 +173,13 @@ async def main():
             await pg.goto(BASE + 'index.html#start'); await pg.wait_for_timeout(400)
             for t, sels in PLAYS.items():
                 await tab(pg, t)
-                for mode, want_n in [('chord', 7), ('drone', 4), ('none', 0)]:
+                for mode, want_n in [('chord', 7), ('drone', 4), ('none', 0), ('loop', -1)]:
                     await pg.click(f'#gBack button[data-grb-mode={mode}]')
                     for sel in sels:
                         o0, s0 = await pg.evaluate('[window.__osc, window.__src]')
                         await pg.click(f'#s-{t} {sel}'); await pg.wait_for_timeout(60)
                         o1, s1 = await pg.evaluate('[window.__osc, window.__src]')
-                        ok = s1 > s0 and ((o1 - o0) == 0 if not want_n else (o1 - o0) >= want_n and (o1 - o0) % want_n == 0)
+                        ok = s1 > s0 and (True if want_n < 0 else (o1 - o0) == 0 if not want_n else (o1 - o0) >= want_n and (o1 - o0) % want_n == 0)
                         check(ok, f'{t} {sel} over {mode}: +{o1 - o0} oscillators, +{s1 - s0} notes')
                 await pg.click('#gBack button[data-grb-mode=chord]')
             # ■ Stop: nothing is left sounding
@@ -193,15 +202,26 @@ async def main():
             await pg.click('#s-auditioner #presets button[data-preset="1"]')
             names = await pg.locator('#s-auditioner #prog .slot h3').all_inner_texts()
             check(names == ['Bm', 'G', 'A', 'Bm'], f'auditioner preset i–♭VI–♭VII–i in B minor: {names}')
+            await pg.click('#s-auditioner #listen button[data-v=one]')
             cs = await pg.locator('#s-auditioner #prog .slot .cs').all_inner_texts()
-            check(cs == ['B Aeolian', 'G Lydian', 'A Mixolydian', 'B Aeolian'], f'scales over the diatonic chords: {cs}')
+            check(cs == ['in B Aeolian', 'has the tell: G', 'in B Aeolian', 'in B Aeolian'], f'one mode: the cards say what each chord does in B Aeolian: {cs}')
+            await pg.click('#s-auditioner #listen button[data-v=follow]')
+            cs = await pg.locator('#s-auditioner #prog .slot .cs').all_inner_texts()
+            check(cs == ['B Aeolian · same notes', 'G Lydian · same notes', 'A Mixolydian · same notes', 'B Aeolian · same notes'], f'follow the chords: in-key chords keep the same notes: {cs}')
             await pg.click('#s-auditioner #moves button:has-text("Harmonic-minor V")')
             last = await pg.locator('#s-auditioner #prog .slot .cs').last.inner_text()
             check(last.startswith('F♯ Phrygian dominant') and 'A → A♯' in last, f'the harmonic-minor V gets Phrygian dominant, A → A♯: {last}')
-            await pg.locator('#s-auditioner #prog .slot').nth(4).locator('[data-act=left]').click()
+            await pg.locator('#s-auditioner #prog .slot').nth(4).click()
+            await pg.click('#s-auditioner #slotBar [data-act=left]')
             names = await pg.locator('#s-auditioner #prog .slot h3').all_inner_texts()
             check(names == ['Bm', 'G', 'A', 'F♯', 'Bm'], f'moved F♯ one place earlier: {names}')
-            await pg.locator('#s-auditioner #prog .slot').nth(0).locator('[data-act=del]').click()
+            await pg.locator('#s-auditioner #prog .slot').nth(0).click()
+            await pg.click('#s-auditioner #slotBar [data-act=del]')
+            await pg.click('#s-auditioner #undo')
+            names = await pg.locator('#s-auditioner #prog .slot h3').all_inner_texts()
+            check(names == ['Bm', 'G', 'A', 'F♯', 'Bm'], f'undo brings the chord back: {names}')
+            await pg.locator('#s-auditioner #prog .slot').nth(0).click()
+            await pg.click('#s-auditioner #slotBar [data-act=del]')
             await pg.select_option('#gKey', '4')
             names = await pg.locator('#s-auditioner #prog .slot h3').all_inner_texts()
             check(names == ['C', 'D', 'B', 'Em'], f'a new key transposes the progression: {names}')
@@ -210,14 +230,48 @@ async def main():
             await pg.click('#s-auditioner #colour button:has-text("Em9")')
             v = await pg.locator('#s-auditioner #prog .slot h3').last.inner_text()
             check(v == 'Em9', f'a colour chord joins the progression: {v}')
+            # typed chords, and what the line plays in each way of listening
+            await pg.evaluate("GG.set({ root: 11, mode: 'dorian' })")
+            await pg.fill('#s-auditioner #typeIn', 'Bm7 E7 F#7')
+            await pg.click('#s-auditioner #typeForm button[type=submit]')
+            names = await pg.locator('#s-auditioner #prog .slot h3').all_inner_texts()
+            check(names == ['Bm7', 'E7', 'F♯7'], f'typed chords: {names}')
+            await pg.fill('#s-auditioner #typeIn', 'Bm7 Xq9')
+            await pg.click('#s-auditioner #typeForm button[type=submit]')
+            v = await pg.inner_text('#s-auditioner #typeErr')
+            names = await pg.locator('#s-auditioner #prog .slot h3').all_inner_texts()
+            check('Xq9' in v and names == ['Bm7', 'E7', 'F♯7'], f'an unknown chord is reported and nothing changes: {v!r} {names}')
+            await pg.evaluate("() => { window.__rec = []; const o = GRB.pluck; GRB.pluck = function (m) { window.__rec.push(m); return o.apply(this, arguments); }; }")
+            got = {}
+            for lis in ['one', 'follow']:
+                await pg.click(f'#s-auditioner #listen button[data-v={lis}]')
+                await pg.evaluate('window.__rec.length = 0')
+                await pg.click('#s-auditioner #play'); await pg.wait_for_timeout(200); await pg.click('#s-auditioner #stop')
+                got[lis] = await pg.evaluate("window.__rec.slice(16, 24).map(m => m % 12)")
+            check(9 in got['one'] and 10 not in got['one'] and 10 in got['follow'] and 9 not in got['follow'], f'over F♯7 in B Dorian: A in one mode, A♯ following the chords: {got}')
+            await pg.evaluate("GG.set({ root: 11, mode: 'aeolian' })")
+            await pg.fill('#s-auditioner #typeIn', 'G/B E/B')
+            await pg.click('#s-auditioner #typeForm button[type=submit]')
+            await pg.click('#s-auditioner #listen button[data-v=axis]')
+            cs = await pg.locator('#s-auditioner #prog .slot .cs').all_inner_texts()
+            check(cs == ['B Aeolian · same notes', 'B Dorian · G → G♯'], f'pitch axis over B: {cs}')
+            await pg.click('#s-auditioner #listen button[data-v=follow]')
             for style in ['strum', 'pad', 'tremolo', 'arp', 'power']:
                 await pg.select_option('#s-auditioner #style', style)
-                for over in ['none', 'cscale', 'triad']:
-                    await pg.select_option('#s-auditioner #over', over)
+                for line in ['none', 'scale', 'triad']:
+                    await pg.select_option('#s-auditioner #line', line)
                     s0 = await pg.evaluate('window.__src + window.__osc')
                     await pg.click('#s-auditioner #play'); await pg.wait_for_timeout(60); await pg.click('#s-auditioner #stop')
                     s1 = await pg.evaluate('window.__src + window.__osc')
-                    check(s1 > s0, f'auditioner plays: {style} with {over}')
+                    check(s1 > s0, f'auditioner plays: {style} with {line}')
+            # one transport: the loop keeps going across tabs, and stops when another tab plays
+            await pg.click('#s-auditioner #play'); await pg.wait_for_timeout(100)
+            await tab(pg, 'sequences')
+            v1 = await pg.evaluate('[GRL.playing(), document.querySelector("#gStop").textContent]')
+            await pg.click('#s-sequences #sqPlay'); await pg.wait_for_timeout(100)
+            v2 = await pg.evaluate('GRL.playing()')
+            check(v1[0] and 'Your loop' in v1[1] and not v2, f'the loop survives a tab change, is named by Stop, and stops when another tab plays: {v1} {v2}')
+            await pg.click('#gStop')
             check(not errs, f'no script errors in the auditioner: {errs[:2]}')
 
             # 6 · Arpeggios systems and Sequences
@@ -251,6 +305,28 @@ async def main():
             s1 = await pg.evaluate('window.__src')
             check(s1 - s0 > 20, f'sequences plays the whole line: +{s1 - s0} notes')
             check(not errs, f'no script errors in arpeggios and sequences: {errs[:2]}')
+
+            # 7 · Studies
+            await tab(pg, 'studies')
+            ids = await pg.evaluate("[...document.querySelectorAll('#s-studies .stlist button[data-study]')].map(b => b.dataset.study)")
+            check(len(ids) >= 10, f'studies listed: {ids}')
+            for sid in ids:
+                await pg.click(f'#s-studies .stlist button[data-study="{sid}"]')
+                h = await pg.inner_text('#s-studies #stView h2')
+                parts = await pg.locator('#s-studies #stView details.part').count()
+                check(h and parts >= 1, f'study {sid}: {h!r}, {parts} parts')
+            await pg.click('#s-studies .stlist button[data-study="passer"]')
+            s0 = await pg.evaluate('window.__src')
+            await pg.click('#s-studies #stView button[data-play="0"]'); await pg.wait_for_timeout(80)
+            s1 = await pg.evaluate('window.__src')
+            await pg.click('#s-studies #stView [data-go=auditioner]'); await pg.wait_for_timeout(300)
+            names = await pg.locator('#s-auditioner #prog .slot h3').all_inner_texts()
+            cs = await pg.locator('#s-auditioner #prog .slot .cs').all_inner_texts()
+            key = await pg.evaluate("[document.querySelector('#gKey').value, document.querySelector('#gMode').value]")
+            check(s1 > s0 and names == ['Fm', 'Fm', 'B♭m7', 'E', 'E', 'F♯sus2'] and cs[3].startswith('E Lydian') and key == ['5', 'aeolian'],
+                  f'the Passer study plays and opens in the Auditioner: +{s1 - s0} {names} {cs[3:4]} {key}')
+            await pg.click('#gStop')
+            check(not errs, f'no script errors in studies: {errs[:2]}')
             await b.close()
     finally:
         srv.terminate()

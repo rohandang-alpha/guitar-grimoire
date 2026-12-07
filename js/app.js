@@ -48,7 +48,7 @@ window.GG = (function () {
     var lst = st.inst === 'six' ? SIX : SEVEN;
     $('#gTun').innerHTML = lst.map(function (x) { return '<option value="' + x + '"' + (x === tuning() ? ' selected' : '') + '>' + esc(G.TUN[x].name) + ' · ' + esc(G.TUN[x].names.join(' ')) + '</option>'; }).join('');
     var sm = $('#gSum'), sum = G.ROOTS[st.root].n + ' ' + m.name + ' · ' + t.inst + ' ' + t.name; if (sm) sm.textContent = sum;
-    var jb = $('#gJump'); if (jb) jb.textContent = '⚙ ' + sum;
+    var jb = $('#gJump'); if (jb) jb.innerHTML = '⚙ <b>' + esc(G.ROOTS[st.root].n + ' ' + m.name) + '</b><span class="long"> · ' + esc(t.inst + ' ' + t.name) + '</span>';
   }
   function wire() {
     $('#gKey').onchange = function () { set({ root: +this.value }); };
@@ -64,13 +64,21 @@ window.GG = (function () {
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     }
     if (window.GRB) window.GRB.mount($('#gBack'), function () { var s = cur && secs[cur]; return s && s.auto ? s.auto() : window.GRB.fromMode(G, G.MODE[st.mode], G.ROOTS[st.root], false); });
+    /* ■ Stop names what is playing, so a loop left running while you browse other tabs is never hidden */
+    var sb = $('#gStop');
+    if (window.GRB && sb) window.GRB.on(function (label) { sb.textContent = label ? '■ Stop · ' + label : '■ Stop'; sb.classList.toggle('live', !!label); });
+    if (window.GRL) window.GRL.on(function (ev) { if (ev === 'slots' || ev === 'settings') window.GRB.refresh(); });
   }
 
   /* ---------- sections and links ---------- */
-  /* a hash names a section (#modes) or an element inside one (#atlas, a chapter of Modes) */
+  /* a hash names a section (#modes), an element inside one (#atlas, a chapter of Modes), or a study (#study-passer).
+     Chapters that moved to Studies keep working: #genres, #passer, #govan and #solo open the matching study. */
+  var MOVED = { genres: 'viva-la-vida', passer: 'passer', govan: 'govan', solo: 'prog-solo', audit: null, msources: null, summary: null };
   function resolve(h) {
     h = (h || '').replace(/^#/, '');
     if (defs[h]) return { sec: h };
+    if (/^study-/.test(h) && defs.studies) return { sec: 'studies', p: { study: h.slice(6) } };
+    if (h in MOVED && defs.studies) return MOVED[h] ? { sec: 'studies', p: { study: MOVED[h] } } : { sec: 'modes' };
     var el = h ? document.getElementById(h) : null, s = el && el.closest('.sec');
     if (s && defs[s.dataset.sec]) return { sec: s.dataset.sec, el: el };
     return { sec: 'start' };
@@ -107,7 +115,7 @@ window.GG = (function () {
     order = ids;
     bar(); wire();
     window.addEventListener('hashchange', function () {
-      var r = resolve(location.hash), p = pending; pending = null;
+      var r = resolve(location.hash), p = pending || r.p || null; pending = null;
       if (r.sec !== cur || p) show(r.sec, p);
       land(p, r.el);
     });
@@ -123,7 +131,7 @@ window.GG = (function () {
       if (e.target.closest('#gStop')) stop();
     });
     var r = resolve(location.hash);
-    show(r.sec, null);
+    show(r.sec, r.p || null);
     if (r.el) setTimeout(function () { r.el.scrollIntoView(); }, 0);
   }
   /* a link to another section, as HTML: GG.link('triads', 'See its triads', { chord: { pc: 4, iv: [0, 3, 7] } }) */

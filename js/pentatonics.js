@@ -76,6 +76,8 @@ GG.section('pentatonics', function (root, app) {
 
   /* ---------------- sound ---------------- */
   const upDown = notes => { const u = notes.map(x => x.midi).sort((a, b) => a - b); return u.concat(u.slice(0, -1).reverse()); };
+  /* up through one box and down through another: classical melodic minor comes down through its natural-minor notes */
+  const upThenDown = (a, b) => { const u = a.map(x => x.midi).sort((p, q) => p - q), top = u[u.length - 1]; return u.concat(b.map(x => x.midi).filter(x => x < top).sort((p, q) => q - p)); };
   function play(ms, auto) {
     B.stop(); const I = B.io(); if (!I) return;
     const step = STEP[S.speed], t0 = I.ctx.currentTime + 0.12;
@@ -169,15 +171,17 @@ GG.section('pentatonics', function (root, app) {
       (add.length ? ` and adds the ${esc(list(add))}` : '') + `. Its tell, the ${esc(list(tl))}, is ${esc(where[0] || 'in the pentatonic')}: the note to lean on so the scale is heard. ${esc(m.sound || '')}`;
     $('#growGuitar').innerHTML = `Keep the ${esc(pn)} boxes from section 2. The added ${add.length === 1 ? 'note sits' : 'notes sit'} in the gaps, a fret or two from a box note` +
       (mv.length ? `; the gold ${mv.length === 1 ? 'note is a pentatonic note' : 'notes are pentatonic notes'} moved one fret on the same string (the dashed ring is where ${mv.length === 1 ? 'it was' : 'they were'})` : '') +
-      `. Each box below is one of the scale's five CAGED positions, so these are the same five places your hand already knows.`;
+      `. Each box below is one of the scale's five CAGED positions, so these are the same five places your hand already knows.` +
+      (m.down ? ' The boxes show the notes going up; each ▶ comes back down through the natural-minor notes, as the scale does.' : '');
     $('#growDrill').textContent = `Play ${sk.P.name.toLowerCase()} box 1 over the chord, then the same box with the ${list(add) || 'new notes'}; land on the ${list(tl)} and hear it against the chord, then resolve it a fret to a chord tone.`;
     $('#growLinks').innerHTML = app.link('sequences', `Run sequences through these boxes`, { system: 'caged' }) + app.link('arpeggios', `Arpeggios in ${root.n} ${m.name}`, { scale: true }) +
       app.link('triads', `Its triads up the neck`) + app.link('auditioner', `Loop its chords`, { preset: 'home' }) + app.link('modes', `${m.name} in the mode atlas`, { at: 'atlas' });
     const boxes = [1, 2, 3, 4, 5].map(pos => G.pentScaleBox(m, root, tun, pos, 2));
+    const md = m.down ? Object.assign({}, m, { id: m.id + '-down', deg: m.down.slice(), down: null, alt: null }) : null;
     $('#growCards').innerHTML = boxes.map((bx, i) => {
       const sp = span(bx, tun), notes = bx.map(x => ({ s: x.s, f: x.f, midi: x.midi, cls: growCls(x, m), label: lab(root, x.d) }));
       const ghosts = bx.filter(x => x.role === 'move').map(x => ({ s: x.s, f: x.from }));
-      PLAY['g' + i] = { ms: upDown(bx), auto: homeChord };
+      PLAY['g' + i] = { ms: md ? upThenDown(bx, G.pentScaleBox(md, root, tun, i + 1, 2)) : upDown(bx), auto: homeChord };
       const title = `Box ${i + 1}${bx.caged ? ` · ${bx.caged} shape` : ''}`;
       return `<article class="bx c${i}"><div class="bxh"><h3>${title}<small>frets ${sp[0]}–${sp[1]}</small></h3><button type="button" class="btn sm" data-play="g${i}" aria-label="Play ${esc(title)}">▶</button></div>` +
         `<div class="dg">${boxSVG(notes, tun, t.names, `${root.n} ${m.name} grown from ${pn} box ${i + 1}`, ghosts)}</div></article>`;

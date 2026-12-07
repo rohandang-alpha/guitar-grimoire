@@ -138,12 +138,14 @@
     return out;
   }
   /* fingering: one finger per fret from the lowest fret, the pinky takes a five-fret reach */
+  /* fretting-hand fingers 1-4 by fret inside the shape; an open string is 0 and takes no finger */
   function fingers(x) {
-    var body = x.notes.filter(function (n) { return !n.ext; }).map(function (n) { return n.f; });
+    var body = x.notes.filter(function (n) { return !n.ext && n.f > 0; }).map(function (n) { return n.f; });
+    if (!body.length) return x.notes.map(function (n) { return n.f === 0 ? 0 : 'T'; });
     var frets = body.filter(function (f, i, a) { return a.indexOf(f) === i; }).sort(function (a, b) { return a - b; });
     var lo = frets[0], span = frets[frets.length - 1] - lo, map = {};
     frets.forEach(function (f) { var r = f - lo; map[f] = span <= 3 ? r + 1 : Math.min(4, Math.floor(1 + r * 3 / span + 0.5)); });
-    return x.notes.map(function (n) { return n.ext ? (n.f - lo >= 6 ? 'T' : 4) : map[n.f]; });
+    return x.notes.map(function (n) { return n.f === 0 ? 0 : n.ext ? (n.f - lo >= 6 ? 'T' : 4) : map[n.f]; });
   }
   /* the up-and-back cycle with pick strokes and legato marks */
   function cycle(x) {

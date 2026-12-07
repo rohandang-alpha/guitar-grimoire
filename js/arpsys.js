@@ -113,8 +113,11 @@
       var best = null, cur = [];
       var rec = function (j, prev, lo, hi, jumps) {
         if (j === S.length) {
-          var sc = (hi - lo) * 100 + jumps * 10 + Math.abs((lo + hi) / 2 - (f0 + 2));
-          if (!best || sc < best.sc) best = { sc: sc, notes: cur.slice(), jumps: jumps };
+          /* a shape that leaves a chord tone out entirely loses to any complete one */
+          var have = {}; cur.forEach(function (x) { have[mod(x.p, 12)] = 1; });
+          var miss = pcs.filter(function (q) { return !have[q]; }).length;
+          var sc = miss * 10000 + (hi - lo) * 100 + jumps * 10 + Math.abs((lo + hi) / 2 - (f0 + 2));
+          if (!best || sc < best.sc) best = { sc: sc, notes: cur.slice(), jumps: jumps, miss: miss };
           return;
         }
         var st = S[j], a = j === 0 ? tun[S[0]] + f0 : nextTone(pcs, prev);
@@ -131,11 +134,22 @@
       rec(0, null, 99, -1, 0);
       return best;
     }
+    /* the most compact complete shape (five frets, then six, then seven); if none holds every chord tone, the most
+       compact one, marked with the chord tones it leaves out (on drop tunings two strings a set apart can be octaves) */
+    var NAMES = { 0: 'root', 2: '9th', 3: '♭3', 4: '3rd', 5: '4th', 6: '♭5', 7: '5th', 8: '♯5', 9: '6th', 10: '♭7', 11: '7th' };
     for (var k = 0; k < n; k++) {
-      var base = fR + iv[k], starts = [base, base - 12, base + 12].filter(function (f) { return f >= 0 && f + 4 <= FMAX; }), best = null;
-      for (var span = 5; span <= 7 && !best; span++) for (var i = 0; i < starts.length && !best; i++) best = from(starts[i], span);
+      var base = fR + iv[k], starts = [base, base - 12, base + 12].filter(function (f) { return f >= 0 && f + 4 <= FMAX; }), best = null, first = null;
+      for (var span = 5; span <= 7 && !(best && best.miss === 0); span++) for (var i = 0; i < starts.length && !(best && best.miss === 0); i++) {
+        var b = from(starts[i], span); if (!b) continue;
+        if (!first) first = b;
+        if (b.miss === 0) best = b;
+      }
+      best = best || first;
       if (!best) continue;
-      var y = wrap(best.notes, pcs); y.k = k; y.jumps = best.jumps; out.push(y);
+      var y = wrap(best.notes, pcs); y.k = k; y.jumps = best.jumps;
+      var got = {}; best.notes.forEach(function (x) { got[mod(x.p, 12)] = 1; });
+      y.missing = iv.filter(function (x) { return !got[mod(pc + x, 12)]; }).map(function (x) { return NAMES[mod(x, 12)] || String(x); });
+      out.push(y);
     }
     return out.sort(function (a, b) { return a.lo - b.lo || a.k - b.k; });
   }

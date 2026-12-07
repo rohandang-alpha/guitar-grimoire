@@ -49,40 +49,52 @@ a{color:var(--acc)}
 </head>
 <body>
 <header class="top"><div class="wrap">
- <p class="eyebrow">Built with Claude, one volume at a time</p>
+ <p class="eyebrow">A playable fretboard reference</p>
  <h1>Guitar Grimoire</h1>
- <p class="sub">Pentatonics, modes, triads, arpeggios, sequences and tapping for 6- and 7-string guitar, drawn the way a teacher would, in any key, any of 34 scales and seven tunings, with an auditioner for your own progressions. Every diagram plays, over a chord or a drone if you like.</p>
+ <p class="sub">Pentatonics, modes, triads, arpeggios, sequences and tapping for 6- and 7-string guitar, drawn the way a teacher would draw them, in any key, 34 scales and seven tunings. Every diagram plays, over a chord, a drone or your own loop.</p>
  <p id="now"></p>
 </div></header>
 <div class="wrap">
+ <h2 class="sh">Find a sound</h2>
+ <p class="cap">Where each kind of sound is worked out. Everything follows the key and scale in the settings bar.</p>
+ <ul class="find">
+  <li><div><b>Dark, but not plain minor</b><span>Each mode is one note, one fret, from its neighbour.</span></div><nav aria-label="Dark, but not plain minor"><a href="#ladder">Modes · brightness ladder</a><a href="#atlas">Modes · mode atlas</a></nav></li>
+
+  <li><div><b>One mode over a whole progression</b><span>Hear what a mode does to chords you already play.</span></div><nav aria-label="One mode over a whole progression"><a href="#auditioner" data-go="auditioner" data-p='{"listen": "one"}'>Auditioner · one mode</a><a href="#top">Modes · over its vamp</a></nav></li>
+
+  <li><div><b>A scale that changes with each chord</b><span>Borrowed chords and the one note that moves.</span></div><nav aria-label="A scale that changes with each chord"><a href="#auditioner" data-go="auditioner" data-p='{"listen": "follow"}'>Auditioner · follow the chords</a><a href="#borrow">Triads · borrowed triads</a></nav></li>
+
+  <li><div><b>Same root, the light changes</b><span>Pitch axis: modes swapped over a held root.</span></div><nav aria-label="Same root, the light changes"><a href="#auditioner" data-go="auditioner" data-p='{"listen": "axis"}'>Auditioner · pitch axis</a><a href="#study-parallel">Studies · parallel major and minor</a></nav></li>
+
+  <li><div><b>A loop that never quite lands</b><span>Start on IV, borrow a chord, skip the V–I.</span></div><nav aria-label="A loop that never quite lands"><a href="#borrow">Triads · borrowed triads</a><a href="#study-viva-la-vida">Studies · Coldplay</a></nav></li>
+
+  <li><div><b>Folk melody inside heavy music</b><span>Drones, double tonics, six-note scales, twin leads in 3rds.</span></div><nav aria-label="Folk melody inside heavy music"><a href="#pairs">Modes · six-note scales</a><a href="#sequences" data-go="sequences" data-p='{"pattern": "i3"}'>Sequences · 3rds</a><a href="#study-british-folk">Studies · folk</a></nav></li>
+
+  <li><div><b>Jazz vocabulary in a solo</b><span>Triad pairs, symmetric scales, outside-in moves.</span></div><nav aria-label="Jazz vocabulary in a solo"><a href="#pairs">Modes · triad pairs</a><a href="#exotic">Modes · symmetric scales</a><a href="#study-prog-solo">Studies · prog-metal soloing</a></nav></li>
+
+  <li><div><b>Chords that aren't power chords</b><span>9ths, 11ths, sus and 4ths grips, triads on the top strings.</span></div><nav aria-label="Chords that aren't power chords"><a href="#chords">Modes · chord lab</a><a href="#triads">Triads</a><a href="#auditioner">Auditioner · colour chords</a></nav></li>
+
+  <li><div><b>Wide, open lead lines</b><span>Skipped strings, spread voicings, 6ths.</span></div><nav aria-label="Wide, open lead lines"><a href="#arpeggios" data-go="arpeggios" data-p='{"sys": "skip"}'>Arpeggios · string skipping</a><a href="#arpeggios" data-go="arpeggios" data-p='{"sys": "spread"}'>Arpeggios · spread triads</a><a href="#sequences" data-go="sequences" data-p='{"pattern": "i6"}'>Sequences · 6ths</a></nav></li>
+
+  <li><div><b>Fast lines that aren't a scale run</b><span>A pattern walked through the box, sweeps, taps.</span></div><nav aria-label="Fast lines that aren't a scale run"><a href="#sequences" data-go="sequences" data-p='{"pattern": "g6"}'>Sequences · groups of 6</a><a href="#arpeggios" data-go="arpeggios" data-p='{"sys": "sweep"}'>Arpeggios · sweeps</a><a href="#runs">Tapping · taps in runs</a></nav></li>
+
+  <li><div><b>Clean, ringing, post-rock textures</b><span>Tremolo over a held bass, two-hand textures.</span></div><nav aria-label="Clean, ringing, post-rock textures"><a href="#auditioner" data-go="auditioner" data-p='{"style": "tremolo"}'>Auditioner · tremolo backing</a><a href="#texture">Tapping · two-hand textures</a></nav></li>
+ </ul>
  <h2 class="sh">The tabs</h2>
  <div class="vols">
-  <a class="vol" href="#pentatonics"><span class="num">Volume 0 · the base</span><h3>Pentatonics &amp; CAGED</h3><p>Octave shapes and the five CAGED frames, the five pentatonic boxes, and every other scale as a pentatonic box plus two notes.</p></a>
-  <a class="vol" href="#modes"><span class="num">Volume I</span><h3>Modes</h3><p>The brightness ladder, 34 scales in four box types, chord grips, triad pairs, the solo toolkit, "Passer", Govan and the genre map.</p></a>
-  <a class="vol" href="#triads"><span class="num">Volume II</span><h3>Triads</h3><p>Every triad as three-string strips up the neck: the key's triads, borrowed ones or any triad you name.</p></a>
-  <a class="vol" href="#arpeggios"><span class="num">Volume II, part 2</span><h3>Arpeggios</h3><p>Sweep shapes on 3 to 7 strings, the five CAGED positions, inversions up the neck, string skipping and spread triads.</p></a>
-  <a class="vol" href="#sequences"><span class="num">New</span><h3>Sequences</h3><p>Groups of 3, 4 and 6 and intervals from 3rds to 6ths through pentatonic, CAGED and three-per-string boxes.</p></a>
-  <a class="vol" href="#tapping"><span class="num">Volume III</span><h3>Tapping</h3><p>Taps in scale runs and on sweeps, string-skipping and two-hand arpeggios, octave and harmonic taps, clean two-hand textures.</p></a>
-  <a class="vol" href="#auditioner"><span class="num">The auditioner</span><h3>Auditioner</h3><p>Your own progression from the key's chords, colour chords, moves or any chord, looped under a line from the scale or the chord.</p></a>
-  <a class="vol" href="#about"><span class="num">Colophon</span><h3>About</h3><p>Your prompts, verbatim, with what each one produced; the roadmap; a handoff for other LLMs.</p></a>
+  <a class="vol" href="#pentatonics"><span class="num">Foundation</span><h3>Pentatonics &amp; CAGED</h3><p>Octave shapes, the five CAGED frames and the five pentatonic boxes; every other scale as a pentatonic box plus its changes.</p></a>
+  <a class="vol" href="#modes"><span class="num">Scales</span><h3>Modes</h3><p>The brightness ladder, 34 scales in four box types, chord grips and triad pairs. The mode you pick here is the scale for every tab.</p></a>
+  <a class="vol" href="#triads"><span class="num">Chords</span><h3>Triads</h3><p>Every triad as three-string strips up the neck: the key's triads, borrowed ones or any triad. Try one in a bar of your loop.</p></a>
+  <a class="vol" href="#arpeggios"><span class="num">Chords</span><h3>Arpeggios</h3><p>Sweep shapes on 3 to 7 strings, CAGED positions, inversions up the neck, string skipping and spread triads.</p></a>
+  <a class="vol" href="#sequences"><span class="num">Technique</span><h3>Sequences</h3><p>Groups of 3, 4 and 6 and intervals from 3rds to 6ths through pentatonic, CAGED and three-per-string boxes.</p></a>
+  <a class="vol" href="#tapping"><span class="num">Technique</span><h3>Tapping</h3><p>Taps in scale runs and on sweeps, string-skipping and two-hand arpeggios, octave and harmonic taps, two-hand textures.</p></a>
+  <a class="vol" href="#auditioner"><span class="num">Listening</span><h3>Auditioner</h3><p>Your progression, typed or built from the key. Hear one mode over it, a scale that follows each chord, or modes over a held root.</p></a>
+  <a class="vol" href="#studies"><span class="num">In practice</span><h3>Studies</h3><p>Styles, artists and songs taken apart, with sources: what you hear, the device behind it, how to play it.</p></a>
+  <a class="vol" href="#about"><span class="num">Reference</span><h3>About</h3><p>How the tool works, what it keeps in your browser, and where the documentation lives.</p></a>
  </div>
- <h2 class="sh">Find a sound</h2>
- <p class="cap">Where in the grimoire each kind of sound is worked out. Everything follows the key and scale in the settings bar.</p>
- <ul class="find">
-  <li><div><b>Dark, but not plain minor</b><span>Each mode is one note, one fret, from its neighbour.</span></div><nav aria-label="Dark, but not plain minor"><a href="#ladder">Modes · the brightness ladder</a><a href="#atlas">Modes · mode atlas</a></nav></li>
-  <li><div><b>Same root, the light changes</b><span>Major and minor on one root, flipped for a whole section.</span></div><nav aria-label="Same root, the light changes"><a href="#genres">Modes · genre map: parallel major/minor</a><a href="#auditioner">Auditioner · borrowed chords</a></nav></li>
-  <li><div><b>A loop that never quite lands</b><span>Starting on IV, borrowed chords, no V–I.</span></div><nav aria-label="A loop that never quite lands"><a href="#genres">Modes · genre map: Viva la Vida, OK Computer</a><a href="#triads">Triads · borrow</a></nav></li>
-  <li><div><b>Folk melody inside heavy music</b><span>Drones, double tonics, open 4ths and 5ths, twin leads in 3rds.</span></div><nav aria-label="Folk melody inside heavy music"><a href="#genres">Modes · genre map: folk and folk-metal</a><a href="#sequences">Sequences · 3rds</a></nav></li>
-  <li><div><b>An exotic line over a plain riff</b><span>One root held, the scale over it changed.</span></div><nav aria-label="An exotic line over a plain riff"><a href="#passer">Modes · "Passer"</a><a href="#exotic">Modes · exotic and symmetric scales</a></nav></li>
-  <li><div><b>Jazz vocabulary in a metal solo</b><span>Triad pairs, hexatonics, outside-in moves.</span></div><nav aria-label="Jazz vocabulary in a metal solo"><a href="#solo">Modes · solo toolkit</a><a href="#pairs">Modes · triad pairs</a><a href="#govan">Modes · Govan</a></nav></li>
-  <li><div><b>Chords that aren't power chords</b><span>9ths, 11ths, sus and 4ths grips, triads on the top strings.</span></div><nav aria-label="Chords that aren't power chords"><a href="#chords">Modes · chord lab</a><a href="#triads">Triads</a><a href="#auditioner">Auditioner · colour chords</a></nav></li>
-  <li><div><b>Wide, open lead lines</b><span>Skipped strings, spread voicings, 6ths.</span></div><nav aria-label="Wide, open lead lines"><a href="#arpeggios">Arpeggios · string skipping, spread triads</a><a href="#sequences">Sequences · 6ths</a></nav></li>
-  <li><div><b>Fast lines that aren't a scale run</b><span>A pattern walked through the box, sweeps, taps.</span></div><nav aria-label="Fast lines that aren't a scale run"><a href="#sequences">Sequences</a><a href="#arpeggios">Arpeggios · sweeps</a><a href="#tapping">Tapping</a></nav></li>
-  <li><div><b>Clean, ringing, post-rock textures</b><span>Tremolo over a held bass, two-hand textures.</span></div><nav aria-label="Clean, ringing, post-rock textures"><a href="#auditioner">Auditioner · tremolo backing</a><a href="#tapping">Tapping · two-hand textures</a></nav></li>
- </ul>
 </div>
 <footer class="wrap foot">
- <p>How this was built, and how to pick it up: the About tab and <a href="https://github.com/{{REPO}}/blob/main/HANDOFF.md">the handoff</a> · source on <a href="https://github.com/{{REPO}}">GitHub</a>.</p>
+ <p>Documentation for anyone continuing this tool, person or model: <a href="https://github.com/{{REPO}}/blob/main/DOCUMENTATION.md">DOCUMENTATION.md</a> · source on <a href="https://github.com/{{REPO}}">GitHub</a>.</p>
 </footer>
 </body>
 </html>
