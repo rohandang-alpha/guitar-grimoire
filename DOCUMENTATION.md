@@ -262,7 +262,7 @@ Answers to questions an earlier reviewer (Astra, another AI assistant that audit
 | Can a loop keep playing while browsing other tabs, under other ▶s? | Yes: Play over › My loop, and the one transport. |
 | Should the app move to a framework? | No. Both reviews agreed. |
 | Where are the original conversations and notes? | In the owner's private claude.ai project. This file is the public summary of them; section 11 has every request verbatim. |
-| Is GitHub Pages on? | Yes; it serves `main`. |
+| Is GitHub Pages on? | Yes. The repo reports Pages enabled; it was set up to deploy `main` from the repo root. |
 | "Passer" (Katatonia) | Verified against a community transcription (Songsterr, lead and rhythm parts; tuning B♭ F B♭ E♭ G C), and checked against the label's audio by the reviewer. Bar 10: the rhythm arpeggiates F minor and the lead uses all of F Aeolian; bar 12: the rhythm plays E major and the lead all of E Lydian. Bars 11 and 13 add B♭ with no 3rd and F♯sus2 (Lydian's I–II). Not one scale and not pitch axis: the root moves F → E. The two collections share four notes (A♭/G♯, B♭/A♯, D♭/C♯, E♭/D♯); F, G and C each drop a fret. |
 | "Old Heart Falls" (Katatonia) | Verified: an F-minor grip at fret 5 on the top three strings in C standard, the top voice moving; fret 3 in D standard, fret 1 on a B-standard 7-string. |
 | "Paranoid Android" (Radiohead) | Source: Rusch, *Music Theory Online* 19.4: an A-minor riff and a C-major groove in 7/4 linked by a C–B–B♭–A bass. |
@@ -383,7 +383,7 @@ Prompts are verbatim (typos included), US Eastern time, Sunday Dec 6, 2026. "→
 
 **16:06** Add the pentatonics. Probably also have a tab or chapter or section which explains how the other scales and modes emerge from or are built on the pentatonics and the caged octave shapes. I don't need rhythm or ear training work right now. I might want to develop a tool down the road to hear the feel rather than academic count of different and more complex time signatures. One thing I learned at Berklee is that karnatic counting with syllables makes irregular groupings much easier. But yeah for now I would start with the pentatonics and caged octave shapes as a base reference but not to take away from the stuff I asked you about how to apply things in context of the music I like. And then two auditioners. Simple first, to hear scales modes inversions arpeggios etc over a chord instead of over a drone. And then a more full progression auditioner where I can set up a custom progression to audition maybe starting with the suggested chords within a key or mode but be able to add other ones in, and either hear the chords alone or hear the other stuff over top
 
-→ Pentatonics (octave shapes, CAGED frames, the pentatonic boxes, every scale as a pentatonic plus two notes); Play over (Nothing, Drone, Chord) on every ▶; the Auditioner. The meter-feel tool went on the roadmap.
+→ Pentatonics (octave shapes, CAGED frames, the pentatonic boxes, every scale grown from its pentatonic); Play over (Nothing, Drone, Chord) on every ▶; the Auditioner. The meter-feel tool went on the roadmap.
 
 **17:11** From your suggestion of things to add, I want you to build arpeggio systems and scale sequences if you can find enough online content to be confident about what it is. But on GitHub, did you publish all of these separately? I wanted to ultimately unify everything into one cohesive comprehensive tool. Or are you pushing multiple pages that link easily between them to achieve the same goal? Answer that question bef for doing anything else
 
